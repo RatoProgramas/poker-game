@@ -2621,5 +2621,5 @@ function lnode(n){if(n.nodeType===3){if(n.data===n._tr)return;const r=tr(n.data)
   else if(n.nodeType===1&&n.tagName!=='SCRIPT'&&n.tagName!=='STYLE'){for(const k of LAT){const v=n.getAttribute(k);if(v&&v!==n['_t'+k]){const r=tr(v);if(r!==v){n['_p'+k]=v;n['_t'+k]=r;n.setAttribute(k,r)}}}n.childNodes.forEach(lnode)}}
 function lback(n){if(n.nodeType===3){if(n._pt&&n.data===n._tr)n.data=n._pt;n._pt=n._tr=null}else if(n.nodeType===1){for(const k of LAT)if(n['_p'+k]&&n.getAttribute(k)===n['_t'+k]){n.setAttribute(k,n['_p'+k]);n['_p'+k]=n['_t'+k]=null}n.childNodes.forEach(lback)}}
 function setLang(l){l=['en','es'].includes(l)?l:'pt';LOBS?.disconnect();LOBS=null;lback(document.body);opt.lang=l;document.documentElement.lang={pt:'pt-BR',en:'en',es:'es'}[l];LMAP=null;if(l==='pt')return;
-  LMAP=new Map(LDIC.split('\n').map(x=>{const[k,...v]=x.split('|');return[k.replace(/(?<=com )J(?=[ ,])/g,'#'),v]}));lnode(document.body);
+  LMAP=new Map((LDIC+'\n'+LDIC2.trim()).split('\n').map(x=>{const[k,...v]=x.split('|');return[k.replace(/(?<=com )J(?=[ ,])/g,'#'),v]}));lnode(document.body);
   LOBS=new MutationObserver(ms=>{for(const m of ms)if(m.type==='childList')m.addedNodes.forEach(lnode);else lnode(m.target)});LOBS.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:LAT})}

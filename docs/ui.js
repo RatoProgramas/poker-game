@@ -7,7 +7,7 @@ const PX=[47,65,83],PY={2:[[1,0],[1,3]],3:[[1,0],[1,1.5],[1,3]],4:[[0,0],[2,0],[
 const PIPS=[2,3,4,5,6,7,8,9,10].map(n=>[0,1,2,3].map(s=>{const z=n>8?19:21,g=(x,y,f)=>`<use href="#n${s}" x="${-z/2}" y="${-z/2}" width="${z}" height="${z}" transform="translate(${x} ${y})${f?' rotate(180)':''}"/>`;return`<svg class="pp" viewBox="0 0 100 142">${PY[n].map(([a,b])=>g(PX[a],19+b*34.7,b>1.5)).join('')}</svg>`}));
 const card=(c,cls='',st='')=>{c%=52;const s=c/13|0,r=c%13,f=r>8&&r<12;return`<div class="c k${s} ${f?'cf':r<8?'cp':r<9?'cp r10':'ca'} ${cls}" style="${st}" role="img" aria-label="${rk(r)} de ${SN[s]}">${r>8?fig(r,s):PIPS[r][s]}<b>${rk(r)}</b><svg class="su"><use href="#s${s}"/>${f?'<use href="#cr" fill="#ffd257"/>':''}</svg></div>`};
 // Valetes, damas, reis e ases: desenhados em baralho.js
-const fig=(v,s)=>`<i class="fg f${v}${s}"></i>`;
+const fig=(v,s)=>`<i class="fg f${v}${s}${figBri(v,s)}"></i>`;
 let raiseTo=0,raising=false,timer,shown=[],dealt=0,was=null,odds={k:''},pre=null,tip='',adv={};
 let RP=null,RF=null,HOME=false;const base=()=>RF?RF.S:RP?RP.S:S;const nm=i=>i?S.p[i].n:'Você',menuOpen=()=>$('menu').open;
 const RM0=matchMedia('(prefers-reduced-motion:reduce)').matches;let RM=RM0;

@@ -136,12 +136,12 @@ const bLap='<filter id="l" x="-5%" y="-5%" width="110%" height="110%"><feTurbule
 const bCores=(k,four,dalt)=>{const b=BAR[k],[p,v]=b.cor;return dalt?[p,...(b.dalt||['#d1420a','#0a62c4','#00806a'])]:four?[p,v,...(b.four||['#1767c4','#1c7d3c'])]:[p,v,v,p]};
 const bUri=t=>'data:image/svg+xml,'+encodeURIComponent(t);
 /* Desenho de uma carta com arte: v de 9 a 12 (valete, dama, rei, ás), s de 0 a 3 */
-const bArte=(k,v,s,four=opt.four,dalt=opt.dalt)=>{const b=BAR[k],q='JQKA'[v-9],r=(four||dalt?k==='jardim'||k==='festa'?b.r:bR4:b.r||bR)[s],c=bCores(k,four,dalt);bT0=b;let d='',x='';
+const bArte=(k,v,s,four=opt.four,dalt=opt.dalt)=>{const b=BAR[k],q='JQKA'[v-9],r=(b.r||(four||dalt?bR4:bR))[s],c=bCores(k,four,dalt);bT0=b;let d='',x='';
  if(b.plano){const chapeu=[bP('M10 42Q8 12 40 12q34 0 31 27-14-6-31-6t-30 9zM8 48q32-16 66 0v9q-34-15-66 0z','#fff')+bP('M62 22Q66 0 88-6q2 22-18 34z','#fff','opacity=".75"'),bP('M10 52 14 22l13 13L42 8l15 27 13-13 4 30zM12 57h60v7H12z','#fff')+[[14,17],[42,3],[70,17]].map(p=>bC(...p,4,'#fff')).join(''),bP('M8 52 4 14l18 15L30 8l12 16L54 8l8 21 18-15-4 38zM10 57h64v9H10z','#fff')+bP('M39.500-12h5v6h6v5h-6v7h-5v-7h-6v-5h6z','#fff')][v-9];
-  if(v<12)d=`<path d="M100 40V142H0V112z" fill="${c[s]}"/><path d="M100 40 0 112v6L100 46z" fill="#fff" opacity=".28"/><g transform="translate(37 82) scale(.58)">${chapeu}</g>`+bN(s,23,126,15,'#fff','opacity=".55"');else d=bN(s,56,86,62,c[s]);return bSvg(d)}
+  if(v<12)d=`<path d="M100 40V142H0V112z" fill="${c[s]}"/><path d="M100 40 0 112v6L100 46z" fill="#fff" opacity=".28"/><g transform="translate(37 82) scale(.58)">${chapeu}</g>`+bN(s,23,126,15,'#fff','opacity=".55"');else d=bN(s,56,86,62,c[s]);return bSvg(b.base==='azulejo'&&v<12?`<g transform="translate(8.500 12.070) scale(.83)">${d}</g>`:d)}
  if(v<12)[d,x]=bFigura(q+'SHDC'[s],s,r);else d=bAs(s,r,c[s]);
  // As bordas do azulejo pedem um respiro em volta do desenho
- if(k==='azulejo'&&v<12)d=`<g transform="translate(8.500 12.070) scale(.83)">${d}</g>`;
+ if((b.base||k)==='azulejo'&&v<12)d=`<g transform="translate(8.500 12.070) scale(.83)">${d}</g>`;
  if(b.tom)d=(d+'§'+x).replace(/#[0-9a-f]{6}\b|#[0-9a-f]{3}\b(?![0-9a-f])/gi,h=>bHx(b.tom(bHex(h)))),[d,x]=d.split('§');
  if(b.lapis){x+=bLap;d=`<g filter="url(#l)">${d}</g><g>${v<12?'<path d="M0 0h100v142H0z" fill="url(#h)" opacity=".32"/>':''}</g>`}
  return bSvg(d,x)};
