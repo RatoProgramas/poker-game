@@ -15,6 +15,7 @@ Para lançar uma atualização: mude `jogo/` ou `app/`, rode `python3 montar.py`
 - `jogos6.js`: Pontinho e Rouba-monte.
 - `longo.js`: mestre dos jogos, modo lenda, clube, retrospectiva e leitor de tela.
 - `lobby.js`: o menu inicial de cada jogo, trocado arrastando a tela para o lado.
+- `mesas.js`: o que aparece em cada menu (objetos, cartas, letreiro, falas e movimento). `lugares.js`: cenários dos jogos que dividiam lugar.
 
 ## Personagens e cartas
 
@@ -24,6 +25,7 @@ Tudo é desenhado em facetas: só linhas retas, metade clara e metade escura, ol
 
 - `backup-antes-17-2026-12`: antes dos gestos, trajes, jogos novos, clube e modo lenda.
 - `backup-antes-lobbies-2026-12`: antes de cada jogo ter o seu menu inicial.
+- `backup-lobbies-1-2026-12`: primeira versão dos menus de cada jogo, mais simples.
 - `backup-facetas-2026-12`: cenários, objetos e botões também em facetas.
 - `backup-personagens-2026-12`: personagens e figuras com o traço arredondado.
 - `backup-cartas-2026-12`: baralho com as figuras tradicionais.

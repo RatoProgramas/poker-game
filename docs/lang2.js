@@ -1060,4 +1060,57 @@ Seu nível|Your level|Tu nivel
 Começar do zero|Start from scratch|Empezar de cero
 # vitória|# win|# victoria
 # vitórias|# wins|# victorias
+Seis, ladrão!|Six, you crook!|¡Seis, ladrón!
+Cara de quem está sem manilha.|That's the face of someone with no manilha.|Cara de quien no tiene manilla.
+Fiz um cafezinho.|I made some coffee.|Hice un cafecito.
+Depois eu bato.|I'll go out later.|Después cierro.
+Canastra limpa vale o dobro, meu bem.|A clean canasta is worth double, dear.|Canasta limpia vale el doble, mi cielo.
+Puxa a cadeira, a rodada vai começar.|Pull up a chair, the round is starting.|Acerca la silla, empieza la ronda.
+Junta três e fica de olho no lixo.|Collect three and watch the discards.|Junta tres y vigila el descarte.
+Falta uma carta.|One card short.|Falta una carta.
+Sempre falta uma.|Always one short.|Siempre falta una.
+O pão de queijo é por conta da casa.|The cheese bread is on the house.|El pan de queso va por cuenta de la casa.
+Uma tacada, uma batida.|One shot, one win.|Un tiro, un cierre.
+Nove cartas, três jogos.|Nine cards, three sets.|Nueve cartas, tres juegos.
+Simples.|Simple as that.|Así de simple.
+Três vermelho é meu xodó.|Red threes are my darlings.|El tres rojo es mi favorito.
+Tranquei o lixo.|I locked the pile.|Bloqueé el pozo.
+E agora?|Now what?|¿Y ahora?
+Aqui a receita é juntar iguais.|The recipe here is matching cards.|Aquí la receta es juntar iguales.
+Guardei um lugar no cesto para você.|I saved you a spot in the basket.|Te guardé un lugar en la cesta.
+Olha para o parceiro, não para a mesa.|Watch your partner, not the table.|Mira a tu compañero, no la mesa.
+O sete vale mais do que parece.|The seven is worth more than it looks.|El siete vale más de lo que parece.
+A dama de espadas não é bem-vinda aqui.|The queen of spades is not welcome here.|La dama de picas no es bienvenida aquí.
+Copas é bonito, mas dói.|Hearts are pretty, but they hurt.|Los corazones son lindos, pero duelen.
+Passou?|Passing?|¿Pasas?
+Toco na mesa!|I knock on the table!|¡Golpeo la mesa!
+Cuidado com o pombo, ele conta pedra.|Mind the pigeon, it counts tiles.|Cuidado con la paloma, cuenta fichas.
+Limpou a mesa, limpou o prato!|Clear the table, clear the plate!|¡Mesa limpia, plato limpio!
+O sete de ouros é o tempero.|The seven of diamonds is the seasoning.|El siete de diamantes es el condimento.
+Maré boa para um ás.|Good tide for an ace.|Buena marea para un as.
+Guarde o trunfo para a última onda.|Save your trump for the last wave.|Guarda el triunfo para la última ola.
+Só canto quando tenho rei e dama.|I only sing with a king and queen.|Solo canto con rey y dama.
+Vinte em copas.|Twenty in hearts.|Veinte en corazones.
+Quarenta no trunfo.|Forty in trumps.|Cuarenta en triunfo.
+Última carta!|Last card!|¡Última carta!
+Avisou?|Did you call it?|¿Avisaste?
+Troquei o naipe, e a onda também.|I changed the suit, and the wave too.|Cambié el palo, y la ola también.
+Esse monte aí é seu?|Is that pile yours?|¿Ese montón es tuyo?
+Era.|It was.|Era.
+Dorme no ponto para você ver.|Doze off and see what happens.|Duérmete y verás.
+Bato com dez, querida plateia.|I knock with ten, dear audience.|Cierro con diez, querido público.
+Discreta na mão, fatal no fim.|Quiet in hand, deadly at the end.|Discreta en mano, fatal al final.
+Três fileiras.|Three rows.|Tres filas.
+Paciência em cada uma.|Patience in each one.|Paciencia en cada una.
+A de trás precisa ser a mais forte.|The back row must be the strongest.|La de atrás debe ser la más fuerte.
+Cinco iguais de primeira?|Five of a kind at once?|¿Cinco iguales a la primera?
+Duvido.|I doubt it.|Lo dudo.
+Balança bem esse copo!|Shake that cup well!|¡Agita bien ese vaso!
+Vinte e um.|Twenty-one.|Veintiuno.
+Ou perto disso.|Or close to it.|O cerca de eso.
+Mais uma carta?|Another card?|¿Otra carta?
+Coragem.|Be brave.|Valor.
+O trem é lento, eu não.|The train is slow, I'm not.|El tren es lento, yo no.
+Se errar a ordem, eu grito crapô!|Get the order wrong and I shout crapette!|Si fallas el orden, ¡grito crapette!
+Falar com @|Talk to @|Hablar con @
 `;
