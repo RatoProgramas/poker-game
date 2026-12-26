@@ -45,7 +45,7 @@ header p{margin:0;font-size:13px;line-height:1.2;text-align:right;color:var(--so
 @keyframes bub{0%{transform:translate(-50%,14px) scale(.4);opacity:0}14%{transform:translate(-50%,-3px) scale(1.12);opacity:1}22%,80%{transform:translate(-50%,0);opacity:1}100%{transform:translate(-50%,-8px);opacity:0}}
 #mid{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
 #pot{display:flex;align-items:flex-end;gap:8px;font-size:15px;color:var(--soft);min-height:31px;text-shadow:0 2px 3px #0008}#pot b{font:400 32px/1 var(--disp);color:var(--ink)}#pot>*{line-height:1.2}
-#board{display:flex;gap:4px;height:calc(var(--bw)*1.42);--bw:min(15.4vw,76px);position:relative}
+#board{display:flex;gap:4px;height:calc(var(--bw)*1.42);--bw:min(13.4vw,76px);position:relative}
 #board .c,#board .slot{--w:var(--bw)}
 .slot{width:var(--w);height:calc(var(--w)*1.42);border-radius:calc(var(--w)*.13);border:2px solid #ffd9a033;background:#0000001f}
 #msg{min-height:48px;display:grid;place-items:center;align-content:center;text-align:center;padding:0 22px;text-wrap:balance;text-shadow:0 2px 3px #0008;line-height:1.1}
@@ -152,7 +152,7 @@ dialog .item.red{background:var(--red);color:#fff}
 .chart svg{width:100%;height:auto;display:block;touch-action:pan-y}.chart .rd{font-size:14px;color:#6b5a60;margin:4px 0 0}
 .er{text-align:left;padding:10px 0;border-bottom:1px solid #e4d3c0}.er>div{display:flex;align-items:center;gap:8px;margin-bottom:6px}.er i{font-style:normal}.er .c{--w:26px}.er p{margin:2px 0}
 @media(max-width:400px){h1{font-size:24px}}
-@media(max-height:640px){#ctl{min-height:76px;padding-top:10px}.face{width:50px;height:50px}.seat:first-child,.seat:last-child{margin-top:20px}#board{--bw:min(13.5vw,56px)}#msg{min-height:42px}#hc{--w:min(19vw,74px)}.open .mini{top:-9px}#hA{width:34px;height:34px}#hb{left:36px}#mid{gap:4px}}
+@media(max-height:640px){#ctl{min-height:76px;padding-top:10px}.face{width:50px;height:50px}.seat:first-child,.seat:last-child{margin-top:20px}#board{--bw:min(13.2vw,56px)}#msg{min-height:42px}#hc{--w:min(19vw,74px)}.open .mini{top:-9px}#hA{width:34px;height:34px}#hb{left:36px}#mid{gap:4px}}
 @media(max-height:720px){.raising #msg{display:none}.raising #ctl{padding-top:8px;gap:6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.bub{display:none}}
 

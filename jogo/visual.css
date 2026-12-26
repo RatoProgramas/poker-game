@@ -101,3 +101,5 @@ dialog button:active{box-shadow:inset 0 2px 4px #0004}
 .rvb svg{box-shadow:0 0 0 1.500px #fff3cf,0 0 0 3px #d99a1c;border-radius:50%}
 .mine #h1:has(#hb:not(:empty))::after{display:none}
 @media(max-width:350px){.rank .cs .c{--w:27px}}[data-txt='2'] .rank .cs .c{--w:26px}
+/* As cinco cartas cabem dentro do filete da mesa */
+@media(orientation:portrait) and (max-width:560px){#board:not(.stud,.draw){gap:3px}}
