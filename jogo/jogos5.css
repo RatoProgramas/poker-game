@@ -2,7 +2,7 @@
 #arc .yuk .pco{margin-top:12px}
 .tpm{position:relative;height:calc(var(--w)*3.75);width:calc(var(--w)*10 + 18px);margin:0 auto}.tpm>*{position:absolute!important;left:calc(var(--x)*(var(--w) + 2px));top:calc(var(--y)*var(--w)*.76);width:var(--w)}.tpm button{height:calc(var(--w)*1.42)}.tpm .c{box-shadow:0 -1px 4px #0006}
 .tpk{max-width:520px}#arc .tpk .pim{gap:14px}#arc .tpk .pil{--w:58px;min-width:84px;text-align:center}
-.tcu{width:var(--w);height:calc(var(--w)*1.42);border-radius:8px;background:linear-gradient(90deg,#6a3a9e 50%,#51297d 50%);border:2px solid var(--gold);display:grid;place-items:center}.tcu svg{width:60%;fill:var(--gold)}.tcu.usa{opacity:.35}
+.tcu{width:var(--w);height:calc(var(--w)*1.42);border-radius:8px;background:linear-gradient(160deg,#7541ab,#3d1c66);border:2px solid var(--gold);display:grid;place-items:center}.tcu svg{width:60%;fill:var(--gold)}.tcu.usa{opacity:.35}
 #arc .gi6{grid-template-columns:repeat(6,auto);--w:min(14vw,62px);gap:8px 5px}
 .gil{width:100%;display:flex;flex-direction:column;gap:5px;align-items:center;padding:8px;border-radius:12px;background:#00000040;--w:36px}.gil i{font-style:normal;font-size:15px}.gij{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}.gij .mc{display:flex}.gij .c+.c{margin-left:-13px}.gij .sob{opacity:.75}
 .prs .c{box-shadow:0 0 0 3px #ffb84d}
