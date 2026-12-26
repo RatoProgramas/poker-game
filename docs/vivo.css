@@ -1,0 +1,20 @@
+/* Expressões: só um conjunto de boca e sobrancelha aparece por vez */
+:is(.face,.aface):is(.bravo,.nervoso,.blefe,.alegre):not(.happy,.sad,.fala,.susto) :is(.m0,.br,.mh,.ms){display:none}
+:is(.face,.aface).alegre:not(.happy,.sad,.fala,.susto) .br{display:inline}
+:is(.face,.aface).bravo:not(.happy,.sad,.fala,.susto) .xr,:is(.face,.aface).nervoso:not(.happy,.sad,.fala,.susto,.bravo) .xn,:is(.face,.aface).blefe:not(.happy,.sad,.fala,.susto,.bravo,.nervoso) .xb,:is(.face,.aface).alegre:not(.happy,.sad,.fala,.susto,.bravo,.nervoso,.blefe) .xa{display:inline}
+.seat:not(.won,.sad,.off)[data-hu=bravo] .face:not(.nervoso,.blefe,.alegre,.bravo,.fala,.susto) :is(.m0,.br),.seat:not(.won,.sad,.off)[data-hu=alegre] .face:not(.nervoso,.blefe,.alegre,.bravo,.fala,.susto) .m0{display:none}
+.seat:not(.won,.sad,.off)[data-hu=bravo] .face:not(.nervoso,.blefe,.alegre,.bravo,.fala,.susto) .xr,.seat:not(.won,.sad,.off)[data-hu=alegre] .face:not(.nervoso,.blefe,.alegre,.bravo,.fala,.susto) .xa{display:inline}
+.bravo .ph{animation:brv .32s ease-in-out 3!important}@keyframes brv{25%{transform:translateX(-1.4px)}75%{transform:translateX(1.4px)}}.bravo .pu{transform:translateY(-.6px)}
+.nervoso .pu{animation:nrv 1.1s steps(2,jump-none) infinite!important}@keyframes nrv{from{transform:translateX(-1.6px)}to{transform:translateX(1.6px)}}.suor{animation:suor 1.2s ease-in infinite}@keyframes suor{from{transform:translateY(-2px);opacity:0}30%{opacity:1}to{transform:translateY(9px);opacity:0}}
+.blefe .pu{transform:translate(1.4px,-.6px)}.blefe .ph{transform:rotate(-4deg)}
+/* Lugar de cada jogo, escurecido para as letras ficarem legíveis */
+#arc[data-lug]{background:linear-gradient(#1a080caa,#1a080c52 14%,#1a080c40 45%,#1a080c80),var(--lug,none) 50% 50%/cover #2a1410}
+#arc[data-lug] :is(.atop h2,.atop b,.aface b,.aface>span:not(.asay),.ares,.asum,.pil span,.vira,.man,.mf b,.mf>span:not(.asay)){text-shadow:0 1px 2px #000c,0 0 8px #0009}
+#arc[data-lug] button:is(.pil,.hnd *){text-shadow:none}#arc[data-lug] .atop button,#arc[data-lug] .actl button:not(.go2,[aria-pressed=true],.dic2){background:#1c0a10b8}
+[data-eco='1'] #arc[data-lug]{background:linear-gradient(#1a080c80,#1a080c80),var(--ar)}
+/* Abertura */
+#abre{position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;gap:34px;color:#fff6e4;background:radial-gradient(circle at 50% 42%,#e2394f,#a5172d 48%,#5a0a1b);transition:opacity .4s}
+#abre.foi{opacity:0;pointer-events:none}#abre>b{font:400 clamp(32px,11vw,46px)/1 var(--disp);text-shadow:0 3px 0 #6b0d1f,0 8px 16px #0006;animation:abt .5s .75s cubic-bezier(.2,1.5,.4,1) backwards}@keyframes abt{from{transform:scale(.6);opacity:0}}
+.abl{position:relative;width:104px;height:150px}.abl i{position:absolute;inset:0;--w:104px;transform-origin:50% 130%;transform:rotate(calc(var(--i)*15deg));animation:leq .7s .1s cubic-bezier(.2,1.25,.4,1) backwards}@keyframes leq{from{transform:translateY(60px) rotate(0) scale(.7);opacity:0}25%{opacity:1}}
+@media(orientation:landscape){#arc[data-lug]{background-position:0 0,50% 24%}}
+@media(orientation:landscape) and (max-height:520px){#arc:not(.at) .ain:not(:has(.t4,.bt,.h10,.hv,.pcs,.tes,.gnt)) .acs:not(.sml){--w:min(9vw,15vh)}#arc:not(.at) .ain:not(:has(.t4,.bt,.h10,.hv,.pcs,.tes,.gnt)) .ares{min-height:0}}

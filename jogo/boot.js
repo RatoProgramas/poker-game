@@ -8,4 +8,4 @@ function boot(d){let v=d&&d.S?d:null;if(!v)try{v=JSON.parse(localStorage.getItem
   setLang(opt.lang);theme();if(d?.pl&&!S.fake)next();else showHome();
   accLoad()}
 if(hot?.ready)hot.ready(boot);else boot(hot?.data);
-atalho();
+abertura();atalho();
