@@ -66,12 +66,12 @@ function cmRod(v){const t=cmT();if(!t||t.r>4)return;t.rs=CPR[t.r].map(([a,b])=>{
 
 /* Partida de campeonato ou de aposta: usa o mesmo jogo, guardada em separado */
 function openEv(ev,k,w){clearTimeout(timer);if(RF)redoExit();if(!HOME)showHome();const v=ARS[ev];let o=null;if(v&&v.evk===k)try{o=structuredClone(v)}catch(e){}const nova=!o;
-  if(!o){o=ARK[k].n();if(Array.isArray(o.who)){const R=shuffle(GENTE.filter(x=>x!==w));o.who=o.who.map((x,i)=>i===0?0:i===1?w:R[i])}else o.who=w;if(k==='buraco')o.al=500;o.ev=ev;o.evk=k}
+  if(!o){o=ARK[k].n();if(Array.isArray(w))o.who=w.slice();else if(Array.isArray(o.who)){const R=shuffle(GENTE.filter(x=>x!==w));o.who=o.who.map((x,i)=>i===0?0:i===1?w:R[i])}else o.who=w;if(k==='buraco')o.al=500;if(ev==='noite')o.al={sueca:2,domino:4}[k];o.ev=ev;o.evk=k}
   arK=ev;AR=o;$('home').hidden=true;arc().hidden=false;arc()._h='';arc().className=ARK[k].c;arc().scrollTop=0;arDraw();ARK[o.k].s?.();if(nova&&ev==='semana')toast(`${WHO[w].n}: ${SRF(1)}`)}
-const EVV={cam:'campeonato',semana:'semanal'};
-fimJogo=(f=>(o,v)=>{f(o,v);if(o.ev){if(o.evd)return;o.evd=1;o.ev==='cam'?cmRod(v):srFim(v)}if(v)bauPasso()})(fimJogo);
+const EVV={cam:'campeonato',semana:'semanal',noite:'noite'};
+fimJogo=(f=>(o,v)=>{f(o,v);if(o.ev){if(o.evd)return;o.evd=1;o.ev==='cam'?cmRod(v):o.ev==='noite'?nqProva(v):srFim(v)}if(v)bauPasso()})(fimJogo);
 $('arc').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b||!AR?.ev||!AR.evd||!['prox','sair'].includes(b.dataset.x))return;e.stopImmediatePropagation();const v=EVV[AR.ev];delete ARS[AR.ev];arGrava();closeArc();view(v)},true);
-arDraw=(f=>()=>{f();if(AR?.ev&&AR.evd){const b=arc().querySelector('.actl [data-x=prox]');if(b)b.textContent=AR.ev==='cam'?'Ver a tabela':'Voltar'}})(arDraw);
+arDraw=(f=>()=>{f();if(AR?.ev&&AR.evd){const b=arc().querySelector('.actl [data-x=prox]');if(b)b.textContent=AR.ev==='cam'?'Ver a tabela':AR.ev==='noite'?'Ver o placar':'Voltar'}})(arDraw);
 
 /* ---------- Rival da semana: uma provocação e uma aposta ---------- */
 const SRG=['truco','bisca','escopa','general','poker','domino','tute'],SRX=['Dizem que você anda ganhando. Eu não acredito em boato.','Guardei uma cadeira para você. A do lado de quem perde.','Aposto que você nem aparece esta semana.','Treinei a semana inteira só para isto.','Já escolhi o que vou fazer com as suas fichas.'],SRV=['Está bem, você mereceu. Só desta vez.','Pegue suas fichas antes que eu mude de ideia.','Não conte para ninguém.'],SRD=['Eu avisei!','Obrigado pelas fichas. Volte sempre.','Quer lenço?'];

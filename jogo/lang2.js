@@ -368,4 +368,153 @@ Esta não serve:|This one does not fit:|Esta no sirve:
 descarte e passe a vez.|discard it and pass.|descarta y pasa.
 Carta virada|Turned card|Carta volteada
 Virar carta do monte|Turn a card from the stock|Voltear carta del mazo
+Noite de jogos|Game night|Noche de juegos
+Você chama três amigos e passa a noite na mesa:|You invite three friends and spend the night at the table:|Invitas a tres amigos y pasas la noche en la mesa:
+Truco, Sueca, Dominó e, para fechar, Poker.|Truco, Sueca, Dominoes and, to finish, Poker.|Truco, Sueca, Dominó y, para cerrar, Póker.
+O placar é um só.|There is a single scoreboard.|El marcador es uno solo.
+Vale #.|Worth #.|Vale #.
+Em duplas, até # bandeiras.|In pairs, up to # games.|En parejas, hasta # juegos.
+Vale # para cada um da dupla.|Worth # to each partner.|Vale # para cada uno de la pareja.
+Em duplas, até # pontos.|In pairs, up to # points.|En parejas, hasta # puntos.
+Os quatro na mesma mesa.|All four at the same table.|Los cuatro en la misma mesa.
+Vale #, #, # e nada.|Worth #, #, # and nothing.|Vale #, #, # y nada.
+No empate, vence quem foi melhor no Poker.|Ties go to whoever did better at Poker.|En empate, gana quien fue mejor en el Póker.
+A noite fica guardada:|The night is saved:|La noche queda guardada:
+jogue uma prova por vez.|play one event at a time.|juega una prueba por vez.
+Chamar os amigos|Invite friends|Llamar a los amigos
+noite vencida|night won|noche ganada
+noites vencidas|nights won|noches ganadas
+noite jogada|night played|noche jugada
+noites jogadas|nights played|noches jugadas
+Prova #:|Event #:|Prueba #:
+Prova # de #|Event # of #|Prueba # de #
+Jogar a prova|Play the event|Jugar la prueba
+Placar|Scoreboard|Marcador
+Encerrar esta noite|End this night|Terminar esta noche
+Todos contra todos|Everyone for themselves|Todos contra todos
+Sua dupla:|Your partner:|Tu pareja:
+Contra @|Against @|Contra @
+A noite é sua!|The night is yours!|¡La noche es tuya!
+Você ganha um baú e uma estrela.|You win a chest and a star.|Ganas un cofre y una estrella.
+Quem levou a noite:|Winner of the night:|Quien ganó la noche:
+@.|@.|@.
+Nova noite|New night|Nueva noche
+Receber os prêmios|Collect the prizes|Recibir los premios
+Ver o placar|See the scoreboard|Ver el marcador
+Veja quem venceu|See who won|Mira quién ganó
+Você ganhou a mesa!|You won the table!|¡Ganaste la mesa!
+#º lugar na mesa|## at the table|#º lugar en la mesa
+Mais # pontos no placar da noite.|# more points on the scoreboard.|# puntos más en el marcador de la noche.
+Mais # ponto no placar da noite.|# more point on the scoreboard.|# punto más en el marcador de la noche.
+Sem pontos nesta prova.|No points in this event.|Sin puntos en esta prueba.
+Quatro jogos, um placar|Four games, one scoreboard|Cuatro juegos, un marcador
+Aventura de cartas|Card adventure|Aventura de cartas
+Aventura|Adventure|Aventura
+Duelos com poderes|Duels with powers|Duelos con poderes
+Oito mesas seguidas, uma vida só.|Eight tables in a row, a single life.|Ocho mesas seguidas, una sola vida.
+Aqui cada combinação de poker é um golpe:|Here every poker hand is a strike:|Aquí cada combinación de póker es un golpe:
+quanto mais forte, mais vida tira do rival.|the stronger it is, the more life it takes from your rival.|cuanto más fuerte, más vida le quita al rival.
+O rival mostra antes com o que vai atacar.|Your rival shows what they will attack with.|El rival muestra antes con qué va a atacar.
+Decida se vale atacar também ou usar as cartas para se defender, que vale metade a mais, mas não duas vezes seguidas.|Decide whether to strike too or use your cards to defend, which is worth half as much again, but not twice in a row.|Decide si conviene atacar también o usar las cartas para defenderte, que vale la mitad más, pero no dos veces seguidas.
+Uma vez por rodada, dá para trocar até três cartas.|Once per round, you can swap up to three cards.|Una vez por ronda, puedes cambiar hasta tres cartas.
+Depois de cada vitória, escolha um poder.|After each win, choose a power.|Después de cada victoria, elige un poder.
+Na quarta mesa espera Vitória, e na última, o Barão.|Vitória waits at the fourth table, and the Baron at the last.|En la cuarta mesa espera Vitória, y en la última, el Barón.
+Na quarta mesa espera @, e na última, o @.|Vitória waits at the fourth table, and the Baron at the last.|En la cuarta mesa espera Vitória, y en la última, el Barón.
+Começar aventura|Start adventure|Empezar aventura
+melhor aventura|best adventure|mejor aventura
+aventura completa|adventure completed|aventura completa
+aventuras completas|adventures completed|aventuras completas
+Força das combinações|Strength of each hand|Fuerza de las combinaciones
+Poderes|Powers|Poderes
+Seus poderes|Your powers|Tus poderes
+Escolha um|Choose one|Elige uno
+Copas em brasa|Burning hearts|Corazones en llamas
+Cada carta de copas na jogada rende mais #.|Each heart you play adds #.|Cada carta de corazones en la jugada suma # más.
+Espadas afiadas|Sharp spades|Picas afiladas
+Cada carta de espadas na jogada rende mais #.|Each spade you play adds #.|Cada carta de picas en la jugada suma # más.
+Ouros de lei|Fine diamonds|Diamantes finos
+Cada carta de ouros na jogada rende mais #.|Each diamond you play adds #.|Cada carta de diamantes en la jugada suma # más.
+Paus da mata|Wild clubs|Tréboles del bosque
+Cada carta de paus na jogada rende mais #.|Each club you play adds #.|Cada carta de tréboles en la jugada suma # más.
+Corte real|Royal court|Corte real
+Cada valete, dama ou rei na jogada rende mais #.|Each jack, queen or king you play adds #.|Cada jota, reina o rey en la jugada suma # más.
+Par perfeito|Perfect pair|Par perfecto
+Par e dois pares rendem o dobro.|Pair and two pair count double.|El par y el doble par valen el doble.
+Fila certa|Straight line|Fila perfecta
+Sequência e flush rendem mais #.|Straights and flushes add #.|La escalera y el color suman # más.
+Mão leve|Light fingers|Mano ligera
+Você ganha uma troca a mais por rodada.|You get one more swap per round.|Ganas un cambio más por ronda.
+Bolso fundo|Deep pocket|Bolsillo hondo
+Você joga com oito cartas na mão.|You play with eight cards in hand.|Juegas con ocho cartas en la mano.
+Café quente|Hot coffee|Café caliente
+Recupera # de vida a cada rodada.|Recover # life every round.|Recuperas # de vida en cada ronda.
+Fôlego|Second wind|Aliento
+Mais # de vida, agora e no máximo.|# more life, now and at most.|# más de vida, ahora y en el máximo.
+Contragolpe|Counterstrike|Contragolpe
+Quando você defende, metade da defesa volta no rival.|When you defend, half of it hits back at your rival.|Cuando te defiendes, la mitad de la defensa vuelve al rival.
+Golpe dobrado|Double strike|Golpe doble
+Uma vez por mesa, a jogada vale o dobro.|Once per table, your play counts double.|Una vez por mesa, la jugada vale el doble.
+Tinta fresca|Fresh paint|Tinta fresca
+Uma vez por mesa, pinte as cartas escolhidas com o naipe da primeira.|Once per table, paint the chosen cards with the suit of the first one.|Una vez por mesa, pinta las cartas elegidas con el palo de la primera.
+Vida:|Life:|Vida:
+Um rival tranquilo, para aquecer.|An easygoing rival, to warm up.|Un rival tranquilo, para calentar.
+Ataca com jogos melhores.|Attacks with better hands.|Ataca con mejores juegos.
+Forte, e com muita vida.|Strong, and with plenty of life.|Fuerte, y con mucha vida.
+A cada três rodadas, o ataque vem dobrado.|Every three rounds, the attack comes doubled.|Cada tres rondas, el ataque viene doble.
+A cada rodada, prende um naipe da sua mão.|Every round, locks one suit in your hand.|En cada ronda, bloquea un palo de tu mano.
+Encerrar esta aventura|End this adventure|Terminar esta aventura
+Descansar|Rest|Descansar
+Recupera # de vida, sem poder novo.|Recover # life, with no new power.|Recuperas # de vida, sin poder nuevo.
+Rei da noite|King of the night|Rey de la noche
+Vença uma noite de jogos|Win a game night|Gana una noche de juegos
+Lenda das cartas|Card legend|Leyenda de las cartas
+Complete a aventura de cartas|Complete the card adventure|Completa la aventura de cartas
+Vai atacar com:|Will attack with:|Va a atacar con:
+Ataque dobrado:|Double attack:|Ataque doble:
+Naipe preso:|Locked suit:|Palo bloqueado:
+Escolha até cinco cartas|Choose up to five cards|Elige hasta cinco cartas
+Até cinco cartas por jogada|Up to five cards per play|Hasta cinco cartas por jugada
+Troque até três cartas por vez|Swap up to three cards at a time|Cambia hasta tres cartas por vez
+Trocar|Swap|Cambiar
+Trocar (#)|Swap (#)|Cambiar (#)
+Defender|Defend|Defender
+Atacar|Attack|Atacar
+Defesa #|Defense #|Defensa #
+Defesa de #|Defense of #|Defensa de #
+Você segurou o ataque|You held off the attack|Aguantaste el ataque
+@ atacou:|@ attacked:|@ atacó:
+Barão atacou:|The Baron attacked:|El Barón atacó:
+Mesa vencida!|Table won!|¡Mesa ganada!
+Aventura completa!|Adventure complete!|¡Aventura completa!
+Fim da aventura|End of the adventure|Fin de la aventura
+Escolher um poder|Choose a power|Elegir un poder
+Carta alta, #|High card, #|Carta alta, #
+Par, #|Pair, #|Par, #
+Dois pares, #|Two pair, #|Doble par, #
+Trinca, #|Three of a kind, #|Trío, #
+Sequência, #|Straight, #|Escalera, #
+Flush, #|Flush, #|Color, #
+Full house, #|Full house, #|Full, #
+Quadra, #|Four of a kind, #|Póker, #
+Straight flush, #|Straight flush, #|Escalera de color, #
+Carta alta:|High card:|Carta alta:
+Par:|Pair:|Par:
+Dois pares:|Two pair:|Doble par:
+Trinca:|Three of a kind:|Trío:
+Sequência:|Straight:|Escalera:
+Flush:|Flush:|Color:
+Quadra:|Four of a kind:|Póker:
+Carta alta.|High card.|Carta alta.
+Par.|Pair.|Par.
+Dois pares.|Two pair.|Doble par.
+Trinca.|Three of a kind.|Trío.
+Sequência.|Straight.|Escalera.
+Flush.|Flush.|Color.
+Quadra.|Four of a kind.|Póker.
+Esta jogada vence a mesa:|This play wins the table:|Esta jugada gana la mesa:
+ataque!|attack!|¡ataca!
+O ataque dele acaba com a sua vida:|Their attack would finish you:|Su ataque acaba con tu vida:
+defenda.|defend.|defiéndete.
+Troque as cartas soltas antes de atacar.|Swap the loose cards before attacking.|Cambia las cartas sueltas antes de atacar.
+Seu melhor ataque agora:|Your best attack now:|Tu mejor ataque ahora:
 `;
