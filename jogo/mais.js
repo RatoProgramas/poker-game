@@ -117,6 +117,6 @@ const ACT={
  fase(i){if(+i===0&&!stat.cap[0]&&!stat.car)return capAbre(0);view('historia',i)},
  fasego(i,arm){arm('fasego'+i,()=>{const s=STAGES[i];start({mode:'carreira',stage:+i,who:s.who,chips:s.chips,lvl:s.lvl})})},
  revanche(i,arm){start({mode:'duelo',who:[+i],chips:2000,pace:8,lvl:2})},
- jogo(i){$('menu').close();openArc(i)},
+ jogo(i){$('menu').close();openArc(i)},jogonovo(i){$('menu').close();openArc(i,1)},
  lang(i){setLang(i);save();view('ajustes')}
 };

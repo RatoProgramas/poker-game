@@ -1,13 +1,20 @@
 /* Truco e Vinte e um, com os mesmos personagens */
-let AR=null,arT;const ARK={'21':{n:()=>({k:'21',who:9,ph:'bet',bet:50,me:[],op:[],say:''}),v:()=>bjV(),g:x=>bjGo(x),c:'av'},truco:{n:()=>newTruco(),v:()=>trV(),g:x=>trGo(x),c:'at',s:()=>trNext()}};
+let AR=null,arT;const ARK={'21':{n:()=>({k:'21',who:9,ph:'bet',bet:50,me:[],op:[],say:''}),v:()=>bjV(),g:x=>bjGo(x),c:'av',s:()=>{if(AR.ph==='op')later(bjOp,800)}},truco:{n:()=>newTruco(),v:()=>trV(),g:x=>trGo(x),c:'at',s:()=>trNext()}};
 const arOn=()=>!!AR,arc=()=>$('arc'),later=(f,ms)=>{clearTimeout(arT);const a=AR;arT=setTimeout(()=>AR===a&&f(),ms*velo('vr'))};
-function openArc(k){clearTimeout(timer);if(RF)redoExit();if(!HOME)showHome();showArc(k,ARK[k].n());ARK[k].s?.()}
+/* Partidas em andamento ficam guardadas: fechar o jogo no meio não perde nada */
+let ARS={};try{ARS=JSON.parse(localStorage.getItem('poker-ar'))||{}}catch(e){}
+const arGrava=()=>{try{localStorage.setItem('poker-ar',JSON.stringify(ARS))}catch(e){}},arFim=o=>!!(o.acab||o.fim||o.ph==='end'&&(/^truco/.test(o.k)&&Math.max(...o.pt)>=12));
+function arGuarda(){const o=AR;if(!o||NET||o.spec||!arK||arK==='pac'||o.ph==='wait')return;if(arK==='21'?!['play','op'].includes(o.ph):arFim(o))delete ARS[arK];else ARS[arK]=o;arGrava()}
+let arK='';
+function openArc(k,novo){clearTimeout(timer);if(RF)redoExit();if(!HOME)showHome();const v=ARS[k];if(novo||!v)delete ARS[k];arK=k;
+  if(v&&!novo)try{showArc(k,structuredClone(v));ARK[k].s?.();return void toast('Partida retomada')}catch(e){clearTimeout(arT);delete ARS[k];arK=k}
+  showArc(k,ARK[k].n());ARK[k].s?.()}
 function showArc(k,o){AR=o;$('home').hidden=true;arc().hidden=false;arc()._h='';arc().className=ARK[k].c;arc().scrollTop=0;arDraw()}
 function closeArc(){if(NET?.tk)return netLeave();shutArc();showHome()}
-function shutArc(){clearTimeout(arT);AR=null;arc().hidden=true;arc()._h=''}
+function shutArc(){clearTimeout(arT);AR=null;arK='';arc().hidden=true;arc()._h=''}
 const bk='<div class="c back"></div>',arTop=(t,s)=>`<div class="atop"><button data-x="sair" aria-label="Voltar">‹</button><h2>${t}</h2><b>${s}</b>${NET?.tk?'<button data-rx="1" aria-label="Enviar mensagem"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16q2 0 2 2v10q0 2-2 2h-8l-6 5v-5H4q-2 0-2-2V5q0-2 2-2z"/></svg></button>':''}</div>`;
 const arFace=()=>`<div class="aface ${AR.mood||''}">${FACES[AR.who]}<b>${WHO[AR.who].n}</b>${AR.say?`<span class="asay">${esc(AR.say)}</span>`:''}</div>`;
-function arDraw(){if(!AR)return;set(arc(),`<div class="ain">${ARK[AR.k].v()}</div>`)}
+function arDraw(){if(!AR)return;arGuarda();set(arc(),`<div class="ain">${ARK[AR.k].v()}</div>`)}
 /* Vinte e um: a banca para no 17; vinte e um de saída paga 3 por 2 */
 const bjN=cs=>{let t=0,a=0;for(const c of cs){const r=c%13;t+=r===12?11:r>=8?10:r+2;if(r===12)a++}while(t>21&&a){t-=10;a--}return t};
 function bjV(){const o=AR,B=stat.bj,end=o.ph==='end',hid=o.ph==='play';if(!o.me.length)B.c=Math.max(0,B.c);
@@ -58,3 +65,6 @@ function trNext(){const o=AR;if(o.ph!=='play')return;
     o.t[1]=h.splice(i,1)[0];o.turn=0;o.say='';beep('card');arDraw();trNext()},950)}
 $('arc').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b||b.disabled||!AR)return;const x=b.dataset.x;if(x==='sair')return closeArc();marcaDia();ARK[AR.k].g(x)});
 V.trucor=()=>top1('Truco','novo')+`<p>Um contra um, até 12 pontos. Cada mão tem três rodadas: ganha quem levar duas.</p><p>A carta virada define a manilha, que é a seguinte na ordem e a mais forte. Entre manilhas: paus, copas, espadas, ouros. Fora elas, a ordem é 3, 2, A, K, J, Q, 7, 6, 5, 4.</p><p>Pedir truco faz a mão valer 3, depois 6, 9 e 12. O outro aceita, aumenta ou corre. Rodada empatada: vale quem ganhou a primeira.</p><p class="note">Partidas: ${stat.tru.v} vencidas, ${stat.tru.d} perdidas.</p><button class="go" data-m="jogo" data-i="truco">Jogar</button>`;
+
+// Nas telas de regras, o botão de jogar vira "continuar" quando há partida guardada
+view=(f=>(n,i)=>{f(n,i);for(const b of $('view').querySelectorAll('[data-m=jogo]'))if(ARS[b.dataset.i]&&b.dataset.i!=='21'){const t=b.textContent.trim();b.classList.add('go');b.textContent=t==='Jogar'?'Continuar partida':t+': continuar';b.insertAdjacentHTML('afterend',`<button class="item" data-m="jogonovo" data-i="${b.dataset.i}"><b>Começar outra</b><span>A partida guardada será trocada</span></button>`)}})(view);

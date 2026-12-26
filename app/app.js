@@ -12,12 +12,17 @@ V.instalar=()=>top1('Instalar')+(instP?'<p>O jogo ganha um ícone no seu celular
  :'<div class="insta"><p>O jogo ganha um ícone no seu celular, abre em tela cheia e funciona sem internet.</p><ol><li>Abra esta página no Chrome.</li><li>Toque nos três pontinhos, no alto da tela.</li><li>Escolha Instalar aplicativo ou Adicionar à tela inicial.</li></ol></div>')
  +'<h3>Já jogava antes?</h3><p>Crie um código em Perfil, Cópia de segurança, no jogo antigo. Depois cole aqui.</p>'+go1('copiaseg','Trazer meu progresso');
 ACT.instala=async()=>{const e=instP;if(!e)return view('instalar');instP=null;e.prompt();await e.userChoice.catch(()=>{});view('instalar')};
-drawHome=(f=>()=>{f();const k=$('home').querySelector('.hb[data-m=amigos] span')?.lastChild;if(k)k.textContent='Desafios';if(!naTela()&&!$('home').querySelector('.mmh'))$('home').querySelector('h1').insertAdjacentHTML('afterend',`<button class="mmh ja" data-m="instalar">${ico('plus')}<b>Instalar no celular</b></button>`)})(drawHome);
+drawHome=(f=>()=>{acApp();f();const k=$('home').querySelector('.hb[data-m=amigos] span')?.lastChild;if(k)k.textContent='Desafios';const r=$('home').querySelector('.tabs [data-m=ranking]');if(r){r.dataset.m='ach';r.lastChild.textContent='Conquistas'}if(!naTela()&&!$('home').querySelector('.mmh'))$('home').querySelector('h1').insertAdjacentHTML('afterend',`<button class="mmh ja" data-m="instalar">${ico('plus')}<b>Instalar no celular</b></button>`)})(drawHome);
 
 /* A mesa online, o ranking e o clube dependem do link do Claude */
 const SOLINK='No aplicativo, a mesa online, o ranking e o clube ainda não funcionam. Eles só abrem pelo link do Claude.';
 V.amigos=()=>top1('Com amigos')+go1('desafiar','Desafiar um amigo','Cada um na sua hora')+`<p class="note">${SOLINK}</p>`;
 V.clube=V.copa=V.marcar=V.maosem=()=>top1('Com amigos')+`<p>${SOLINK}</p>`;
+/* Sem clube nem chaves no app, essas conquistas só aparecem para quem já ganhou no link do Claude */
+const ACH0=ACH.filter(a=>a[0]==='copa'||a[0]==='temp'),semOn=h=>h.replace(/<button class="item[^>]*data-m="amigos"[^]*?<\/button>/g,'');
+function acApp(){for(const a of ACH0){const i=ACH.indexOf(a),t=!!stat.ach[a[0]];if(i>=0&&!t)ACH.splice(i,1);if(i<0&&t)ACH.push(a)}SALA.bandeira[2]=stat.ach.temp?'temp':'multi'}
+for(const v of['trucor','cachetar','buracor','trancar'])V[v]=(f=>i=>semOn(f(i)))(V[v]);
+V.fim=(f=>()=>f().replace(/ <b>\+\d+ pontos na liga\.<\/b>/,'').replace('data-m="ranking">Ver o ranking','data-m="hoje">Voltar para Hoje'))(V.fim);
 V.ranking=()=>top1('Ranking')+`<p>Você tem <b>${stat.lg[week().k]||0}</b> pontos nesta semana.</p><p class="note">${SOLINK}</p>`;
 rankLoad=async()=>{};
 

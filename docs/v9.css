@@ -21,7 +21,7 @@
 /* Sinais novos */
 .tl-pisca .eye{animation:blink .5s infinite!important}.tl-bico :is(.m0,.mh,.ms){display:none!important}.tl-bico .mo{display:inline!important}.tl-bico .ph{animation:ocu 1.6s ease-in-out infinite!important}.tl-barba .ph{animation:barba 2.6s ease-in-out infinite!important}@keyframes barba{0%,20%,100%{transform:none}35%,80%{transform:translateY(5px) rotate(5deg)}}
 /* Suspense */
-#table::before{content:"";position:absolute;inset:-70px -40px -160px;background:radial-gradient(ellipse 62% 34% at 50% 48%,#0000 40%,#0c0206c4);opacity:0;transition:opacity .8s;pointer-events:none;z-index:0}#table.drama::before{opacity:1}#table>*{position:relative}#felt{position:absolute!important}
+#table::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 62% 34% at 50% 48%,#0000 40%,#0c0206c4);opacity:0;transition:opacity .8s;pointer-events:none;z-index:0}#table.drama::before{opacity:1}#table>*{position:relative}#felt{position:absolute!important}
 .slow{animation:slow 2.1s cubic-bezier(.4,0,.2,1) backwards}.slow::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--back);box-shadow:inset 0 0 0 2px var(--card);opacity:0;animation:hide2 2.1s backwards}
 @keyframes slow{0%{transform:translateY(-60px) scale(.8);opacity:0}14%{transform:none;opacity:1}22%{transform:scale(1.12)}30%,44%{transform:scale(1.14) rotate(-1.600deg)}37%,51%{transform:scale(1.14) rotate(1.600deg)}58%{transform:scale(1.18)}78%{transform:scale(1.18,1.18) scaleX(.02)}92%{transform:scale(1.12)}100%{transform:none}}@keyframes hide2{0%,77%{opacity:1}78%,100%{opacity:0}}
 .od{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3}.od b,.od0{animation:pop .35s backwards}.od b{display:block;background:var(--gold);color:#3b0913;border-radius:11px;padding:1px 8px;font-size:15px}.od [data-k='4'],.od0[data-k='4'],.od [data-k='5'],.od0[data-k='5']{animation-delay:1.8s}
@@ -80,7 +80,7 @@ dialog .rvb{display:flex;gap:14px;align-items:center;text-align:left;margin-bott
 .seg.tb:has(:nth-child(4)) button{padding-inline:2px}
 @media(max-width:350px){.seg.tb:has(:nth-child(4)) button{font-size:14px}.sv button{min-width:0;overflow-wrap:anywhere}}[data-txt='2'] .seg.tb:has(:nth-child(4)) button{font-size:14px}
 [data-m^=copa]{min-width:78px}.sv button{overflow-wrap:anywhere}
-@media(orientation:landscape) and (max-height:520px){#table::before{inset:-80px -100vw}}
+@media(orientation:landscape) and (max-height:520px){}
 @media(max-width:350px){header h1{font-size:18px}}
 
 @media(max-width:350px){dialog [data-m=cashgo]{display:block;text-align:left;padding:12px 14px}dialog [data-m=cashgo]>*{display:block}}[data-txt='2'] dialog [data-m=cashgo]{display:block;text-align:left;padding:12px 14px}[data-txt='2'] dialog [data-m=cashgo]>*{display:block}

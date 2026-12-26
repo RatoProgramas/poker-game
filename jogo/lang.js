@@ -2195,7 +2195,14 @@ Procurando…|Checking…|Buscando…
 Baixando a versão nova…|Downloading the new version…|Descargando la nueva versión…
 Você já tem a versão mais nova.|You already have the latest version.|Ya tienes la versión más nueva.
 Não deu para procurar.|Could not check.|No se pudo buscar.
-Confira a internet.|Check your internet.|Revisa tu internet.`;
+Confira a internet.|Check your internet.|Revisa tu internet.
+Partida retomada|Game resumed|Partida retomada
+Continuar partida|Continue game|Continuar partida
+Começar outra|Start another|Empezar otra
+A partida guardada será trocada|The saved game will be replaced|La partida guardada se reemplazará
+Um contra um: continuar|One on one: continue|Uno contra uno: continuar
+Em duplas, com o computador: continuar|In pairs, with the computer: continue|En parejas, con la computadora: continuar
+Voltar para Hoje|Back to Today|Volver a Hoy`;
 let LMAP=null,LOBS=null;
 const LRX=[[/^(.+) está pensando$/u,'$1 is thinking','$1 está pensando'],[/^(.+) ganhou$/u,'$1 won','$1 ganó'],[/^(.+) levou o pote$/u,'$1 took the pot','$1 se llevó el bote'],[/^(.+) venceu!$/u,'$1 won!','¡Ganó $1!'],[/^(.+) voltou\.$/u,'$1 is back.','$1 volvió.'],[/^(.+) saiu; o computador joga no lugar\.$/u,'$1 left; the computer plays instead.','$1 salió; juega la computadora.'],[/^Mesa de (.+)$/u,"$1's table",'Mesa de $1'],[/^(.+) \(desistiu\)$/u,'$1 (folded)','$1 (se retiró)'],[/^(.+) dividem o pote$/u,'$1 split the pot','$1 dividen el bote']];
 const LCARD=/^(10|[2-9AKQJ]) de (espadas|copas|ouros|paus)$/,LSU={espadas:['spades','picas'],copas:['hearts','corazones'],ouros:['diamonds','diamantes'],paus:['clubs','tréboles']};
