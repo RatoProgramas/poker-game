@@ -226,4 +226,146 @@ Pode deixar os efeitos ligados.|You can keep the effects on.|Puedes dejar los ef
 quadros por segundo|frames per second|cuadros por segundo
 quadros atrasados|late frames|cuadros atrasados
 Modo economia ligado|Battery saver on|Modo ahorro activado
+Canastra|Canasta|Canasta
+Canastra em duplas|Partners Canasta|Canasta en parejas
+A clássica, só de iguais|The classic, matching ranks|La clásica, solo de iguales
+Um contra um, até #|One on one, up to #|Uno contra uno, hasta #
+Crapô|Crapette|Crapette
+Paciência a dois|Two-player solitaire|Solitario de a dos
+Tudo na mesa|Everything on the table|Todo en la mesa
+Três Picos|TriPeaks|Tres Picos
+Uma acima, uma abaixo|One up, one down|Una arriba, una abajo
+Uma acima ou uma abaixo|One up or one down|Una arriba o una abajo
+Em duplas|In pairs|En parejas
+A versão clássica, com dois baralhos.|The classic version, with two decks.|La versión clásica, con dos barajas.
+Aqui só valem jogos de cartas do mesmo valor, sem sequências.|Only melds of the same rank count here, no runs.|Aquí solo valen juegos de cartas del mismo valor, sin escaleras.
+Cada jogo aceita até três, com pelo menos duas cartas normais.|Each meld takes up to three, with at least two natural cards.|Cada juego acepta hasta tres, con al menos dos cartas normales.
+Canastra:|Canasta:|Canasta:
+sete cartas ou mais.|seven cards or more.|siete cartas o más.
+Só bate quem tem uma.|You need one to go out.|Solo cierra quien tiene una.
+Primeira baixada:|First meld:|Primera bajada:
+Primeira baixada: # pontos|First meld: # points|Primera bajada: # puntos
+# pontos|# points|# puntos
+precisa somar # pontos, # depois de mil e # depois de dois mil.|it must be worth # points, # once you pass a thousand and # once you pass two thousand.|debe sumar # puntos, # después de mil y # después de dos mil.
+Dá para baixar vários jogos juntos.|You can lay down several melds together.|Puedes bajar varios juegos a la vez.
+Ás e # valem #, do # ao rei #, e as outras #.|Aces and #s are worth #, # to king #, and the rest #.|El as y el # valen #, del # al rey #, y las demás #.
+leva inteiro quem tem um par igual à carta de cima, ou um jogo dela na mesa.|you take all of it if you hold a pair matching the top card, or have a meld of it on the table.|se lo lleva entero quien tiene un par igual a la carta de arriba, o un juego de ella en la mesa.
+Um # no lixo deixa ele preso:|A # in the pile freezes it:|Un # en el pozo lo congela:
+aí, só com o par.|then only a pair will do.|ahí, solo con el par.
+Três:|Threes:|Treses:
+o vermelho vai direto para a mesa e vale #.|red ones go straight to the table and are worth #.|el rojo va directo a la mesa y vale #.
+O preto tranca o lixo por uma vez.|A black one blocks the pile for one turn.|El negro bloquea el pozo por un turno.
+Um contra um, cada um recebe # cartas e compra duas por vez.|One on one, each player gets # cards and draws two at a time.|Uno contra uno, cada uno recibe # cartas y roba dos por turno.
+Um contra um, dez cartas para cada um.|One on one, ten cards each.|Uno contra uno, diez cartas para cada uno.
+Junte trincas do mesmo valor ou sequências do mesmo naipe, de três ou mais cartas.|Build sets of the same rank or runs of the same suit, three cards or more.|Junta tríos del mismo valor o escaleras del mismo palo, de tres o más cartas.
+O que não combina são as sobras:|Whatever does not combine is deadwood:|Lo que no combina son las sobras:
+figuras valem #, o ás vale # e as outras, o próprio número.|face cards are worth #, the ace # and the rest their number.|las figuras valen #, el as # y las demás, su número.
+Bater:|Knock:|Cerrar:
+com até # pontos de sobras.|with up to # points of deadwood.|con hasta # puntos de sobras.
+O outro ainda encosta cartas nos seus jogos, e você ganha a diferença.|Your rival may still add cards to your melds, and you win the difference.|El otro todavía puede agregar cartas a tus juegos, y ganas la diferencia.
+Se as sobras dele forem iguais ou menores, os pontos e mais # são dele.|If their deadwood is equal or lower, they get the points plus #.|Si sus sobras son iguales o menores, los puntos y # más son suyos.
+Gin:|Gin:|Gin:
+sem nenhuma sobra, você ganha # a mais.|with no deadwood at all, you get # extra.|sin ninguna sobra, ganas # más.
+Uma paciência disputada a dois, com dois baralhos.|A solitaire race for two, with two decks.|Un solitario disputado entre dos, con dos barajas.
+Vence quem esvaziar primeiro o próprio crapô, a pilha de # cartas.|The first to empty their own crapette, the #-card pile, wins.|Gana quien vacíe primero su crapette, la pila de # cartas.
+Casas do centro:|Center foundations:|Casas del centro:
+cada naipe sobe do ás ao rei.|each suit goes up from ace to king.|cada palo sube del as al rey.
+Se uma carta cabe ali, ela é obrigatória.|If a card fits there, you must play it.|Si una carta cabe ahí, es obligatoria.
+Colunas:|Columns:|Columnas:
+descem de um em um, alternando preto e vermelho.|go down one by one, alternating black and red.|bajan de uno en uno, alternando negro y rojo.
+Anda uma carta por vez, e coluna vazia recebe qualquer uma.|One card moves at a time, and an empty column takes any card.|Se mueve una carta por vez, y una columna vacía recibe cualquiera.
+No outro:|On your rival:|Sobre el otro:
+dá para jogar em cima do crapô ou do descarte do rival, com o mesmo naipe e um número acima ou abaixo.|you can play onto your rival's crapette or discard, same suit and one number up or down.|puedes jugar sobre el crapette o el descarte del rival, con el mismo palo y un número arriba o abajo.
+Quando não houver mais o que mover, vire uma carta do monte.|When there is nothing left to move, turn a card from the stock.|Cuando no haya más que mover, voltea una carta del mazo.
+Se ela servir, continue; se não, descarte e passe a vez.|If it fits, keep going; if not, discard it and pass.|Si sirve, sigue; si no, descártala y pasa el turno.
+Crapô!|Crapette!|¡Crapette!
+Quem esquece uma carta que cabia no centro perde a vez, se o outro gritar.|Miss a card that fit in the center and you lose your turn, if the other player calls it.|Quien olvida una carta que cabía en el centro pierde el turno, si el otro grita.
+Fique de olho no rival e use o botão.|Keep an eye on your rival and use the button.|Vigila al rival y usa el botón.
+É prima da Paciência, mas sem monte:|A cousin of Solitaire, but with no stock:|Es prima del Solitario, pero sin mazo:
+todas as cartas já estão na mesa.|all the cards are already on the table.|todas las cartas ya están en la mesa.
+Leve cada naipe do ás ao rei para as quatro casas.|Build each suit from ace to king on the four foundations.|Lleva cada palo del as al rey a las cuatro casas.
+A diferença:|The difference:|La diferencia:
+qualquer carta aberta pode andar, e leva junto tudo o que estiver por cima dela, mesmo fora de ordem.|any face-up card can move, taking everything on top of it along, even out of order.|cualquier carta abierta puede moverse, y se lleva todo lo que tenga encima, aunque no esté en orden.
+Coluna vazia só recebe rei.|An empty column only takes a king.|Una columna vacía solo recibe rey.
+Abra primeiro as cartas viradas.|Uncover the face-down cards first.|Abre primero las cartas boca abajo.
+Tire da mesa as cartas dos três picos.|Clear the cards from the three peaks.|Quita de la mesa las cartas de los tres picos.
+Só sai carta aberta que seja uma acima ou uma abaixo da carta do meio, de qualquer naipe.|You can only take a face-up card one above or one below the middle card, any suit.|Solo sale una carta abierta que sea una arriba o una abajo de la carta del medio, de cualquier palo.
+O ás encosta no rei e no #.|The ace touches both the king and the #.|El as se une al rey y al #.
+Quando nada servir, vire o monte.|When nothing fits, turn the stock.|Cuando nada sirva, voltea el mazo.
+Tirar várias seguidas, sem virar, faz uma sequência.|Taking several in a row, without turning, makes a streak.|Quitar varias seguidas, sin voltear, hace una racha.
+Você tem um curinga por partida:|You have one wild per game:|Tienes un comodín por partida:
+depois dele, qualquer carta aberta serve.|after it, any face-up card fits.|después de él, sirve cualquier carta abierta.
+Baixar|Lay down|Bajar
+Sobras|Deadwood|Sobras
+Sobras:|Deadwood:|Sobras:
+Sobras: #|Deadwood: #|Sobras: #
+pontos soltos|loose points|puntos sueltos
+depois do descarte|after discarding|después del descarte
+Crapô:|Crapette:|Crapette:
+Crapô: #|Crapette: #|Crapette: #
+Mova o que puder e depois vire uma carta do monte|Move what you can, then turn a card from the stock|Mueve lo que puedas y luego voltea una carta del mazo
+# na mesa|# on the table|# en la mesa
+Usar o curinga|Use the wild|Usar el comodín
+Sequência de #|Streak of #|Racha de #
+Use o curinga|Use the wild|Usa el comodín
+Precisa ser uma acima ou uma abaixo da carta aberta|It must be one above or one below the open card|Debe ser una arriba o una abajo de la carta abierta
+Há mais de um lugar: toque onde quer pôr|There is more than one place: tap where you want it|Hay más de un lugar: toca dónde ponerla
+A carta que você acabou de pegar não pode voltar|You cannot throw back the card you just took|La carta que acabas de tomar no puede volver
+Já dá para bater: escolha o descarte|You can knock now: choose your discard|Ya puedes cerrar: elige el descarte
+Já dá para bater:|You can knock now:|Ya puedes cerrar:
+escolha o descarte|choose your discard|elige el descarte
+Gin!|Gin!|¡Gin!
+Todas combinam|Everything combines|Todas combinan
+O monte acabou: ninguém pontua|The stock ran out: nobody scores|Se acabó el mazo: nadie suma
+O monte acabou:|The stock ran out:|Se acabó el mazo:
+ninguém pontua|nobody scores|nadie suma
+@ fez gin:|@ got gin:|@ hizo gin:
+@ fez gin: #|@ got gin: #|@ hizo gin: #
+# para você|# for you|# para ti
+Você tinha menos sobras: #|You had less deadwood: #|Tenías menos sobras: #
+@ tinha menos sobras: #|@ had less deadwood: #|@ tenía menos sobras: #
+Você bateu: #|You knocked: #|Cerraste: #
+@ bateu: #|@ knocked: #|@ cerró: #
+O descarte forma jogo com as suas cartas.|The discard makes a meld with your cards.|El descarte forma juego con tus cartas.
+O descarte não ajuda: compre do monte.|The discard does not help: draw from the stock.|El descarte no ayuda: roba del mazo.
+O descarte não ajuda:|The discard does not help:|El descarte no ayuda:
+compre do monte.|draw from the stock.|roba del mazo.
+Largue esta e faça gin.|Drop this one and go gin.|Suelta esta y haz gin.
+Largue esta e bata:|Drop this one and knock:|Suelta esta y cierra:
+as sobras estão baixas.|your deadwood is low.|las sobras son bajas.
+Esta é a que menos ajuda.|This one helps the least.|Esta es la que menos ayuda.
+Compre duas do monte|Draw two from the stock|Roba dos del mazo
+Compre do monte|Draw from the stock|Roba del mazo
+Faltam # pontos para baixar|# more points to lay down|Faltan # puntos para bajar
+Preso: #|Frozen: #|Congelado: #
+Canastra suja: #|Mixed canasta: #|Canasta sucia: #
+Canastra limpa: #|Clean canasta: #|Canasta limpia: #
+Dá para levar o lixo inteiro:|You can take the whole pile:|Puedes llevarte todo el pozo:
+aproveite.|go for it.|aprovecha.
+O lixo está preso por um #:|The pile is frozen by a #:|El pozo está congelado por un #:
+só um par na mão solta.|only a pair in hand frees it.|solo un par en la mano lo libera.
+O lixo não serve agora:|The pile is no use now:|El pozo no sirve ahora:
+Estas cartas já podem descer.|These cards are ready to lay down.|Estas cartas ya pueden bajar.
+Use o # para fechar o jogo.|Use the # to complete the meld.|Usa el # para cerrar el juego.
+Descarte esta:|Discard this one:|Descarta esta:
+ajuda pouco e não serve ao outro lado.|it helps little and is no use to the other side.|ayuda poco y no le sirve al otro lado.
+Cuidado:|Careful:|Cuidado:
+havia carta para as casas do centro|a card could have gone to the center|había carta para las casas del centro
+Ops, passou…|Oops, missed it…|Ups, se me pasó…
+Certo!|Correct!|¡Correcto!
+A vez é sua|It is your turn|Es tu turno
+Desta vez, nada foi esquecido|Nothing was missed this time|Esta vez no se olvidó nada
+Gritar "Crapô!"|Call "Crapette!"|Gritar "¡Crapette!"
+Descartar e passar a vez|Discard and pass|Descartar y pasar
+Descarte: #|Discard: #|Descarte: #
+Esta vai para as casas do centro:|This one goes to the center:|Esta va a las casas del centro:
+é obrigatória.|it is mandatory.|es obligatoria.
+Jogue esta em cima do outro.|Play this one on your rival.|Juega esta sobre el rival.
+Esta tem lugar em outra coluna.|This one fits in another column.|Esta cabe en otra columna.
+Nada mais a mover:|Nothing left to move:|Nada más que mover:
+vire o monte.|turn the stock.|voltea el mazo.
+Esta não serve:|This one does not fit:|Esta no sirve:
+descarte e passe a vez.|discard it and pass.|descarta y pasa.
+Carta virada|Turned card|Carta volteada
+Virar carta do monte|Turn a card from the stock|Voltear carta del mazo
 `;

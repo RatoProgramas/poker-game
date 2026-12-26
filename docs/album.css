@@ -27,3 +27,4 @@
 @media(orientation:landscape) and (max-height:520px){#home[data-fav]:not([data-fav='0']){--x:1}#home[data-fav]:not([data-fav='0']) :is(.play>span){display:none}#home[data-fav]:not([data-fav='0']) .play{min-height:46px}#home[data-fav]:not([data-fav='0']) .hb{min-height:48px}#home[data-fav]:not([data-fav='0']) .hb>span{font-size:13px;line-height:1.1}#home .fvr .bdg{display:none}#home[data-fav]:not([data-fav='0']) nav{gap:7px;padding-bottom:7px}}
 #home .fvr button{align-content:center}@media(max-width:340px){#home .fvr button{font-size:13px;letter-spacing:-.02em}}
 #view .tsm~.end.bnv h2{margin-top:20px}[data-txt='2'] .mis~.seg.tb button{font-size:15px;padding-inline:3px;min-width:0;letter-spacing:-.02em}
+[data-txt='2'] .mis~.seg.tb{flex-wrap:wrap}[data-txt='2'] .mis~.seg.tb button{flex:1 1 40%}

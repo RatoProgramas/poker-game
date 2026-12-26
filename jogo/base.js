@@ -1,6 +1,6 @@
 /* Base: ritmo, cópia de segurança e calendário do mês. */
 const VELN=[[0,'Devagar'],[1,'Normal'],[2,'Rápido'],[3,'Voando']];
-const NOVAS=['sue','cop','pfe','mau','rel','rv','sala','bis','tut','dom','gen','spi','fre','pir','tb','nv','sr','jor','vm','cam','pd','bau','fig','alb'];
+const NOVAS=['sue','cop','pfe','mau','rel','rv','sala','bis','tut','dom','gen','spi','fre','pir','yuk','tri','gin','can','crp','tb','nv','sr','jor','vm','cam','pd','bau','fig','alb'];
 mergeStat=(f=>(a,b)=>{const o=f(a,b),n=(b.ts||0)>(a.ts||0)?b:a;for(const k of NOVAS)o[k]=structuredClone(n[k]!==undefined?n[k]:STAT0[k]);o.cap={...a.cap,...b.cap};o.pr={d:Math.max(a.pr?.d||0,b.pr?.d||0)};o.cal={};for(const c of[a.cal,b.cal])for(const m in c||{})o.cal[m]=[...new Set([...(o.cal[m]||[]),...c[m]])].sort((x,y)=>x-y);return o})(mergeStat);
 
 /* Cópia de segurança: um código com todo o progresso. Ao voltar, junta com o que já existe e não apaga nada. */
