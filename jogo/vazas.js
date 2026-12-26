@@ -27,13 +27,13 @@ function suFim(o){const a=o.pt[0]+o.pt[2],w=a>60?0:a<60?1:-1,m=Math.max(a,120-a)
 function coFim(o){const l=o.pt.findIndex(p=>p===26);if(l>=0){o.pt=o.pt.map((_,i)=>i===l?0:26);o.lua=l;if(!l)unlock('lua')}else o.lua=-1;o.pt.forEach((p,i)=>o.pg[i]+=p);o.ph='end';const m=Math.min(...o.pg);o.acab=Math.max(...o.pg)>=50?1:0;o.w=o.pg[0]===m?0:o.pg.indexOf(m);for(let i=1;i<4;i++)o.mo[i]=o.pt[i]<6?'happy':'sad';if(o.acab)cgFim(o,o.w===0,'cop','copas');beep(o.acab?o.w?'tap':'win':o.pt[0]<6?'win':'tap')}
 /* Computador */
 function suBot(o,i){const L=vzLeg(o,i),O=c=>vzO(o,c),low=a=>a.slice().sort((x,y)=>suP(x)-suP(y)||O(x)-O(y))[0],hi=a=>a.slice().sort((x,y)=>suP(y)-suP(x)||O(y)-O(x))[0],n=vzN(o),fora=s=>[...Array(52).keys()].filter(c=>cS(c)===s&&VZ.sueca.ord(c)!==undefined&&!o.sai.includes(c)&&!o.h[i].includes(c)),chefe=c=>!fora(cS(c)).some(x=>VZ.sueca.ord(x)>VZ.sueca.ord(c));
-  if(Math.random()<[.3,.06,0][opt.lvl])return pick(L);const semT=L.filter(c=>cS(c)!==o.tf);
+  if(Math.random()<[.3,.06,0][nvl()])return pick(L);const semT=L.filter(c=>cS(c)!==o.tf);
   if(!n){const r=[1,3].map(k=>o.falta[(i+k)%4]),seg=semT.filter(c=>chefe(c)&&!r.some(f=>f[cS(c)]&&!f[o.tf]));if(seg.length)return hi(seg);const pc=o.falta[(i+2)%4],aj=semT.filter(c=>pc[cS(c)]&&!pc[o.tf]&&suP(c)<5);if(aj.length)return low(aj);const t=L.filter(c=>cS(c)===o.tf);if(t.length>4&&chefe(hi(t)))return hi(t);const z=semT.filter(c=>suP(c)<10);return low(z.length?z:semT.length?semT:L)}
   const w=vzW(o),pa=w%2===i%2,alta=o.t[w],p=o.t.reduce((a,c)=>a+(c===null?0:suP(c)),0),gan=L.filter(c=>O(c)>O(alta)&&(cS(c)===cS(alta)||cS(c)===o.tf)),ult=n===3,s=vzS(o);
   if(pa&&(ult||cS(alta)===o.tf&&chefe(alta)||cS(alta)===s&&chefe(alta)&&!o.falta[(i+1)%4][s])){const g=L.filter(c=>cS(c)!==o.tf||s===o.tf);return hi(g.length?g:L)}
   if(gan.length&&!pa){const m=gan.filter(c=>cS(c)===s&&s!==o.tf);if(ult)return m.length?hi(m):p>3?gan.sort((x,y)=>suP(x)-suP(y)||O(x)-O(y))[0]:semT.length?low(semT):low(gan);if(m.length){const b=m.filter(chefe);if(b.length)return hi(b)}else if(p>9&&s!==o.tf)return gan.sort((x,y)=>O(x)-O(y))[0]}
   return low(semT.length?semT:L)}
-function coBot(o,i){const L=vzLeg(o,i),n=vzN(o),R=c=>c%13,mx=a=>a.slice().sort((x,y)=>R(y)-R(x))[0],mn=a=>a.slice().sort((x,y)=>R(x)-R(y))[0],dq=o.sai.includes(10);if(Math.random()<[.3,.06,0][opt.lvl])return pick(L);
+function coBot(o,i){const L=vzLeg(o,i),n=vzN(o),R=c=>c%13,mx=a=>a.slice().sort((x,y)=>R(y)-R(x))[0],mn=a=>a.slice().sort((x,y)=>R(x)-R(y))[0],dq=o.sai.includes(10);if(Math.random()<[.3,.06,0][nvl()])return pick(L);
   if(!n){const e=L.filter(c=>cS(c)===0);if(!dq&&e.length&&!o.h[i].some(c=>cS(c)===0&&R(c)>9))return mx(e);const z=L.filter(c=>!(cS(c)===0&&R(c)>9&&!dq));return mn(z.length?z:L)}
   const s=vzS(o),f=L.filter(c=>cS(c)===s);if(!f.length){if(L.includes(10))return 10;const e=dq?[]:L.filter(c=>cS(c)===0&&R(c)>10);if(e.length)return mx(e);const h=L.filter(c=>cS(c)===1);return h.length?mx(h):mx(L)}
   const a=R(o.t[vzW(o)]),p=o.t.reduce((q,c)=>q+(c===null?0:coP(c)),0),ab=f.filter(c=>R(c)<a);if(s===0&&f.includes(10)&&a>10)return 10;const ab2=ab.filter(c=>c!==10);if(n===3&&!p){const z=f.filter(c=>c!==10);return z.length?mx(z):10}if(ab2.length)return mx(ab2);const z=f.filter(c=>c!==10&&!(s===0&&R(c)>10&&!dq)),y=z.length?z:f.filter(c=>c!==10);return y.length?n===3?mx(y):mn(y):f[0]}
@@ -76,8 +76,8 @@ function mmDo(o,i,x,cs=[]){if(o.turn!==i||o.ph==='end')return false;const h=o.h[
   if(!h.length){o.ph='end';o.pt[i]++;o.rs=i;o.acab=o.pt[i]>2?1:0;for(let j=1;j<4;j++)o.mo[j]=j===i?'happy won':'sad';if(i)say2(o,i,'Acabei!');if(o.acab)cgFim(o,!i,'mau','mau');beep(i?'tap':'win');return true}
   const r=cR(c);if(r===MJ){o.ph='naipe';return true}if(r===M7)o.pn+=2;if(r===MQ)o.dir=-o.dir;mmPassa(o,r===MA?2:1);return true}
 function mmBot(o,i){const h=o.h[i];if(o.ph==='naipe'){const n=[0,0,0,0];h.forEach(c=>n[cS(c)]++);return mmDo(o,i,'n'+n.indexOf(Math.max(...n)))}
-  const L=h.filter(c=>mmOk(o,c));if(!L.length)return mmDo(o,i,o.pg?'passar':'monte');const px=o.h[(i+o.dir+4)%4].length,v=c=>{const r=cR(c);return(r===MJ?-6:0)+([M7,MA,MQ].includes(r)?px<3?8:-1:0)+h.filter(x=>x!==c&&cS(x)===cS(c)).length+Math.random()*(opt.lvl?1:6)};
-  if(h.length===2)o.dizer=Math.random()>[.35,.12,.04][opt.lvl];return mmDo(o,i,'joga',[L.sort((a,b)=>v(b)-v(a))[0]])}
+  const L=h.filter(c=>mmOk(o,c));if(!L.length)return mmDo(o,i,o.pg?'passar':'monte');const px=o.h[(i+o.dir+4)%4].length,v=c=>{const r=cR(c);return(r===MJ?-6:0)+([M7,MA,MQ].includes(r)?px<3?8:-1:0)+h.filter(x=>x!==c&&cS(x)===cS(c)).length+Math.random()*(nvl()?1:6)};
+  if(h.length===2)o.dizer=Math.random()>[.35,.12,.04][nvl()];return mmDo(o,i,'joga',[L.sort((a,b)=>v(b)-v(a))[0]])}
 CG.mau={n:()=>newMau(),deal:mmDeal,bot:mmBot,do:mmDo,N:4};
 function mmV(){const o=AR,my=o.turn===0&&o.ph==='play',nz=o.turn===0&&o.ph==='naipe',end=o.ph==='end',h=o.h[0],ord=[1,2,3];
   return arTop('Mau-Mau',`${o.pt[0]} de 3`)+`<div class="mfs m3">${ord.map(i=>mFace(o,i,`${o.h[i].length} ${o.h[i].length===1?'carta':'cartas'}<br>${o.pt[i]} de 3`)).join('')}</div>

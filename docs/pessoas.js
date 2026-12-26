@@ -42,7 +42,7 @@ function motivo(){if(isOm()||isStud()||S.rule)return'';const h=S.p[0].cards,b=S.
   if(b.length<5){let f=0,s=0;const u=new Set([...h,...b]);for(const c of deckOf()){if(u.has(c))continue;const q=cat(score([...h,...b,c]));if(q===5)f++;else if(q===4)s++}if(f>6)return`${f} cartas completam o seu flush.`;if(s>6)return`${s} cartas completam a sua sequência.`}
   return k===3?'Sua trinca ganha da maioria das mãos.':k>kb?k===2?'Dois pares são bons, mas cuidado com a mesa.':Math.max(...b.map(c=>c%13))<=Math.max(...h.filter(c=>b.some(d=>d%13===c%13)||x===y).map(c=>c%13),-1)?'Seu par é o mais alto da mesa.':'Seu par não é o mais alto: jogue por potes pequenos.':'Você ainda não acertou nada na mesa.'}
 advice=(f=>()=>{const a=f(),m=motivo();if(m)a.t+=' '+m;return a})(advice);
-const aoVivo=()=>S.cfg.mode==='treinom'||opt.prof&&!daily()&&S.cfg.mode!=='tutorial';
+const aoVivo=()=>S.cfg.mode==='treinom'||opt.prof&&!S.cfg.lenda&&!daily()&&S.cfg.mode!=='tutorial';
 
 /* Mesa de treino: dá para voltar atrás */
 let UN=[];const unOk=()=>S.cfg.mode==='treinom'&&!RP&&!RF&&UN.length&&UN.at(-1).id===S.id&&UN.at(-1).hand===S.hand;
@@ -54,13 +54,13 @@ function pular(){clearTimeout(timer);let n=0;while(S.phase!=='end'&&n++<400){if(
 
 /* Final dramático: chance de cada um com as cartas abertas */
 let OD={k:''};const drama=()=>opt.dr&&S.reveal&&S.phase==='deal'&&!isStud()&&!isDraw()&&!RP;
-function chances(){const k=S.id+'|'+S.hand+'|'+S.board;if(OD.k===k)return OD.v;const L=S.p.map((p,i)=>i).filter(i=>!S.p[i].folded&&!S.p[i].out&&S.p[i].cards.length),w={};L.forEach(i=>w[i]=0);if(isHL()||isDraw()||L.length<2){OD={k,v:null};return null}
+function chances(){const k=S.id+'|'+S.hand+'|'+S.board;if(OD.k===k)return OD.v;const L=S.p.map((p,i)=>i).filter(i=>!S.p[i].folded&&!S.p[i].out&&S.p[i].cards.length),w={};L.forEach(i=>w[i]=0);if(isHL()||isDraw()||isPine()&&!S.st||L.length<2){OD={k,v:null};return null}
   const us=new Set([...S.board,...L.flatMap(i=>S.p[i].cards)]),d=deckOf().filter(c=>!us.has(c)),q=5-S.board.length;let N=0;const go=x=>{const b=[...S.board,...x],s=L.map(i=>hand(S.p[i].cards,b)),m=Math.max(...s),z=s.filter(v=>v===m).length;L.forEach((i,j)=>{if(s[j]===m)w[i]+=1/z});N++};
   if(!q)go([]);else if(q===1)d.forEach(c=>go([c]));else for(let t=0;t<(isOm()?120:500);t++){for(let j=0;j<q;j++){const r=j+rnd(d.length-j),a=d[j];d[j]=d[r];d[r]=a}go(d.slice(0,q))}
   L.forEach(i=>w[i]=Math.round(w[i]/N*100));OD={k,v:w};return w}
 
 /* Sua mesa: rivais, fichas, regra e cenário; dá para guardar */
-let CR=null;const crDef=()=>({n:'',who:[1,2,3],chips:1500,pace:8,bl:0,variant:'holdem',rule:'',lvl:opt.lvl,cen:'bar'});
+let CR=null;const crDef=()=>({n:'',who:[1,2,3],chips:1500,pace:8,bl:0,variant:'holdem',rule:'',lvl:nvl(),cen:'bar'});
 const crOk=c=>c&&Array.isArray(c.who)?{...crDef(),...c}:crDef();
 V.criar=()=>{const c=CR??=crOk(opt.mesas[0]),M=opt.mesas;return top1('Criar sua mesa','novo')+(M.length?`<h3 style="margin-top:0">Mesas guardadas</h3>${M.map((m,i)=>`<div class="sv"><button data-m="crvai" data-i="${i}"><b>${esc(m.n)}</b><span>${m.who.map(w=>WHO[w].n).join(', ')}</span></button><button class="hm" data-m="crtira" data-i="${i}" aria-label="Apagar">${ico('x')}</button></div>`).join('')}`:'')+
   `<h3>Rivais: ${c.who.length} de 4</h3><div class="esc">${Object.keys(BIO).map(w=>`<button data-m="crwho" data-i="${w}" aria-pressed="${c.who.includes(+w)}"><span class="fs big">${FACES[w]}</span>${WHO[w].n}</button>`).join('')}</div><h3>Cenário</h3><div class="cens c4">${Object.keys(CEN).map(k=>`<button data-m="crcen" data-i="${k}" aria-pressed="${c.cen===k}">${cenArt(k)}<span>${CENN[k]}</span></button>`).join('')}</div><h3>Regras</h3>

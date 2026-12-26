@@ -4,7 +4,7 @@ const AVP={pele:[['#f0cfb4',zPe('#f0cfb4')],['#e8b98c',zPe('#e8b98c')],['#d3a077
 const AVN=[['Pele',6],['Cabelo',7],['Cor do cabelo',6],['Acessório',14],['Fundo',6],['Cor da roupa',6],['Traje',7]];
 // Itens que se ganham jogando; os outros já vêm abertos
 const AVL={acc:{8:'m50',9:'torn',10:2,11:'blefe',12:'m200',13:'trei'},tra:{3:'m100',4:4,5:'ko',6:'#12'}},AVQ={acc:['Nenhum','Óculos','Óculos escuros','Bigode','Barba','Brincos','Boné','Chapéu','Fones','Coroa','Flor','Tapa-olho','Viseira','Óculos de estrela'],tra:['Camisa lisa','Camisa com gola','Listrada','Terno','Jaqueta','Capa de rei','Smoking dourado']};
-const okAv=a=>typeof a==='string'&&/^[0-5][0-6][0-5][0-9a-d][0-5][0-5][0-6]?$/.test(a)?a:'';
+let okAv=a=>typeof a==='string'&&/^[0-5][0-6][0-5][0-9a-d][0-5][0-5][0-6]?$/.test(a)?a:'';
 function AV(a){if(!okAv(a))return'';const[p,h,c,x,f,r,v=0]=[...a].map(q=>parseInt(q,36)),[sk,sh]=AVP.pele[p],H=AVP.cor[c],E=zE(H,.4),B=zC(H,.12),d=(e,g)=>zP(e,H)+zP(g||e.split(' ').map((n,i)=>i%2?n:64-n).join(' '),E);
   const tras=['',d('32 6 18 10 13 24 11 44 15 54 24 54 32 48'),zP('32 -5 18 -3 8 6 4 19 7 34 16 42 32 44',H)+zP('32 -5 46 -3 56 6 60 19 57 34 48 42 32 44',E)+zP('18 -3 8 6 4 19 16 14',B),d('32 -2 25 0 23 6 27 12 32 13'),'','',''][h];
   const frente=[zP('18.500 29 16.500 17 21 8.500 32 6 41 7 47.500 15 45.500 29 43.500 21.500 34 17.500 24 21.500 21 23',H)+zP('34 6.200 41 7 47.500 15 45.500 29 43.500 21.500 34 17.500',E)+zP('21 8.500 32 6 34 17.500 24 21.500',B),d('32 8 21 11 16.500 24 17 40 20.500 38 21 26 32 17'),d('32 9 18.500 13 18.500 28 23 18.500 32 16.500'),d('32 8 21 11 17.500 20 18 30 21.500 22 32 15.500'),'',d('32 -3 27 2 26 18 32 20'),d('32 1 27 8.500 19 5 20 14 15 16 18.500 29 23.500 18.500 27 21.500 32 17')][h];
@@ -47,12 +47,12 @@ let accT,accBusy;function accSave(){if(!Acc.ref)return;clearTimeout(accT);accT=s
 /* Replay de uma mão do histórico, na própria mesa */
 function replay(i){const h=stat.hist[i];if(!h)return;if(RF)redoExit();clearTimeout(timer);RP={S,h,i,k:0,on:true,home:HOME};hideHome();resetView();
   S={id:'r'+Date.now(),cfg:{mode:'replay',variant:h.va},rule:h.ru,st:3,tell:-1,hand:h.h,board:[],deck:[],phase:'bet',turn:-1,cur:0,minR:0,sb:h.sb||10,bb:h.bb||20,dealer:h.dl??0,reveal:true,win:null,log:[],
-    p:h.p.map((p,j)=>({n:j?p.n:'Você',who:p.w??Math.max(0,WHO.findIndex(w=>w.n===p.n)),av:p.av||'',chips:p.s??1500,cards:h.va==='stud'?p.c.slice(0,3):p.ini&&p.c.length?p.ini:p.c,bet:0,total:0,folded:false,out:!!p.o,say:''}))};
+    p:h.p.map((p,j)=>({n:j?p.n:'Você',who:p.w??Math.max(0,WHO.findIndex(w=>w.n===p.n)),av:p.av||'',chips:p.s??1500,cards:/stud|razz/.test(h.va)?p.c.slice(0,3):p.ini&&p.c.length?p.ini:p.c,bet:0,total:0,folded:false,out:!!p.o,say:''}))};
   $('menu').close();render();rpTick(900)}
 const rpTick=ms=>{clearTimeout(timer);if(RP?.on)timer=setTimeout(rpStep,ms)};
 function rpStep(){if(!RP)return;const{h}=RP,l=h.l[RP.k++];
   if(!l){if(S.phase==='end')return;S.lastPot=h.pot;S.phase='end';S.turn=-1;S.win={ids:h.w,amt:h.am||[],show:h.sh??h.d!=='Todos desistiram',desc:h.d,cards:h.wc||[],lo:h.lo};S.p.forEach((p,i)=>{p.bet=p.total=0;p.say='';if(h.p[i].e!==undefined)p.chips=h.p[i].e});h.w.forEach((i,k)=>{if(h.am)S.p[i].say='+'+fmt(h.am[k])});RP.on=false;return render()}
-  if(l.b){S.p.forEach(p=>{p.bet=0;if(!p.folded)p.say=''});if(isDraw())S.p.forEach((p,i)=>{if(!p.folded)p.cards=h.p[i].c});else if(isStud()){S.st=l.b;S.p.forEach((p,i)=>p.cards=h.p[i].c.slice(0,p.folded?p.cards.length:l.b))}else S.board=h.b.slice(0,l.b);beep('card')}
+  if(l.b){S.p.forEach(p=>{p.bet=0;if(!p.folded)p.say=''});if(isDraw())S.p.forEach((p,i)=>{if(!p.folded)p.cards=h.p[i].hs?.[l.b-1]||h.p[i].c;S.st=l.b});else if(isStud()){S.st=l.b;S.p.forEach((p,i)=>p.cards=h.p[i].c.slice(0,p.folded?p.cards.length:l.b))}else S.board=h.b.slice(0,l.b);beep('card')}
   else{const p=S.p[l.i],d=Math.max(0,l.v-p.bet);p.chips-=d;p.bet+=d;p.total+=d;p.say=l.t;if(l.t==='desistiu')p.folded=true;else sayS(l.t)}
   S.turn=h.l[RP.k]?.i??-1;render();if(!l.b&&l.t!=='blind')bubble(l.i,l.t);rpTick(l.b?1500:l.t==='blind'?500:1200)}
 function replayCtl(c){const e=S.phase==='end';$('app').className='';set(c,`<div class="row"><button class="big" data-a="Rx">Sair</button>${e?'':`<button class="big call" data-a="Rs">Próximo</button>`}<button class="big go" data-a="${e?'Rr':'Rp'}">${e?'Ver de novo':RP.on?'Pausar':'Continuar'}</button></div>`)}

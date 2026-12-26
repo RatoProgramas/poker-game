@@ -86,10 +86,10 @@ function render(){
   const ck=hk+me.cards;
   if($('hc')._k!==ck){$('hc')._k=ck;const old=$('hc')._s===hk?$('hc')._c:[];$('hc')._s=hk;$('hc')._c=me.cards.slice();$('hc').innerHTML=me.cards.map((c,i)=>`<span class="${stu&&i>1&&i<6?'up':''}">${card(c,old.includes(c)?'':'new',`--dl:${old.length?120:300+i*150}ms`)}<i class="cv"></i></span>`).join('')}
   me.cards.forEach((c,i)=>$('hc').children[i].firstChild.classList.toggle('hit',!!hits&&hits.includes(c)));
-  $('hc').className=(me.folded?'gone':'')+(om?' four':'')+(isDraw()?' five':'')+(stu?' stud':'')+(hid()?' esp':'');$('hero').className=t===0?'mine':'';
+  $('hc').className=(me.folded?'gone':'')+(om?' four':'')+(isDraw()&&!isBad()?' five':'')+(stu?' stud':'')+(hid()?' esp':'');$('hero').className=t===0?'mine':'';
   num($('hN'),me.chips,wait);set($('hT'),me.bet||!me.say?'':me.say[0]==='+'?`<span class="plus">${esc(me.say)}</span>`:esc(me.say));
   set($('hb'),me.bet?stack(me.bet,3)+fmt(me.bet):'');set($('hD'),S.dealer===0?D:'');
-  let info='';if(HD.length&&hid()&&$('hc').dataset.ver!=='1')info='<span>Segure as cartas para espiar</span>';else if(HD.length)info=`Sua mão<b>${describe(hand(me.cards,S.board))}</b>${(opt.hint||S.cfg.mode==='treinom')&&!RP&&!me.folded&&!end&&live().length>1&&!odv?`<span>Chance: ${Math.round(heroOdds()*100)}%</span>`:odv&&odv[0]!=null?`<span class="od0" data-k="${S.board.length}">Chance: ${odv[0]}%</span>`:''}`;
+  let info='';if(HD.length&&hid()&&$('hc').dataset.ver!=='1')info='<span>Segure as cartas para espiar</span>';else if(HD.length)info=`Sua mão<b>${describe(hand(me.cards,S.board))}</b>${(opt.hint&&!S.cfg.lenda||S.cfg.mode==='treinom')&&!RP&&!me.folded&&!end&&live().length>1&&!odv?`<span>Chance: ${Math.round(heroOdds()*100)}%</span>`:odv&&odv[0]!=null?`<span class="od0" data-k="${S.board.length}">Chance: ${odv[0]}%</span>`:''}`;
   set($('h2'),info);$('prof').hidden=!(t===0&&!RP&&!daily()&&S.cfg.mode!=='tutorial'&&!aoVivo());controls();motion()}
 
 // Stud: as cartas de cada rival ficam na mesa, as abertas embaixo
@@ -187,7 +187,7 @@ function heroAct(type,to){
   
   const L=legal(0),e=heroOdds(),fair=1/live().length;
   unPoe();tip='';if(S.cfg.mode==='tutorial')S.step=(S.step||0)+1;else if(S.cfg.mode==='treinom'){const r=review(type,to);tip=`<b class="${r.g?'ok':'bad'}">${r.g?'Boa.':'Hum…'}</b> ${r.t}`}else if(!RF){leVer(type,L);estAct(type,L);
-    const r=review(type,to);if(!r.g&&r.l>0){S.errs=[...(S.errs||[]),{h:S.hand,c:S.p[0].cards,b:S.board,t:r.t,l:r.l,fix:r.fix}].sort((a,b)=>b.l-a.l).slice(0,3)}resumo(r,type);stat.dec++;stat.good+=r.g;{const w=semOf();w.d++;w.g+=r.g}if(opt.coach){tip=`<b class="${r.g?'ok':'bad'}">${r.g?'Boa.':'Hum…'}</b> ${r.t}`}
+    const r=review(type,to);if(!r.g&&r.l>0){S.errs=[...(S.errs||[]),{h:S.hand,c:S.p[0].cards,b:S.board,t:r.t,l:r.l,fix:r.fix}].sort((a,b)=>b.l-a.l).slice(0,3)}resumo(r,type);stat.dec++;stat.good+=r.g;{const w=semOf();w.d++;w.g+=r.g}if(opt.coach&&!S.cfg.lenda){tip=`<b class="${r.g?'ok':'bad'}">${r.g?'Boa.':'Hum…'}</b> ${r.t}`}
     if(S.raises&&L.call){stat.mem.f++;if(type==='fold')stat.mem.ff++}
     if(type==='raise'&&L.can){S.hRaise=true;S.hBluff=e<fair*.85}}
   go([type,to])}
@@ -202,11 +202,11 @@ function onEnd(){if(S.counted===S.hand)return;S.counted=S.hand;const me=S.p[0],w
     if(S.hBluff){stat.bt++;if(won&&!w.show){stat.bw++;unlock('blefe');track('blefe')}}
     if(w.show&&!me.folded&&S.hRaise){stat.mem.sd++;if(S.hBluff)stat.mem.bl++}
     if(won){stat.hw++;track('win');if(vr()!=='holdem')track('outra');stat.pot=Math.max(stat.pot,amt);unlock('prim');stat.var[vr()]=1;if(stat.var.holdem&&stat.var.omaha&&stat.var.short)unlock('tres');
-      if(w.show&&!cu){const v=hand(me.cards,S.board),k=cat(v),rs=me.cards.map(c=>c%13).sort((a,b)=>a-b)+'';if(me.cards.length===2&&rs==='0,5')unlock('72');if(k===5)track('flush');if(k===3)track('trinca');if(k===2)track('dois');if(k>=6)unlock(['full','quad','sf'][k-6]);if(describe(v)==='Royal flush')unlock('rf');
+      if(w.show&&!cu&&!isLow()){const v=hand(me.cards,S.board),k=cat(v),rs=me.cards.map(c=>c%13).sort((a,b)=>a-b)+'';if(me.cards.length===2&&rs==='0,5')unlock('72');if(k===5)track('flush');if(k===3)track('trinca');if(k===2)track('dois');if(k>=6)unlock(['full','quad','sf'][k-6]);if(describe(v)==='Royal flush')unlock('rf');
         if(S.log.some(x=>x.i===0&&x.t==='all-in'))unlock('allin');if(!stat.best||k>stat.best.k||k===stat.best.k&&v>stat.best.v)stat.best={k,v,d:describe(v),c:best5(me.cards,S.board)}}
       if(me.c0<S.bb*5)unlock('volta');if(S.cfg.mode!=='livre'&&S.cfg.mode!=='cash'&&S.p.some((p,i)=>i&&!p.out&&p.chips<=0)){unlock('ko');track('ko')}}
     if(stat.h>=100)unlock('cem');
-    stat.hist.unshift({h:S.hand,m:S.cfg.mode,ru:S.rule,va:vr(),b:S.board,l:S.log,w:w.ids,am:w.amt,wc:w.cards,sh:w.show,t:Date.now(),lo:w.lo,dl:S.dealer,sb:S.sb,bb:S.bb,dk:cu||S.cfg.team?undefined:S.full,d:w.show?w.desc:'Todos desistiram',pot:S.lastPot,x:me.chips-me.c0,p:S.p.map((p,i)=>({n:nm(i),c:p.cards,f:p.folded,o:p.out,w:p.who,...(p.ini&&isDraw()?{ini:p.ini}:{}),av:i?p.av||'':opt.av,s:p.c0,e:p.chips}))});stat.hist.length=Math.min(stat.hist.length,30)}
+    stat.hist.unshift({h:S.hand,m:S.cfg.mode,ru:S.rule,va:vr(),b:S.board,l:S.log,w:w.ids,am:w.amt,wc:w.cards,sh:w.show,t:Date.now(),lo:w.lo,dl:S.dealer,sb:S.sb,bb:S.bb,dk:cu||S.cfg.team||isLow()||isPine()?undefined:S.full,d:w.show?w.desc:'Todos desistiram',pot:S.lastPot,x:me.chips-me.c0,p:S.p.map((p,i)=>({n:nm(i),c:p.cards,f:p.folded,o:p.out,w:p.who,...(p.ini&&isDraw()?{ini:p.ini,...(isBad()?{hs:[...(p.hs||[]),p.cards.slice()]}:{})}:{}),av:i?p.av||'':opt.av,s:p.c0,e:p.chips}))});stat.hist.length=Math.min(stat.hist.length,30)}
   speak();save();accSave()}
 function speak(){const w=S.win,k=w.ids.find(i=>i);setTimeout(()=>{if(S.phase!=='end'||S.win!==w)return;
   if(k)voice(S.p[k].who,'win');if(k&&!w.show&&S.weak===k)talk(k,'bluff');else if(k&&S.lastPot>=S.bb*8&&Math.random()<.8)talk(k,'win');
@@ -238,7 +238,7 @@ $('ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   if(a==='play')return view('novo');
   if(a==='rebuy'){S.p[0].chips=S.cfg.chips;S.buys++;newHand();beep('deal');return next()}
   if(a==='leave')return S.cfg.mode==='cash'?gameOver():leaveFree();
-  if(a[0]==='T'){if(S.phase!=='troca')return;if(a==='Tk'){trocaFaz();beep('card');return next()}const c=+a.slice(1),L=S.sel,k=L.indexOf(c);k>=0?L.splice(k,1):L.length<3?L.push(c):toast('Dá para trocar até 3 cartas');beep('tap');return controls()}
+  if(a[0]==='T'){if(S.phase!=='troca')return;if(a==='Tk'){trocaFaz();beep('card');return next()}const c=+a.slice(1),L=S.sel,k=L.indexOf(c);k>=0?L.splice(k,1):isPine()?L.splice(0,1,c):L.length<(isBad()?4:3)?L.push(c):toast('Dá para trocar até 3 cartas');beep('tap');return controls()}
   if(a[0]==='C')return convGo(+a[1]);if(a==='rev')return revGo(0);
   if(a==='skip')return pular();if(a==='undo')return desfaz();
   if(S.turn!==0||S.phase!=='bet')return;const L=legal(0);

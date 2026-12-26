@@ -25,7 +25,7 @@ function dvVaza(o){const l=o.li,a=o.t[l],b=o.t[1-l],w=dvGan(o,a,b)?1-l:l,p=dvP(o
   if(o.k==='tute'&&dvTute(o,w)){o.sc[w]=Math.max(o.sc[w],200);o.tt=1;return dvFim(o,w)}}
 function dvFim(o,t){const[a,b]=o.sc,w=t??(a>b?0:b>a?1:-1);o.ph='end';if(w>=0)o.pt[w]++;o.acab=o.pt[w]>2?1:0;o.mood=w<0?'':w?'happy':'sad';o.say='';o.res=o.acab?w?WHO[o.who].n+' venceu a partida':'Você venceu a partida!':t!==undefined?w?WHO[o.who].n+' fez Tute!':'Você fez Tute!':w<0?'Empate: ninguém marca':w?WHO[o.who].n+' ganhou a mão':'Você ganhou a mão';if(o.acab)cgFim(o,!w,DV[o.k].st,o.k);voice(o.who,w>0?'win':'fold');beep(w===0?'win':'tap')}
 function dvGo(){const o=AR;if(!DV[o?.k])return;arDraw();if(o.ph==='ver')return later(()=>{dvVaza(o);dvGo()},1200);if(o.ph!=='play')return;
-  if(o.turn)later(()=>{const s=dvCan(o,1);if(s.length)dvCanta(o,1,s.includes(o.tf)?o.tf:s[0]);dvJoga(o,1,dvPensa(o,1,opt.lvl)[0]);beep('card');dvGo()},s1(o));else beep('turn')}
+  if(o.turn)later(()=>{const s=dvCan(o,1);if(s.length)dvCanta(o,1,s.includes(o.tf)?o.tf:s[0]);dvJoga(o,1,dvPensa(o,1,nvl())[0]);beep('card');dvGo()},s1(o));else beep('turn')}
 const s1=o=>dvCan(o,1).length?1300:850;
 function dvX(x){const o=AR;if(x==='prox'){if(o.ph!=='end')return;if(o.acab)AR=dvNew(o.k);else dvDeal(o);beep('deal');return dvGo()}
   if(x[0]==='k'){const s=+x[1];if(dvCan(o,0).includes(s)){dvCanta(o,0,s);arDraw()}return}if(x[0]==='c'&&dvJoga(o,0,+x.slice(1))){clearTimeout(arT);beep('card');dvGo()}}

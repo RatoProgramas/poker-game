@@ -1,13 +1,13 @@
 /* Base: ritmo, cópia de segurança e calendário do mês. */
 const VELN=[[0,'Devagar'],[1,'Normal'],[2,'Rápido'],[3,'Voando']];
-const NOVAS=['sue','cop','pfe','mau','rel','rv','sala','bis','tut','dom','gen','spi','fre','pir','noi','avt','yuk','tri','gin','can','crp','tb','nv','sr','jor','vm','cam','pd','bau','fig','alb'];
+const NOVAS=['sue','cop','pfe','mau','rel','rv','sala','bis','tut','dom','gen','spi','fre','pir','noi','avt','yuk','tri','gin','can','crp','tb','nv','sr','jor','vm','cam','pd','bau','fig','alb','tj','cab','apz','chi','pon','rou','mst','len','clb','ret'];
 mergeStat=(f=>(a,b)=>{const o=f(a,b),n=(b.ts||0)>(a.ts||0)?b:a;for(const k of NOVAS)o[k]=structuredClone(n[k]!==undefined?n[k]:STAT0[k]);o.cap={...a.cap,...b.cap};o.pr={d:Math.max(a.pr?.d||0,b.pr?.d||0)};o.cal={};for(const c of[a.cal,b.cal])for(const m in c||{})o.cal[m]=[...new Set([...(o.cal[m]||[]),...c[m]])].sort((x,y)=>x-y);return o})(mergeStat);
 
 /* Cópia de segurança: um código com todo o progresso. Ao voltar, junta com o que já existe e não apaga nada. */
 const b64u=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const soma32=t=>{let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);return(h>>>0).toString(36)};
 const zipa=async(u,m)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(m)).arrayBuffer());
-const BKO=['lvl','hint','snd','mus','vc','vr','eco','conv','ms','coach','four','felt','back','chip','nick','av','big','hand','voz','vib','gest','lang','deck','d3','noite','fala','espia','arr','cen','txt','dalt','rap','dr','prof','pula','mesas','decks','bri','fav'];
+const BKO=['lvl','hint','snd','mus','vc','vr','eco','conv','ms','coach','four','felt','back','chip','nick','av','big','hand','voz','vib','gest','lang','deck','d3','noite','fala','espia','arr','cen','txt','dalt','rap','dr','prof','pula','mesas','decks','bri','fav','apz','ler'];
 async function bkCria(){const o={};for(const k of BKO)o[k]=opt[k];const t=JSON.stringify({s:{...stat,hist:[]},o}),u=new TextEncoder().encode(t);let z='0',d=u;if(globalThis.CompressionStream)try{d=await zipa(u,new CompressionStream('deflate-raw'));z='1'}catch(e){d=u}const b=z+b64u(d);return'MP1.'+soma32(b)+'.'+b}
 // Só aceita dados com o mesmo formato dos nossos, e sem marcas de HTML
 function bkLimpa(x,n=0){if(n>9)return null;if(typeof x==='string')return x.replace(/[<>&"`]/g,'').slice(0,400);if(typeof x==='number')return Number.isFinite(x)?x:0;if(typeof x==='boolean'||x===null)return x;if(Array.isArray(x))return x.slice(0,400).map(y=>bkLimpa(y,n+1));if(typeof x==='object'){const o={};for(const k of Object.keys(x).slice(0,500))if(!/[<>&"'`]|__proto__/.test(k))o[k]=bkLimpa(x[k],n+1);return o}return null}

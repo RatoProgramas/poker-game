@@ -16,7 +16,7 @@ function voice(w,k){const v=VOZ[w];if(!v||!k||!opt.snd||!opt.voz||!ac)return;try
     g.gain.setValueAtTime(.0001,T);g.gain.linearRampToValueAtTime(k==='truco'?.5:.26,T+.02);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(A).connect(g);o.connect(B).connect(g);g.connect(master);o.start(T);o.stop(T+d+.02);t+=d+.025}}catch(e){}}
 
 /* Comemoração de mãos raras */
-function celebrate(){const w=S.win;if(!w.show||w.cards.length!==5||S.rule==='dois'||S.rule==='inverso'||RF)return;const v=score0(w.cards),k=cat0(v);if(k<7)return;const royal=k===8&&w.cards.some(c=>c%13===12)&&w.cards.some(c=>c%13===11);
+function celebrate(){const w=S.win;if(!w.show||w.cards.length!==5||isLow()||S.rule==='dois'||S.rule==='inverso'||RF)return;const v=score0(w.cards),k=cat0(v);if(k<7)return;const royal=k===8&&w.cards.some(c=>c%13===12)&&w.cards.some(c=>c%13===11);
   const e=document.createElement('div');e.className='fest k'+(royal?9:k);e.innerHTML=`<div class="rays"></div><div class="bf">${[...w.cards].sort((a,b)=>a%13-b%13).map((c,i)=>`<i style="--r:${(i-2)*11}deg;--d:${i*110}ms">${card(c)}</i>`).join('')}</div><strong>${esc(w.desc)}</strong><span>${esc(nm(w.ids[0]))}</span>`;$('app').append(e);
   const off=()=>e.remove();e.onclick=off;setTimeout(off,3000);setTimeout(()=>confetti(royal?90:50),500);setTimeout(()=>beep('ach'),300)}
 
@@ -67,7 +67,7 @@ V.hoje=()=>{const d=stat.day[today()];return top1('Hoje')+calH()+go1('desafio',a
 
 /* Refazer uma mão a partir de uma decisão */
 function redo(i,k){const h=stat.hist[i];if(!h?.dk)return;if(RP)replayExit();if(RF)redoExit();clearTimeout(timer);const b={S,i,k,x:h.x,home:HOME,h};
-  S={id:'f'+Date.now(),cfg:{mode:'refazer',variant:h.va,chips:1500,pace:8,lv:[h.sb,h.bb],stack:h.dk,lvl:opt.lvl},p:h.p.map((p,j)=>({...seat(p.w??j,p.s),n:j?p.n:'Você',av:p.av||''})),hand:h.h-1,dealer:(h.dl-1+h.p.length)%h.p.length,board:[],deck:[],phase:'idle',buys:1,errs:[],ch:[]};
+  S={id:'f'+Date.now(),cfg:{mode:'refazer',variant:h.va,chips:1500,pace:8,lv:[h.sb,h.bb],stack:h.dk,lvl:nvl()},p:h.p.map((p,j)=>({...seat(p.w??j,p.s),n:j?p.n:'Você',av:p.av||''})),hand:h.h-1,dealer:(h.dl-1+h.p.length)%h.p.length,board:[],deck:[],phase:'idle',buys:1,errs:[],ch:[]};
   newHand();for(const l of h.l.slice(0,k)){if(l.b){if(S.phase==='deal')street();continue}if(l.t==='blind')continue;if(S.phase!=='bet'||S.turn!==l.i)break;act(l.t==='desistiu'?'fold':l.t==='apostou'||l.t==='aumentou'||l.t==='all-in'&&l.v>S.cur?'raise':'call',l.v)}
   if(S.turn!==0){S=b.S;return toast('Não deu para refazer esta mão')}
   RF=b;hideHome();resetView();setAdv('Mesma situação. Agora, decida diferente.');$('menu').close();next()}

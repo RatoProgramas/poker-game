@@ -18,7 +18,7 @@ ACT.errnext=()=>{EP=null;view('erros')};
 
 /* Sua chance em cada etapa da mão, contra as cartas que os outros tinham */
 const OC=new Map();
-function oddsOf(h){if(h.va==='draw')return[];const key=h.h+'|'+h.p[0].c+'|'+h.b+'|'+h.pot;if(OC.has(key))return OC.get(key);const st=h.va==='stud',out=[],o=S;S={cfg:{variant:h.va},rule:h.ru};try{
+function oddsOf(h){if(/draw|badugi|pineapple/.test(h.va))return[];const key=h.h+'|'+h.p[0].c+'|'+h.b+'|'+h.pot;if(OC.has(key))return OC.get(key);const st=/stud|razz/.test(h.va),out=[],o=S;S={cfg:{variant:h.va},rule:h.ru};try{
   const cut=[{n:st?3:0,fo:new Set()}];let fo=new Set();for(const l of h.l){if(l.b)cut.push({n:l.b,fo:new Set(fo)});else if(l.t==='desistiu')fo.add(l.i)}
   for(const{n,fo}of cut){if(fo.has(0)||h.p[0].o)break;const P=h.p.map((p,i)=>({...p,i})).filter(p=>p.i&&!p.o&&!fo.has(p.i)),me=h.p[0].c,b=st?[]:h.b.slice(0,n),kn=P.every(p=>p.c.length);if(!P.length)break;
     let v;if(!kn)v=equity(me,b,P.length,300);else{const hs=[me,...P.map(p=>p.c)].map(c=>st?c.slice(0,n):c),used=new Set([...b,...h.p.flatMap(p=>st?p.c.slice(0,n):p.c)]),d=deckOf().filter(c=>!used.has(c)),need=st?hs.reduce((a,c)=>a+7-c.length,0):5-b.length,N=need?isOm()?90:320:1;let w=0;
@@ -41,7 +41,7 @@ const EVT=[{n:'Festa dos curingas',rule:'dois',d:'Todo 2 é curinga, do começo 
 const evOf=()=>{const[y,m,d]=week().k.split('-').map(Number);return Math.floor(Date.UTC(y,m-1,d)/6048e5)%EVT.length},wkend=()=>[0,6].includes(new Date().getDay());
 const TROF=(on,h)=>`<svg viewBox="0 0 64 64" style="--h:${h}deg" class="${on?'on':''}"><path d="M14 12H5q0 17 13 18M50 12h9q0 17-13 18" fill="none" stroke="currentColor" stroke-width="4"/><path d="M13 6h38q0 32-19 34Q13 38 13 6zM28 38h8v10h-8zM18 48h28v10H18z" fill="currentColor"/></svg>`;
 V.eventos=()=>{const i=evOf(),e=EVT[i],on=wkend(),t=stat.trof[week().k]!=null,c=k=>Object.values(stat.trof).filter(x=>x===k).length;return top1('Fim de semana','novo')+`<div class="stage hd ev"><svg viewBox="0 0 100 100">${EMB}</svg><h2>${e.n}</h2></div><p class="les">${e.d}</p><p>Torneio de 5 jogadores. Vença uma vez e o troféu é seu.</p>${t?'<p class="tip tok">Troféu conquistado! O próximo evento chega no outro sábado.</p>':''}${on?`<button class="go" data-m="evgo" ${''}>${armed==='evgo'?'Abandonar o jogo atual e começar':'Entrar no evento'}</button>`:'<p class="q"><b>Abre no sábado e no domingo.</b></p>'}<h3>Seus troféus</h3><div class="trofs">${EVT.map((x,k)=>`<div>${TROF(c(k),k*45)}<span>${x.n}</span>${c(k)>1?`<b>${c(k)}</b>`:''}</div>`).join('')}</div>`};
-ACT.evgo=(i,arm)=>{if(!wkend())return;const k=evOf(),e=EVT[k];arm('evgo',()=>start({mode:'evento',ev:k,rule:e.rule||null,variant:e.variant||'holdem',who:e.who||null,chips:1500,pace:6,n:4,lvl:Math.max(1,opt.lvl)}))};
+ACT.evgo=(i,arm)=>{if(!wkend())return;const k=evOf(),e=EVT[k];arm('evgo',()=>start({mode:'evento',ev:k,rule:e.rule||null,variant:e.variant||'holdem',who:e.who||null,chips:1500,pace:6,n:4,lvl:Math.max(1,nvl())}))};
 
 /* A mão como imagem */
 let IMG=null;const SP=['M12 1C9 6 2 9 2 14.500a5 5 0 0 0 8.800 3.200Q10.500 21 8 23h8q-2.500-2-2.800-5.300A5 5 0 0 0 22 14.500C22 9 15 6 12 1z','M12 22C9 17 1.500 13.500 1.500 7.500A5.300 5.300 0 0 1 12 5.500a5.300 5.300 0 0 1 10.500 2C22.500 13.500 15 17 12 22z','M12 1q3 6 8.500 11Q15 17 12 23 9 17 3.500 12 9 7 12 1z','M12 1a5 5 0 0 1 4.200 7.800 5 5 0 1 1-3 8.400Q13.500 21 16 23H8q2.500-2 2.800-5.800a5 5 0 1 1-3-8.400A5 5 0 0 1 12 1z'];

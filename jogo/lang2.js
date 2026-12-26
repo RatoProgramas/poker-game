@@ -517,4 +517,534 @@ O ataque dele acaba com a sua vida:|Their attack would finish you:|Su ataque aca
 defenda.|defend.|defiéndete.
 Troque as cartas soltas antes de atacar.|Swap the loose cards before attacking.|Cambia las cartas sueltas antes de atacar.
 Seu melhor ataque agora:|Your best attack now:|Tu mejor ataque ahora:
+Batuca os dedos na mesa|Drums fingers on the table|Tamborilea los dedos en la mesa
+Mexe no cabelo|Plays with the hair|Se toca el pelo
+Segura a aba do chapéu|Holds the hat brim|Se agarra el ala del sombrero
+Enrola uma trança|Twirls a braid|Se enrosca una trenza
+Cobre a boca com a mão|Covers the mouth|Se tapa la boca con la mano
+Mexe no pingente do colar|Fiddles with the pendant|Juega con el colgante
+Coça a orelha|Scratches an ear|Se rasca la oreja
+Toca na joia do turbante|Touches the turban jewel|Toca la joya del turbante
+Torce o bigode|Twists the mustache|Se retuerce el bigote
+Arruma a flor do cabelo|Fixes the flower in the hair|Se acomoda la flor del pelo
+Aperta o fone no ouvido|Presses the headphones|Se aprieta el auricular
+Alisa a barba|Strokes the beard|Se alisa la barba
+Mexe no brinco|Touches an earring|Se toca el arete
+Ajeita a gravata|Adjusts the bow tie|Se acomoda la corbata
+Ajeita os óculos de voo|Adjusts the flying goggles|Se acomoda las gafas de vuelo
+Enxuga a testa|Wipes the forehead|Se seca la frente
+Estampa|Pattern|Estampado
+Detalhe|Detail|Detalle
+Sem estampa|No pattern|Sin estampado
+Listras deitadas|Wide stripes|Rayas anchas
+Listras em pé|Upright stripes|Rayas verticales
+Xadrez|Plaid|Cuadros
+Pontinhos|Dots|Puntitos
+Losangos|Diamonds pattern|Rombos
+Naipes|Suits|Palos
+Raio|Lightning|Rayo
+Sem detalhe|No detail|Sin detalle
+Corrente|Chain|Cadena
+Pérolas|Pearls|Perlas
+Cachecol|Scarf|Bufanda
+Gravata|Tie|Corbata
+Suspensório|Suspenders|Tirantes
+Medalha|Medal|Medalla
+Estrela de xerife|Sheriff star|Estrella de sheriff
+Vestido da Dama|The Lady's dress|Vestido de la Dama
+Jaqueta de estrada|Road jacket|Chaqueta de ruta
+Roupa de show|Stage outfit|Ropa de show
+Camisa de festa junina|June festival shirt|Camisa de fiesta
+Vestido de gala|Evening gown|Vestido de gala
+Quimono|Kimono|Kimono
+Casaco de plumas|Feather coat|Abrigo de plumas
+Terno emprestado|Borrowed suit|Traje prestado
+Manto da noite|Night cloak|Manto de la noche
+Roupão de campeão|Champion's robe|Bata de campeón
+Roupa de mergulho|Wetsuit|Traje de buceo
+Jaqueta prateada|Silver jacket|Chaqueta plateada
+Suéter de pescador|Fisherman's sweater|Suéter de pescador
+Vestido de torneio|Tournament dress|Vestido de torneo
+Uniforme do estádio|Stadium uniform|Uniforme del estadio
+Farda de gala|Dress uniform|Uniforme de gala
+Camisa florida|Flowered shirt|Camisa floreada
+Trajes|Outfits|Trajes
+Traje de sempre|Usual outfit|Traje de siempre
+Vire amigo|Make friends|Hazte amigo
+Na mesa com os outros|At the table with others|En la mesa con los demás
+Amigos|Friends|Amigos
+Vive discutindo com|Always arguing with|Siempre discute con
+Come um bolinho, Nilo.|Have some cake, Nilo.|Come un pastelito, Nilo.
+Só se for de fubá, Célia.|Only if it's corn cake, Célia.|Solo si es de maíz, Célia.
+Está quieto hoje, hein?|Quiet today, huh?|¿Muy callado hoy, eh?
+Quieto eu penso melhor.|I think better quiet.|Callado pienso mejor.
+Bia, essa eu levo no grito!|Bia, I'll win this one shouting!|¡Bia, esta la gano a gritos!
+Grito não muda carta.|Shouting won't change cards.|Gritar no cambia cartas.
+Vai estudar, menina!|Go study, girl!|¡Ve a estudiar, niña!
+Já estudei você.|I already studied you.|Ya te estudié a ti.
+Moleque, respeita os mais velhos!|Kid, respect your elders!|¡Chico, respeta a los mayores!
+Respeito, mas não pago.|I respect, but I won't call.|Respeto, pero no pago.
+Zeca, larga esse blefe!|Zeca, drop that bluff!|¡Zeca, deja ese farol!
+Quem disse que é blefe?|Who said it's a bluff?|¿Quién dijo que es farol?
+Rafa, toca uma depois?|Rafa, play one later?|Rafa, ¿tocas una después?
+Se eu ganhar, toco duas.|If I win, I'll play two.|Si gano, toco dos.
+Esse silêncio está em dó menor.|This silence is in C minor.|Este silencio está en do menor.
+E você, desafinada.|And you're off-key.|Y tú, desafinada.
+Corrida na praia amanhã?|Beach run tomorrow?|¿Corremos en la playa mañana?
+Só se tiver onda depois.|Only if there's surf after.|Solo si hay olas después.
+Fôlego, Iara!|Breathe, Iara!|¡Aliento, Iara!
+Estou só esperando a onda.|I'm just waiting for the wave.|Solo espero la ola.
+Sua chance aqui é de #%.|Your chance here is #%.|Tu chance aquí es del #%.
+E a sua paciência, zero.|And your patience, zero.|Y tu paciencia, cero.
+Isso é xeque, Olga.|That's check, Olga.|Eso es jaque, Olga.
+Ainda não é mate.|Not mate yet.|Todavía no es mate.
+Célia, que cabelo lindo!|Célia, lovely hair!|¡Célia, qué lindo pelo!
+Foi você que fez, Lurdes!|You did it, Lurdes!|¡Lo hiciste tú, Lurdes!
+Amiga, desiste dessa.|Dear, fold this one.|Amiga, retírate de esta.
+Nem pensar, amiga.|No way, dear.|Ni pensarlo, amiga.
+Barão, essa cartola está torta.|Baron, that top hat is crooked.|Barón, esa galera está torcida.
+Ultraje! É o último corte.|Outrage! It's the latest cut.|¡Ultraje! Es el último corte.
+Pinta esse bigode, Barão!|You dye that mustache, Baron!|¡Te tiñes el bigote, Barón!
+É natural, madame.|It's natural, madam.|Es natural, madame.
+Vejo uma derrota, Barão.|I see a defeat, Baron.|Veo una derrota, Barón.
+Vire essa carta para lá.|Turn that card away.|Aparte esa carta.
+As cartas riem de você.|The cards laugh at you.|Las cartas se ríen de ti.
+Cartas não riem, Vitória.|Cards don't laugh, Vitória.|Las cartas no se ríen, Vitória.
+Vento bom hoje, piloto?|Good wind today, pilot?|¿Buen viento hoy, piloto?
+Bom para decolar, capitão.|Good for takeoff, captain.|Bueno para despegar, capitán.
+No mar isso seria tempestade.|At sea this would be a storm.|En el mar esto sería tormenta.
+No ar também.|In the air too.|En el aire también.
+E lá vem Tonhão com a bola!|And here comes Tonhão with the ball!|¡Y ahí viene Tonhão con la pelota!
+GOOOL! Narra essa, Juca!|GOAL! Call that one, Juca!|¡GOOOL! ¡Narra esa, Juca!
+Que jogada, minha gente!|What a play, folks!|¡Qué jugada, señores!
+Fala mais alto, Juca!|Speak up, Juca!|¡Habla más fuerte, Juca!
+Bento, sobrou pão?|Bento, any bread left?|Bento, ¿sobró pan?
+Para você, sempre sobra.|For you, always.|Para ti, siempre sobra.
+O padeiro cresceu na partida!|The baker is rising in this game!|¡El panadero creció en la partida!
+Foi o fermento, Juca.|It was the yeast, Juca.|Fue la levadura, Juca.
+Trouxe couve da horta, Bento.|I brought greens from my garden, Bento.|Traje col de la huerta, Bento.
+Faço uma torta amanhã.|I'll bake a pie tomorrow.|Mañana hago una tarta.
+Paga pra ver, Bento?|Calling, Bento?|¿Pagas por ver, Bento?
+Com você, eu pago.|With you, I call.|Contigo, pago.
+Dandara, me ensina a correr?|Dandara, teach me to run?|Dandara, ¿me enseñas a correr?
+Primeiro aprenda a parar.|First learn to stop.|Primero aprende a parar.
+Corre, Zeca!|Run, Zeca!|¡Corre, Zeca!
+Correr? Eu vou é aumentar!|Run? I'm going to raise!|¿Correr? ¡Voy a subir!
+Estatisticamente, você blefou.|Statistically, you bluffed.|Estadísticamente, faroleaste.
+Estatística não toca baixo.|Statistics can't play bass.|La estadística no toca el bajo.
+Quatro minutos para pagar, Bia?|Four minutes to call, Bia?|¿Cuatro minutos para pagar, Bia?
+Estou contando o seu medo.|I'm counting your fear.|Estoy contando tu miedo.
+Vitória, e a próxima carta?|Vitória, what's the next card?|Vitória, ¿y la próxima carta?
+Se eu contar, estraga.|If I tell, it spoils it.|Si lo cuento, se arruina.
+Você previu isso?|Did you foresee that?|¿Lo previste?
+Previ que você perguntaria.|I foresaw you'd ask.|Preví que preguntarías.
+Barão, devolva o meu navio.|Baron, give my ship back.|Barón, devuelva mi barco.
+Ganhei no jogo, capitão.|I won it fairly, captain.|Lo gané jugando, capitán.
+Maré virou, Barão.|The tide turned, Baron.|Cambió la marea, Barón.
+Eu compro outra maré.|I'll buy another tide.|Compro otra marea.
+Som bom para surfar, Rafa.|Good music for surfing, Rafa.|Buena música para surfear, Rafa.
+Fiz pensando no mar.|I made it thinking of the sea.|La hice pensando en el mar.
+Dança essa, Rafa!|Dance to this, Rafa!|¡Baila esta, Rafa!
+Só quando eu ganhar.|Only when I win.|Solo cuando gane.
+Eu chego antes, Dandara.|I get there first, Dandara.|Llego antes, Dandara.
+De avião é fácil!|Easy with a plane!|¡En avión es fácil!
+Vai decolar com essa mão?|Taking off with that hand?|¿Vas a despegar con esa mano?
+Aperta o cinto e veja.|Buckle up and watch.|Abróchate el cinturón y mira.
+Boa, @! Mereceu.|Nice, @! You earned it.|¡Bien, @! Lo mereces.
+Obrigado, @!|Thanks, @!|¡Gracias, @!
+Essa eu deixo passar.|I'll let this one go.|Esta la dejo pasar.
+Você é gente boa.|You're good people.|Eres buena gente.
+Fico feliz por você, @.|Happy for you, @.|Me alegro por ti, @.
+A próxima é sua.|The next one is yours.|La próxima es tuya.
+Sorte sua, @.|Lucky you, @.|Qué suerte, @.
+Sorte? Isso é talento.|Luck? That's talent.|¿Suerte? Eso es talento.
+Quero essas fichas de volta!|I want those chips back!|¡Quiero esas fichas de vuelta!
+Venha buscar, @.|Come and get them, @.|Ven a buscarlas, @.
+Isso não fica assim, @.|This isn't over, @.|Esto no queda así, @.
+Estou esperando.|I'm waiting.|Te espero.
+Janeiro|January|Enero
+Seu mês de janeiro|Your January|Tu mes de enero
+Sua retrospectiva de janeiro|Your January recap|Tu resumen de enero
+Fevereiro|February|Febrero
+Seu mês de fevereiro|Your February|Tu mes de febrero
+Sua retrospectiva de fevereiro|Your February recap|Tu resumen de febrero
+Março|March|Marzo
+Seu mês de março|Your March|Tu mes de marzo
+Sua retrospectiva de março|Your March recap|Tu resumen de marzo
+Abril|April|Abril
+Seu mês de abril|Your April|Tu mes de abril
+Sua retrospectiva de abril|Your April recap|Tu resumen de abril
+Maio|May|Mayo
+Seu mês de maio|Your May|Tu mes de mayo
+Sua retrospectiva de maio|Your May recap|Tu resumen de mayo
+Junho|June|Junio
+Seu mês de junho|Your June|Tu mes de junio
+Sua retrospectiva de junho|Your June recap|Tu resumen de junio
+Julho|July|Julio
+Seu mês de julho|Your July|Tu mes de julio
+Sua retrospectiva de julho|Your July recap|Tu resumen de julio
+Agosto|August|Agosto
+Seu mês de agosto|Your August|Tu mes de agosto
+Sua retrospectiva de agosto|Your August recap|Tu resumen de agosto
+Setembro|September|Septiembre
+Seu mês de setembro|Your September|Tu mes de septiembre
+Sua retrospectiva de setembro|Your September recap|Tu resumen de septiembre
+Outubro|October|Octubre
+Seu mês de outubro|Your October|Tu mes de octubre
+Sua retrospectiva de outubro|Your October recap|Tu resumen de octubre
+Novembro|November|Noviembre
+Seu mês de novembro|Your November|Tu mes de noviembre
+Sua retrospectiva de novembro|Your November recap|Tu resumen de noviembre
+Dezembro|December|Diciembre
+Seu mês de dezembro|Your December|Tu mes de diciembre
+Sua retrospectiva de dezembro|Your December recap|Tu resumen de diciembre
+Faltam # pontos para Aprendiz.|# points to Apprentice.|Faltan # puntos para Aprendiz.
+Subiu para Aprendiz!|You reached Apprentice!|¡Subiste a Aprendiz!
+Faltam # pontos para Bom de mesa.|# points to Good hand.|Faltan # puntos para Buena mano.
+Subiu para Bom de mesa!|You reached Good hand!|¡Subiste a Buena mano!
+Faltam # pontos para Craque.|# points to Ace player.|Faltan # puntos para Crack.
+Subiu para Craque!|You reached Ace player!|¡Subiste a Crack!
+Faltam # pontos para Veterano.|# points to Veteran.|Faltan # puntos para Veterano.
+Subiu para Veterano!|You reached Veteran!|¡Subiste a Veterano!
+Novato|Rookie|Novato
+Aprendiz|Apprentice|Aprendiz
+Bom de mesa|Good hand|Buena mano
+Craque|Ace player|Crack
+Veterano|Veteran|Veterano
+Mestre|Master|Maestro
+# de fama|# fame|# de fama
+# de # dominados|# of # mastered|# de # dominados
+# vidas|# lives|# vidas
+# vida|# life|# vida
+#ª troca|Draw #|Cambio #
+# cartas, # pontos|# cards, # points|# cartas, # puntos
+# carta, # pontos|# card, # points|# carta, # puntos
+# cartas, # ponto|# cards, # point|# cartas, # punto
+# carta, # ponto|# card, # point|# carta, # punto
+A casa vibrou:|The house went wild:|La casa vibró:
+mais # fichas e # de fama.|# more chips and # fame.|# fichas más y # de fama.
+A melhor mão vai do ás ao #.|The best hand runs from ace to #.|La mejor mano va del as al #.
+A mesa continua no mesmo lugar.|The table is still there waiting.|La mesa sigue en el mismo lugar.
+A noite foi dos visitantes.|The visitors took the night.|La noche fue de los visitantes.
+A outra metade aumenta o prêmio pela sua cabeça.|The other half raises the bounty on your head.|La otra mitad aumenta el premio por tu cabeza.
+Você volta para o começo da temporada.|You go back to the start of the season.|Vuelves al comienzo de la temporada.
+Esta mesa ficou para trás.|This table is behind you now.|Esta mesa quedó atrás.
+Abrir a noite|Open for the night|Abrir la noche
+Aqui não há dicas, chances nem treinador.|There are no hints, odds or coach here.|Aquí no hay pistas, probabilidades ni entrenador.
+Aquário|Aquarium|Acuario
+As dez mesas caíram, sem nenhuma dica.|All ten tables fell, without a single hint.|Cayeron las diez mesas, sin una sola pista.
+As fichas guardadas servem para o Cash game e para o seu clube.|Saved chips can be used in the Cash game and in your club.|Las fichas guardadas sirven para el Cash game y para tu club.
+As outras valem o próprio número.|The others are worth their number.|Las demás valen su propio número.
+As três fileiras:|All three rows:|Las tres filas:
+Baixa:|Low:|Baja:
+Uma carta:|One card:|Una carta:
+Duas cartas:|Two cards:|Dos cartas:
+Três cartas:|Three cards:|Tres cartas:
+Badugi:|Badugi:|Badugi:
+Full house de #|Full house of #|Full de #
+Dois pares de #|Two pair of #|Dobles parejas de #
+Baixe trincas de naipes diferentes ou sequências do mesmo naipe.|Lay down three of a kind in different suits or runs of the same suit.|Baja tríos de palos distintos o escaleras del mismo palo.
+Balcão de bar|Bar counter|Barra de bar
+Bônus|Bonus|Bonificación
+Cabem #.|It holds up to #.|Caben #.
+Cabeça a prêmio|Bounty tournament|Cabezas con premio
+Cada derrota custa uma vida.|Each loss costs a life.|Cada derrota cuesta una vida.
+Cada eliminação paga|Every knockout pays|Cada eliminación paga
+Cada jogo aceita um.|Each set takes one.|Cada juego acepta uno.
+Cada mão ou partida que você joga, em qualquer jogo, rende # ficha para o caixa.|Every hand or match you play, in any game, adds # chip to the till.|Cada mano o partida que juegas, en cualquier juego, da # ficha a la caja.
+Cada mão ou partida que você joga, em qualquer jogo, rende # fichas para o caixa.|Every hand or match you play, in any game, adds # chips to the till.|Cada mano o partida que juegas, en cualquier juego, da # fichas a la caja.
+Cada partida aumenta seu domínio daquele jogo, e vitórias valem mais.|Every match raises your mastery of that game, and wins count more.|Cada partida aumenta tu dominio de ese juego, y las victorias valen más.
+Cada um recebe quatro cartas, e quatro ficam abertas na mesa.|Each player gets four cards, and four are face up on the table.|Cada uno recibe cuatro cartas, y cuatro quedan abiertas en la mesa.
+Cada uma vale # ponto, e quem ganha as três leva mais #.|Each one is worth # point, and winning all three gives # more.|Cada una vale # punto, y quien gana las tres suma # más.
+Caixa do clube|Club till|Caja del club
+Chegue a Veterano para liberar|Reach Veteran to unlock|Llega a Veterano para desbloquear
+Chegue ao Salão de gala com o seu clube|Reach Grand hall with your club|Llega al Salón de gala con tu club
+Combine cartas de mesmo valor|Match cards of the same rank|Combina cartas del mismo valor
+Começar a final|Start the final|Empezar la final
+Complete o modo lenda|Complete legend mode|Completa el modo leyenda
+Comprar a #ª mesa|Buy table #|Comprar la mesa #
+Cor da parede|Wall color|Color de la pared
+De # a # jogadores|# to # players|De # a # jugadores
+Decoração|Decoration|Decoración
+Depois cada fileira enfrenta a do rival.|Then each row faces your rival's.|Después cada fila se enfrenta a la del rival.
+Depois das apostas do flop, cada um descarta uma e segue com duas.|After the flop betting, everyone discards one and plays on with two.|Tras las apuestas del flop, cada uno descarta una y sigue con dos.
+Dois baralhos e nove cartas para cada um.|Two decks and nine cards each.|Dos mazos y nueve cartas para cada uno.
+Dois minutos|Two minutes|Dos minutos
+Dono da casa|House owner|Dueño de la casa
+Entre dois badugis, vence o da carta alta mais baixa.|Between two badugis, the one with the lower high card wins.|Entre dos badugis, gana el de la carta alta más baja.
+Escolha cartas e toque na fileira|Pick cards, then tap a row|Elige cartas y toca la fila
+Agora toque na fileira|Now tap a row|Ahora toca la fila
+Tudo certo: pode mostrar|All set: you can show|Todo listo: puedes mostrar
+Tudo certo:|All set:|Todo listo:
+pode mostrar|you can show|puedes mostrar
+O fundo precisa ser o mais forte e a frente, a mais fraca|The back must be the strongest and the front the weakest|El fondo debe ser el más fuerte y el frente, el más débil
+Escolha as cartas da mão primeiro|Pick cards from your hand first|Elige primero las cartas de tu mano
+Toque em uma carta para devolver|Tap a card to take it back|Toca una carta para devolverla
+Esta fileira já está completa|This row is already full|Esta fila ya está completa
+Só cabem mais # cartas aqui|Only # more cards fit here|Solo caben # cartas más aquí
+Só cabe mais uma carta aqui|Only one more card fits here|Solo cabe una carta más aquí
+Devolver para a mão|Return to hand|Devolver a la mano
+Comece pelo fundo, com a sua melhor mão.|Start with the back row, using your best hand.|Empieza por el fondo, con tu mejor mano.
+O botão Sugerir monta as três fileiras.|The Suggest button fills all three rows.|El botón Sugerir arma las tres filas.
+Seu bônus:|Your bonus:|Tu bonificación:
+Bônus do rival:|Rival's bonus:|Bonificación del rival:
+Empate nesta mão|This hand is a tie|Empate en esta mano
+Mais # pontos para você|# points for you|# puntos para ti
+Mais # ponto para você|# point for you|# punto para ti
+Mais # pontos para @|# points for @|# puntos para @
+Mais # ponto para @|# point for @|# punto para @
+Levou as três!|You swept all three!|¡Te llevaste las tres!
+As três são minhas!|All three are mine!|¡Las tres son mías!
+Mão # de #|Hand # of #|Mano # de #
+Frente|Front|Frente
+Meio|Middle|Medio
+Fundo|Back|Fondo
+Falta só a partida final.|Only the final match is left.|Solo falta la partida final.
+Você já domina este jogo.|You have mastered this game.|Ya dominas este juego.
+Faltam # de fama para virar|# more fame to become|Faltan # de fama para ser
+Porão|Basement|Sótano
+Salão de bairro|Neighborhood hall|Salón de barrio
+Casa de respeito|Respected house|Casa de respeto
+Salão de gala|Grand hall|Salón de gala
+Fase # de #, sem dicas|Stage # of #, no hints|Fase # de #, sin pistas
+Fase # de #|Stage # of #|Fase # de #
+Faça sua cabeça valer # no Cabeça a prêmio|Make your head worth # in the Bounty tournament|Haz que tu cabeza valga # en Cabezas con premio
+Full house no meio|Full house in the middle|Full en el medio
+Quadra no meio|Four of a kind in the middle|Póker en el medio
+Quadra no fundo|Four of a kind in the back|Póker en el fondo
+Straight flush no fundo|Straight flush in the back|Escalera de color en el fondo
+Trinca na frente|Three of a kind in front|Trío en el frente
+Ganha a mais baixa|Lowest hand wins|Gana la más baja
+Ganhe # apostas paralelas|Win # side bets|Gana # apuestas paralelas
+Ganhe as três fileiras no Poker chinês|Win all three rows in Chinese poker|Gana las tres filas en Póker chino
+Hoje na casa:|In the house tonight:|Hoy en la casa:
+@, @, @, @.|@, @, @, @.|@, @, @, @.
+Ir para a carreira|Go to career|Ir a la carrera
+Partida comum|Regular match|Partida normal
+Também conta pontos|Also earns points|También suma puntos
+Jogue algumas mãos neste mês e volte para ver o resumo.|Play some hands this month and come back to see your recap.|Juega algunas manos este mes y vuelve para ver el resumen.
+Jogue uma carta por vez.|Play one card at a time.|Juega una carta por vez.
+jogue uma carta|play a card|juega una carta
+Leitor de tela:|Screen reader:|Lector de pantalla:
+anunciar cartas, apostas e jogadas|announce cards, bets and plays|anunciar cartas, apuestas y jugadas
+O botão Ouvir a mesa repete tudo.|The Hear the table button repeats everything.|El botón Escuchar la mesa repite todo.
+Ouvir a mesa|Hear the table|Escuchar la mesa
+Letreiro de luz|Neon sign|Letrero de luz
+Levou # blinds de você.|Took # blinds from you.|Te quitó # ciegas.
+Limpar|Clear|Limpiar
+Lustre de cristal|Crystal chandelier|Lámpara de cristal
+Mais # de fama e mais renda|# more fame and more income|# de fama más y más ingresos
+Mais # estrelas para você.|# more stars for you.|# estrellas más para ti.
+Mesas|Tables|Mesas
+Mestre dos jogos|Master of games|Maestro de los juegos
+Modo lenda|Legend mode|Modo leyenda
+Mostrar|Show|Mostrar
+Muralha|Great wall|Muralla
+Mão de mestre|Master's hand|Mano de maestro
+Na mão:|In hand:|En mano:
+Você: # pontos.|You: # points.|Tú: # puntos.
+Você: # ponto.|You: # point.|Tú: # punto.
+Na ponta do lápis|To the last point|Hasta el último punto
+Na sua vez, compre do monte ou pegue o descarte.|On your turn, draw from the stock or take the discard.|En tu turno, roba del mazo o toma el descarte.
+No fim do baralho, ganha quem tiver o maior monte.|When the deck runs out, the biggest pile wins.|Al terminar el mazo, gana quien tenga la pila más grande.
+No nível Veterano, um rival final espera por você.|At Veteran level, a final rival awaits you.|En el nivel Veterano te espera un rival final.
+No salão|In the hall|En el salón
+Nome do clube|Club name|Nombre del club
+Nome salvo|Name saved|Nombre guardado
+O clube continua seu.|The club is still yours.|El club sigue siendo tuyo.
+O descarte só vale se você usar a carta na hora, em um jogo.|You can only take the discard if you use it right away in a set.|El descarte solo vale si usas la carta al momento, en un juego.
+O fundo precisa ser a mão mais forte, e a frente, a mais fraca.|The back must be the strongest hand, and the front the weakest.|El fondo debe ser la mano más fuerte, y el frente, la más débil.
+O melhor salão da região.|The best hall in the region.|El mejor salón de la región.
+O monte é refeito uma vez.|The stock is reshuffled once.|El mazo se rehace una vez.
+O mês ainda não acabou|The month isn't over yet|El mes aún no termina
+Até a próxima!|See you next time!|¡Hasta la próxima!
+Um novo mês já começou.|A new month has begun.|Ya empezó un nuevo mes.
+Já está pronta|Ready to watch|Ya está listo
+O salão do seu clube|Your club's hall|El salón de tu club
+O ás é a menor carta.|The ace is the lowest card.|El as es la carta más baja.
+Os jogos de todos aparecem aqui|Everyone's sets show up here|Los juegos de todos aparecen aquí
+Os mesmos lugares da história, com rivais no máximo, blinds mais rápidos e menos fichas para você.|The same places from the story, with rivals at their best, faster blinds and fewer chips for you.|Los mismos lugares de la historia, con rivales al máximo, ciegas más rápidas y menos fichas para ti.
+Palmeiras|Palm tree|Palmera
+Palpiteiro|Good guesser|Buen pronosticador
+Partida final|Final match|Partida final
+Poker|Poker|Póker
+Poker chinês|Chinese poker|Póker chino
+Pontinho|Pontinho|Pontinho
+Primeiro domínio|First mastery|Primer dominio
+Procurado|Wanted|Se busca
+Prêmio pela cabeça:|Bounty on the head:|Premio por la cabeza:
+Próxima mesa|Next table|Próxima mesa
+Pôr aqui|Place here|Poner aquí
+Quadros na parede|Wall pictures|Cuadros en la pared
+Quando as mãos acabam, chegam mais quatro cartas.|When hands run out, four more cards arrive.|Cuando se acaban las manos, llegan cuatro cartas más.
+Quando você elimina alguém, metade do prêmio dele vai na hora para as suas fichas guardadas.|When you knock someone out, half of their bounty goes straight to your saved chips.|Cuando eliminas a alguien, la mitad de su premio va al momento a tus fichas guardadas.
+Quatro cartas, três trocas, e ganha a mão mais baixa.|Four cards, three draws, and the lowest hand wins.|Cuatro cartas, tres cambios, y gana la mano más baja.
+Quatro jogadores|Four players|Cuatro jugadores
+Três jogadores|Three players|Tres jugadores
+Quatro naipes, três trocas|Four suits, three draws|Cuatro palos, tres cambios
+Quem fica sem cartas bate, e os outros perdem os pontos que sobraram na mão:|Whoever runs out of cards goes out, and the others lose the points left in hand:|Quien se queda sin cartas cierra, y los demás pierden los puntos que quedaron en la mano:
+figura vale #, ás vale # e curinga vale #.|face cards are worth #, aces # and jokers #.|figura vale #, as vale # y comodín vale #.
+Quem mais pagou:|Who paid the most:|Quien más pagó:
+Quem mostra a carta mais alta começa.|The highest card showing starts.|Empieza quien muestra la carta más alta.
+Quem somar mais pontos vence.|Most points wins.|Gana quien sume más puntos.
+Quem vence o torneio leva também o próprio prêmio.|The tournament winner also keeps their own bounty.|Quien gana el torneo se lleva también su propio premio.
+Recolher # fichas|Collect # chips|Recoger # fichas
+Retrospectiva|Recap|Resumen
+Retrospectiva do mês|Monthly recap|Resumen del mes
+Rivais propõem apostas paralelas|Rivals offer side bets|Los rivales proponen apuestas paralelas
+Rival final|Final rival|Rival final
+Rouba-monte|Steal the pile|Roba montón
+Roube três montes em uma partida de Rouba-monte|Steal three piles in one match of Steal the pile|Roba tres pilas en una partida de Roba montón
+Salvar|Save|Guardar
+Se acabar de novo, ganha a mão quem tiver menos pontos.|If it runs out again, the lowest points wins the hand.|Si se acaba otra vez, gana la mano quien tenga menos puntos.
+Se ela for igual à carta de cima do monte de alguém, o monte inteiro é seu.|If it matches the top card of someone's pile, the whole pile is yours.|Si es igual a la carta de arriba de la pila de alguien, toda la pila es tuya.
+Se ela tiver o mesmo valor de cartas da mesa, você leva todas para o seu monte.|If it has the same rank as cards on the table, you take them all to your pile.|Si tiene el mismo valor que cartas de la mesa, te las llevas todas a tu pila.
+Sem ajuda nenhuma|No help at all|Sin ninguna ayuda
+Sem combinação, a carta fica na mesa.|With no match, the card stays on the table.|Sin combinación, la carta queda en la mesa.
+Sem vidas, você volta para o começo da temporada.|Out of lives, you go back to the start of the season.|Sin vidas, vuelves al comienzo de la temporada.
+Sequência e flush não atrapalham, pares sim.|Straights and flushes don't hurt you, pairs do.|Escaleras y colores no molestan, las parejas sí.
+Sete cartas para cada um, quatro à mostra, e ganha a mão mais baixa.|Seven cards each, four face up, and the lowest hand wins.|Siete cartas para cada uno, cuatro a la vista, y gana la mano más baja.
+Seu clube|Your club|Tu club
+Seu jogo do mês|Your game of the month|Tu juego del mes
+Seu maior pote|Your biggest pot|Tu mayor bote
+Seu monte:|Your pile:|Tu pila:
+Seu mês em poucas telas|Your month in a few screens|Tu mes en pocas pantallas
+Seu rival mais difícil|Your toughest rival|Tu rival más difícil
+Sua melhor mão|Your best hand|Tu mejor mano
+Suas quatro mesas estão no salão.|Your four tables are in the hall.|Tus cuatro mesas están en el salón.
+Suas vidas acabaram|You are out of lives|Se acabaron tus vidas
+Sugerir|Suggest|Sugerir
+São cinco mãos.|There are five hands.|Son cinco manos.
+Só valem cartas de valores e naipes diferentes:|Only cards of different ranks and suits count:|Solo valen cartas de valores y palos distintos:
+com as quatro diferentes você tem um badugi, que ganha de qualquer grupo de três.|with all four different you have a badugi, which beats any group of three.|con las cuatro distintas tienes un badugi, que gana a cualquier grupo de tres.
+Também dá para encaixar cartas nos jogos dos outros.|You can also add cards to other players' sets.|También puedes encajar cartas en los juegos de los demás.
+Tapete vermelho|Red carpet|Alfombra roja
+Terminar sem vencer vale #.|Finishing without winning is worth #.|Terminar sin ganar vale #.
+Termine a história para liberar.|Finish the story to unlock it.|Termina la historia para desbloquearlo.
+Termine a história para liberar|Finish the story to unlock|Termina la historia para desbloquear
+Termine descartando uma.|End your turn by discarding one.|Termina descartando una.
+Todos começam com # pontos, e quem fica sem pontos sai.|Everyone starts with # points, and whoever runs out is eliminated.|Todos empiezan con # puntos, y quien se queda sin puntos sale.
+Três cartas, larga uma|Three cards, drop one|Tres cartas, suelta una
+Três fileiras|Three rows|Tres filas
+Três jogadores e partidas de dois minutos.|Three players and two-minute matches.|Tres jugadores y partidas de dos minutos.
+Um torneio com seis jogadores em que cada um começa valendo # fichas.|A six-player tournament where each player starts with a # chip bounty.|Un torneo de seis jugadores en el que cada uno empieza valiendo # fichas.
+Uma carreira mais difícil, sem dicas e com três vidas.|A harder career, with no hints and three lives.|Una carrera más difícil, sin pistas y con tres vidas.
+Vazio por enquanto|Empty for now|Vacía por ahora
+Vencer um torneio ou duelo vale # pontos.|Winning a tournament or duel is worth # points.|Ganar un torneo o duelo vale # puntos.
+Vencer uma partida vale # pontos.|Winning a match is worth # points.|Ganar una partida vale # puntos.
+Vença a mesa e ganhe # fichas e # de fama.|Win the table and earn # chips and # fame.|Gana la mesa y recibe # fichas y # de fama.
+Vença para ser mestre.|Win to become a master.|Gana para ser maestro.
+joga sempre no nível difícil.|always plays on hard.|juega siempre en nivel difícil.
+Vença uma partida a partir daqui para ser mestre.|Win a match from here to become a master.|Gana una partida desde aquí para ser maestro.
+Vença uma partida de Pontinho|Win a match of Pontinho|Gana una partida de Pontinho
+Vire mestre em cinco jogos|Become a master in five games|Sé maestro en cinco juegos
+Vire mestre em um jogo|Become a master in one game|Sé maestro en un juego
+Você é mestre deste jogo!|You are a master of this game!|¡Eres maestro de este juego!
+Vitrola antiga|Old gramophone|Gramófono antiguo
+Você está na fase # de #.|You are on stage # of #.|Estás en la fase # de #.
+Você ganhou # delas.|You won # of them.|Ganaste el # de ellas.
+Você jogou em # dia.|You played on # day.|Jugaste # día.
+Você jogou em # dias.|You played on # days.|Jugaste # días.
+Você perdeu uma vida|You lost a life|Perdiste una vida
+Você recebe # cartas e monta três fileiras:|You get # cards and build three rows:|Recibes # cartas y armas tres filas:
+três na frente, cinco no meio e cinco no fundo.|three in front, five in the middle and five in the back.|tres en el frente, cinco en el medio y cinco en el fondo.
+Você completou o modo lenda uma vez.|You completed legend mode once.|Completaste el modo leyenda una vez.
+Você completou o modo lenda # vezes.|You completed legend mode # times.|Completaste el modo leyenda # veces.
+Voltar ao clube|Back to the club|Volver al club
+Voltar ao modo lenda|Back to legend mode|Volver al modo leyenda
+Volte aqui para ver como termina.|Come back to see how it ends.|Vuelve para ver cómo termina.
+Ver de novo|Watch again|Ver de nuevo
+cabeças levadas|bounties taken|cabezas ganadas
+cabeça levada|bounty taken|cabeza ganada
+maior prêmio pela sua cabeça|highest bounty on your head|mayor premio por tu cabeza
+fichas em prêmios|chips in bounties|fichas en premios
+valor da sua cabeça|value of your head|valor de tu cabeza
+fama|fame|fama
+fichas guardadas|saved chips|fichas guardadas
+# fichas guardadas|# saved chips|# fichas guardadas
+mãos de poker|poker hands|manos de póker
+mão de poker|poker hand|mano de póker
+partidas nos outros jogos|matches in other games|partidas en otros juegos
+partida nos outros jogos|match in other games|partida en otros juegos
+Uma vitória.|One win.|Una victoria.
+# vitórias.|# wins.|# victorias.
+Outros jogos|Other games|Otros juegos
+É o Texas Hold'em com três cartas na mão.|It's Texas Hold'em with three cards in hand.|Es Texas Hold'em con tres cartas en la mano.
+Noite no clube|Club night|Noche en el club
+Você é uma lenda!|You are a legend!|¡Eres una leyenda!
+Fase vencida!|Stage cleared!|¡Fase superada!
+Levante da mesa de cash para usar essas fichas|Leave the cash table to use those chips|Levántate de la mesa de cash para usar esas fichas
+O caixa enche enquanto você joga|The till fills up as you play|La caja se llena mientras juegas
+Mais # fichas guardadas|# more saved chips|# fichas guardadas más
+Noites vencidas: # de #.|Nights won: # of #.|Noches ganadas: # de #.
+Noites vencidas:|Nights won:|Noches ganadas:
+@ leva # pela cabeça de @|@ takes # for @'s head|@ gana # por la cabeza de @
+@ leva # pela cabeça de você|@ takes # for your head|@ gana # por tu cabeza
+Prêmio por @:|Bounty for @:|Premio por @:
+Vale # fichas guardadas.|Worth # saved chips.|Vale # fichas guardadas.
+A próxima carta é vermelha ou preta?|Is the next card red or black?|¿La próxima carta es roja o negra?
+A próxima carta vai até # ou passa de #?|Is the next card up to # or above #?|¿La próxima carta llega hasta # o pasa de #?
+Vem alguma figura nas três primeiras cartas?|Will a face card come in the first three cards?|¿Saldrá alguna figura en las tres primeras cartas?
+Duas cartas do mesmo naipe nas três primeiras?|Two cards of the same suit in the first three?|¿Dos cartas del mismo palo en las tres primeras?
+Vermelha|Red|Roja
+Preta|Black|Negra
+Até #|Up to #|Hasta #
+Passa de #|Above #|Pasa de #
+Vem|It will|Sale
+Não vem|It won't|No sale
+Agora não|Not now|Ahora no
+Aposta com @:|Bet with @:|Apuesta con @:
+Fechado!|Deal!|¡Hecho!
+A carta não saiu:|The card never came:|La carta no salió:
+a aposta com @ não valeu|the bet with @ is off|la apuesta con @ no valió
+Você ganhou # de @|You won # from @|Le ganaste # a @
+@ ganhou # de você|@ won # from you|@ te ganó #
+Olho bom!|Good eye!|¡Buen ojo!
+Essa eu não vi.|Didn't see that one.|Esa no la vi.
+Quero outra depois.|I want another one later.|Quiero otra después.
+Eu avisei!|Told you!|¡Te avisé!
+Paga aí!|Pay up!|¡Paga!
+Fichas para mim!|Chips for me!|¡Fichas para mí!
+Escolha uma carta para descartar.|Choose a card to discard.|Elige una carta para descartar.
+Descartar|Discard|Descartar
+Toque nas cartas que quer trocar, até #.|Tap the cards you want to swap, up to #.|Toca las cartas que quieres cambiar, hasta #.
+Curinga: #|Joker: #|Comodín: #
+Compre do monte ou pegue o descarte|Draw from the stock or take the discard|Roba del mazo o toma el descarte
+Use a carta que você pegou|Use the card you took|Usa la carta que tomaste
+Baixe jogos ou descarte uma carta|Lay down sets or discard a card|Baja juegos o descarta una carta
+Escolha cartas da sua mão primeiro|Pick cards from your hand first|Elige primero cartas de tu mano
+Estas cartas não entram neste jogo|These cards don't fit this set|Estas cartas no entran en este juego
+você tinha menos pontos|you had the fewest points|tenías menos puntos
+@ tinha menos pontos|@ had the fewest points|@ tenía menos puntos
+Seus pontos acabaram|You ran out of points|Se acabaron tus puntos
+Restam|Left|Quedan
+Essa me serve.|I can use that.|Esa me sirve.
+O descarte entra em um jogo:|The discard fits a set:|El descarte entra en un juego:
+pegue.|take it.|tómalo.
+Baixe este jogo:|Lay down this set:|Baja este juego:
+carta na mesa não desconta ponto.|cards on the table don't cost points.|las cartas en la mesa no restan puntos.
+Esta carta entra em um jogo da mesa.|This card fits a set on the table.|Esta carta entra en un juego de la mesa.
+Baixe este jogo com a carta que você pegou.|Lay down this set with the card you took.|Baja este juego con la carta que tomaste.
+Esta é a que menos combina com as outras.|This one matches the others the least.|Esta es la que menos combina con las demás.
+Seu monte é o maior!|Your pile is the biggest!|¡Tu pila es la más grande!
+@ ficou com o maior monte|@ got the biggest pile|@ se quedó con la pila más grande
+@ levou o seu monte!|@ stole your pile!|¡@ se llevó tu pila!
+@ levou o monte de @|@ stole @'s pile|@ se llevó la pila de @
+Você roubou um monte!|You stole a pile!|¡Robaste una pila!
+@ juntou cartas|@ matched cards|@ juntó cartas
+Você juntou cartas|You matched cards|Juntaste cartas
+@ deixou uma carta na mesa|@ left a card on the table|@ dejó una carta en la mesa
+Sua carta ficou na mesa|Your card stayed on the table|Tu carta quedó en la mesa
+Mesa vazia|Empty table|Mesa vacía
+Faltam #|# left|Faltan #
+Esse monte é meu!|That pile is mine!|¡Esa pila es mía!
+Passa para cá!|Hand it over!|¡Dámela!
+Roubei!|Stolen!|¡Robada!
+Esta carta rouba um monte!|This card steals a pile!|¡Esta carta roba una pila!
+Esta carta combina e aumenta o seu monte.|This card matches and grows your pile.|Esta carta combina y aumenta tu pila.
+Deixe esta na mesa:|Leave this one on the table:|Deja esta en la mesa:
+você tem outra igual para buscar depois.|you have another one to grab it back later.|tienes otra igual para recogerla después.
+Nenhuma combina:|None of them match:|Ninguna combina:
+solte qualquer uma.|drop any of them.|suelta cualquiera.
+Coroa da lenda|Crown of legend|Corona de leyenda
 `;

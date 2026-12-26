@@ -1,0 +1,83 @@
+/* Poker, parte 2: Pineapple, Razz, Badugi, cabeça a prêmio, apostas paralelas e poker chinês. */
+
+/* ---------- Trocas e descartes dos rivais ---------- */
+const trPux=()=>{if(!S.deck.length){S.deck=shuffle(S.lixo||[]);S.lixo=[]}return S.deck.pop()};
+// Badugi: guarda o melhor grupo baixo e troca o resto
+function badBot(cs){let k=badS(cs)[1];const r=3-S.st;if(k.length===4){const t=Math.max(...k.map(lowR));return t>10&&r>1?[k.find(c=>lowR(c)===t)]:[]}k=k.filter(c=>lowR(c)<(r>1?8:10));return cs.filter(c=>!k.includes(c))}
+function badEq(i,sims){const p=S.p[i],O=S.p.filter((q,j)=>j!==i&&!q.out&&!q.folded),f=new Set([...p.cards,...(p.fora||[])]),d=deckOf().filter(c=>!f.has(c)),r=3-S.st;sims=Math.max(30,sims*.35|0);let w=0;
+  for(let s=0;s<sims;s++){for(let q=d.length-1;q>0;q--){const j=rnd(q+1),t=d[q];d[q]=d[j];d[j]=t}let x=0;const vai=(h,n)=>{for(let t=0;t<n;t++){const st=S.st;let b=badS(h)[1];if(b.length===4)break;b=b.filter(c=>lowR(c)<(n-t>1?8:11));h=[...b];while(h.length<4&&x<d.length)h.push(d[x++])}return badV(h)};
+    const me=vai(p.cards,r);let tie=1;for(const o of O){const h=[d[x++],d[x++],d[x++],d[x++]].filter(c=>c!==undefined),v=vai(h,o.tr===0&&S.st?3:Math.max(r,1+S.st));if(v>me){tie=0;break}if(v===me)tie++}if(tie)w+=1/tie}return w/sims}
+// Pineapple: larga a carta que menos faz falta na mesa
+function pineBot(cs){let b=null;for(const c of cs){const r=cs.filter(x=>x!==c),e=equity(r,S.board,1,60);if(!b||e>b[0])b=[e,c]}return[b[1]]}
+motivo=(f=>()=>isDraw()||isPine()&&!S.st?'':f())(motivo);
+V.regras=(f=>()=>f()+`<h3>Pineapple</h3><p>É o Texas Hold'em com três cartas na mão. Depois das apostas do flop, cada um descarta uma e segue com duas.</p><h3>Razz</h3><p>Sete cartas para cada um, quatro à mostra, e ganha a mão mais baixa. O ás é a menor carta. Sequência e flush não atrapalham, pares sim. A melhor mão vai do ás ao 5. Quem mostra a carta mais alta começa.</p><h3>Badugi</h3><p>Quatro cartas, três trocas, e ganha a mão mais baixa. Só valem cartas de valores e naipes diferentes: com as quatro diferentes você tem um badugi, que ganha de qualquer grupo de três. Entre dois badugis, vence o da carta alta mais baixa.</p>`)(V.regras);
+Object.assign(ACT,{pine:(i,arm)=>arm('pine',()=>start({...cfgN(),variant:'pineapple'})),razz:(i,arm)=>arm('razz',()=>start({...cfgN(),variant:'razz'})),badugi:(i,arm)=>arm('badugi',()=>start({...cfgN(),variant:'badugi'}))});
+
+/* ---------- Cabeça a prêmio: cada eliminação paga na hora ---------- */
+const CABV=100,cabOn=()=>S?.cfg?.mode==='cabeca';
+Object.assign(MODE,{cabeca:'Cabeça a prêmio'});STAT0.cab={n:0,v:0,k:0,top:0};
+ACT.cabeca=(i,arm)=>arm('cabeca',()=>{start({mode:'cabeca',variant:cfgN().variant,n:5,chips:1500,pace:6});});
+const cabIni=()=>S.p.forEach(p=>{if(cabOn())p.cb??=CABV});
+newHand=(f=>function(){f();cabIni()})(newHand);
+finish=(f=>function(){const v=cabOn()?S.p.map(p=>!p.out&&p.total>0):null,t=S.p.map(p=>p.total);f();if(!v)return;S.cbG=null;const W=S.win.ids;S.p.forEach((p,i)=>{if(!v[i]||p.chips>0||!p.cb)return;
+    // Leva o prêmio quem ganhou o pote em que as últimas fichas dele estavam
+    const w=W.filter(j=>t[j]>=t[i]||W.length===1).sort((a,b)=>S.win.amt[W.indexOf(b)]-S.win.amt[W.indexOf(a)])[0]??W[0],q=S.p[w],m=Math.round(p.cb/2);q.bol=(q.bol||0)+m;q.cb+=p.cb-m;(S.cbG??=[]).push([w,i,m,p.cb-m]);p.cb=0});if(!S.cbG)return;
+  const g=S.cbG.filter(x=>x[0]===0);if(g.length&&!RF){const s=g.reduce((a,x)=>a+x[2],0);stat.cash.b+=s;stat.cash.top=Math.max(stat.cash.top,stat.cash.b);stat.cab.k+=g.length;stat.cab.top=Math.max(stat.cab.top,S.p[0].cb);if(S.p[0].cb>=400)unlock('procurado')}})(finish);
+onEnd=(f=>()=>{const n=S.counted!==S.hand;f();if(!n||!cabOn()||!S.cbG)return;S.cbG.forEach(([w,i,m,c],k)=>setTimeout(()=>{if(S.phase!=='end')return;const t=w?`${S.p[w].n} leva ${m} pela cabeça de ${i?S.p[i].n:'você'}`:`Prêmio por ${S.p[i].n}: +${m} fichas guardadas`;toast(t);if(!w){beep('win');confetti(24)}},1100+k*1500))})(onEnd);
+const cabS=(v,c='')=>`<span class="cab ${c}" aria-label="Prêmio pela cabeça: ${v}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.500"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/></svg>${v}</span>`;
+render=(f=>(...a)=>{const r=f(...a);const on=cabOn()&&!RP;for(let i=1;i<S.p.length;i++){const e=$('p'+i),p=S.p[i];if(!e)continue;let c=e.querySelector('.cabw');if(!on||p.out||!p.cb){c?.remove();continue}if(!c){c=document.createElement('div');c.className='cabw';e.querySelector('.plate').append(c)}set(c,cabS(p.cb))}
+  if(on&&S.p[0].cards.length)set($('hL'),`<span>Fichas</span> ${cabS(S.p[0].cb||0)}`);return r})(render);
+gameOver=(f=>()=>{if(cabOn()&&!S.done){stat.cab.n++;if(won()){stat.cab.v++;const m=S.p[0].cb||0;S.cbF=m;stat.cash.b+=m;stat.cash.top=Math.max(stat.cash.top,stat.cash.b)}}f()})(gameOver);
+V.fim=(f=>i=>{const h=f(i);if(!cabOn())return h;const g=S.p[0].bol||0,z=S.cbF||0;return h.replace(/(<\/p><\/div>)/,(_,x)=>x+`<div class="tiles"><div><b>${fmt(g+z)}</b><span>fichas em prêmios</span></div><div><b>${fmt(S.p[0].cb||z)}</b><span>valor da sua cabeça</span></div></div>`)})(V.fim);
+V.cabeca=()=>{const c=stat.cab;return top1('Cabeça a prêmio','novo')+`<p>Um torneio com seis jogadores em que cada um começa valendo ${CABV} fichas.</p><p>Quando você elimina alguém, metade do prêmio dele vai na hora para as suas fichas guardadas. A outra metade aumenta o prêmio pela sua cabeça.</p><p>Quem vence o torneio leva também o próprio prêmio. As fichas guardadas servem para o Cash game e para o seu clube.</p><button class="go" data-m="cabvai">${armed==='cabeca'?'Abandonar o jogo atual e começar':'Começar torneio'}</button><div class="tiles"><div><b>${c.k}</b><span>${c.k===1?'cabeça levada':'cabeças levadas'}</span></div><div><b>${c.v} de ${c.n}</b><span>torneios vencidos</span></div><div><b>${c.top||CABV}</b><span>maior prêmio pela sua cabeça</span></div></div>`};
+ACT.cabvai=ACT.cabeca;delete ACT.cabeca;
+
+/* ---------- Apostas paralelas: um desafio rápido com um rival, com as fichas guardadas ---------- */
+opt.apz=true;STAT0.apz={n:0,v:0};
+const APV=50,APQ={
+ cor:{b:[3,4],q:'A próxima carta é vermelha ou preta?',o:['Vermelha','Preta'],r:n=>+!(n[0]/13>=1&&n[0]/13<3)},
+ alta:{b:[3,4],q:'A próxima carta vai até 8 ou passa de 8?',o:['Até 8','Passa de 8'],r:n=>+(n[0]%13>6)},
+ fig:{b:[0],q:'Vem alguma figura nas três primeiras cartas?',o:['Vem','Não vem'],r:n=>+!n.some(c=>c%13>8&&c%13<12)},
+ par:{b:[0],q:'Duas cartas do mesmo naipe nas três primeiras?',o:['Sim','Não'],r:n=>+(new Set(n.map(c=>c/13|0)).size>2)}};
+const apPode=()=>opt.apz&&!RP&&!RF&&!HOME&&S.phase==='bet'&&!isStud()&&!isDraw()&&S.rule!=='figuras'&&!['tutorial','desafio','treinom','relamp','online'].includes(S.cfg.mode)&&S.hand>2&&stat.cash.b>=APV&&!S.reveal&&live().length>1;
+function apTenta(){if(S.apz||S.apH===S.hand||S.hand-(S.apU||0)<4||!apPode())return;S.apH=S.hand;if(Math.random()>.4)return;const n=S.board.length,K=Object.keys(APQ).filter(k=>APQ[k].b.includes(n)),G=S.p.map((p,i)=>i).filter(i=>i&&!S.p[i].out&&isChar(S.p[i]));if(!K.length||!G.length)return;S.apU=S.hand;S.apz={i:pick(G),k:pick(K),n,h:S.hand,e:null};beep('turn')}
+const apH=()=>{const a=S.apz;if(!a||a.h!==S.hand||S.phase==='end')return'';const p=S.p[a.i],q=APQ[a.k];if(a.e!==null)return`<p class="tip apm"><span>Aposta com ${esc(p.n)}:</span> <b>${q.o[a.e]}</b></p>`;if(a.n!==S.board.length)return'';return`<div class="apz"><p>${faceOf(p)}<span><b>${esc(p.n)}:</b> <span>${q.q}</span> <span>Vale ${APV} fichas guardadas.</span></span></p><div class="row"><button data-a="Y0">${q.o[0]}</button><button data-a="Y1">${q.o[1]}</button><button data-a="Y2">Agora não</button></div></div>`};
+controls=(f=>()=>{if(S?.phase==='bet'&&S.turn===0&&!raising)apTenta();const r=f(),h=S&&!RP?apH():'';if(!h||S.phase!=='bet'||S.turn!==0&&!S.p[0].folded||raising)return r;const c=$('ctl');c.querySelector('.rap')?.remove();c.querySelectorAll(':scope>.apz,:scope>.apm').forEach(e=>e.remove());c.insertAdjacentHTML('afterbegin',h);c._h='';return r})(controls);
+$('ctl').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(!/^Y[012]$/.test(a||''))return;e.stopImmediatePropagation();const z=S.apz;if(!z||z.e!==null)return;const k=+a[1];beep(k<2?'chip':'tap');if(k===2)S.apz=null;else{z.e=k;diz(z.i,'Fechado!')}save();$('ctl')._h='';controls()},true);
+function apFim(){const a=S.apz;if(!a)return;if(a.e===null){if(a.n!==S.board.length||a.h!==S.hand||S.phase==='end')S.apz=null;return}const n=S.board.slice(a.n,a.n?a.n+1:3),p=S.p[a.i];if(!n.length){if(S.phase==='end'){S.apz=null;toast('A carta não saiu: a aposta com '+p.n+' não valeu')}return}
+  const ok=APQ[a.k].r(n)===a.e;S.apz=null;stat.apz.n++;stat.cash.b+=ok?APV:-APV;stat.cash.top=Math.max(stat.cash.top,stat.cash.b);if(ok){stat.apz.v++;if(stat.apz.v>=10)unlock('palpite')}stat.ts=Date.now();
+  setTimeout(()=>{toast(ok?`Você ganhou ${APV} de ${p.n}`:`${p.n} ganhou ${APV} de você`);beep(ok?'win':'tap');if(S.p[a.i]===p&&!HOME)diz(a.i,pick(ok?['Olho bom!','Essa eu não vi.','Quero outra depois.']:['Eu avisei!','Paga aí!','Fichas para mim!']),ok?'sad':'happy')},900)}
+street=(f=>function(){f();if(!RP&&!RF)apFim()})(street);finish=(f=>function(){f();if(!RP&&!RF&&S.apz)apFim()})(finish);
+newHand=(f=>function(){f();S.apz=null})(newHand);
+ACH.push(['procurado','Procurado','Faça sua cabeça valer 400 no Cabeça a prêmio'],['palpite','Palpiteiro','Ganhe 10 apostas paralelas']);
+V.ajustes=(f=>i=>f(i).replace('<label>Apostar arrastando',x=>chk('apz','Rivais propõem apostas paralelas',opt.apz)+x))(V.ajustes);
+
+/* ---------- Poker chinês: treze cartas em três fileiras ---------- */
+const chN=['Frente','Meio','Fundo'],chQ=[3,5,5],chS=f=>{const o=S;S={cfg:{variant:'holdem'}};try{return f()}finally{S=o}},chV=cs=>chS(()=>score0(cs)),chD=cs=>chS(()=>describe(score0(cs))),chK=cs=>chS(()=>cat0(score0(cs)));
+// Bônus de cada fileira
+const chB=(r,k)=>r===0?k===3?3:0:r===1?{6:2,7:8,8:10}[k]||0:{7:4,8:5}[k]||0;
+// Quanto vale uma fileira: chance aproximada de ganhar dela, mais o bônus
+function chP(r,v){let x=v;const d=[];for(let i=0;i<5;i++){d.unshift(x%14-1);x=Math.floor(x/14)}const a=Math.max(0,d[0])/12;return(r===0?x===3?.99:x===1?.5+a*.45:a*.42:r===1?[a*.07,.12+a*.16,.36+a*.16,.6+a*.06,.72+a*.06,.83+a*.05,.93,.99,1][x]:[0,a*.03,.06+a*.06,.17+a*.04,.27+a*.14,.46+a*.2,.74+a*.12,.96,1][x])+chB(r,x)/3}
+function chMonta(h,ruido=0){const n=13,F=new Int32Array(8192).fill(-1),K=[],T=[];const go=(i,m,q,k)=>{if(!q){F[m]=score0(h.filter((_,j)=>m>>j&1));(k===5?K:T).push(m);return}for(let j=i;j<=n-q;j++)go(j+1,m|1<<j,q-1,k)};
+  return chS(()=>{go(0,0,5,5);go(0,0,3,3);const P=[new Float32Array(8192),new Float32Array(8192),new Float32Array(8192)];for(const m of K){P[1][m]=chP(1,F[m]);P[2][m]=chP(2,F[m])}for(const m of T)P[0][m]=chP(0,F[m]);let b=null;
+    for(const a of K){if(F[a]<14**5&&b)continue;for(const c of K){if(a&c||F[c]>F[a])continue;const f=8191&~a&~c;if(F[f]>F[c])continue;const v=P[2][a]+P[1][c]+P[0][f]+(ruido?Math.random()*ruido:0);if(!b||v>b[0])b=[v,f,c,a]}}
+    const ord=cs=>{const n={};cs.forEach(c=>n[c%13]=(n[c%13]||0)+1);return cs.sort((x,y)=>n[y%13]-n[x%13]||y%13-x%13)};return b.slice(1).map(m=>ord(h.filter((_,j)=>m>>j&1)))})}
+function chNew(){const o={k:'chines',N:2,who:[0,pick(GENTE)],tot:[0,0],hn:0};chDeal(o);return o}
+function chDeal(o){const d=shuffle([...Array(52).keys()]);o.h=[d.splice(0,13).sort((a,b)=>b%13-a%13||a-b),d.splice(0,13)];o.f=[[],[],[]];o.op=null;o.sel=[];o.ph='play';o.turn=0;o.mo={};o.sy=null;o.rs=null;o.acab=0;o.hn++}
+const chCheio=o=>o.f.every((f,i)=>f.length===chQ[i]),chOk=o=>chV(o.f[2])>=chV(o.f[1])&&chV(o.f[1])>=chV(o.f[0]);
+function chFim(o){o.op=chMonta(o.h[1],[.5,.14,0][nvl()]);const L=[0,1,2].map(i=>{const a=chV(o.f[i]),b=chV(o.op[i]);return a>b?1:a<b?-1:0}),s=L.reduce((a,b)=>a+b,0),bo=[o.f,o.op].map(F=>F.reduce((a,f,i)=>a+chB(i,chK(f)),0)),tr=L.every(x=>x>0)?3:L.every(x=>x<0)?-3:0;o.rs={L,tr,bo,t:s+tr+bo[0]-bo[1]};o.ph='end';if(o.rs.t>0)o.tot[0]+=o.rs.t;else o.tot[1]-=o.rs.t;o.mo={1:o.rs.t>0?'sad':o.rs.t<0?'happy won':''};if(tr)say2(o,1,tr>0?'Levou as três!':'As três são minhas!');
+  if(tr>0)unlock('chines3');o.acab=o.hn>4&&o.tot[0]!==o.tot[1]?1:0;if(o.acab)cgFim(o,o.tot[0]>o.tot[1],'chi','chines');beep(o.rs.t>0?'win':'tap');save()}
+function chView(){const o=AR,end=o.ph==='end',top=arTop('Poker chinês',`${o.tot[0]} × ${o.tot[1]}`)+`<div class="mfs">${mFace(o,1,end?`${pnt(o.tot[1])}`:`Mão ${o.hn}${o.hn<6?' de 5':''}`)}</div>`;
+  if(end){const r=o.rs,sg2=n=>n>0?'+'+n:n<0?'−'+-n:'0';return top+`<p class="ares"><strong>${o.acab?o.tot[0]>o.tot[1]?'Você venceu a partida!':inI(o,1)+' venceu a partida':r.t>0?`Mais ${pnt(r.t)} para você`:r.t<0?`Mais ${pnt(-r.t)} para ${inI(o,1)}`:'Empate nesta mão'}</strong></p><div class="chf"><b>${esc(inI(o,1))}</b><b>Você</b>${[0,1,2].map(i=>[o.op[i],o.f[i]].map((f,q)=>`<div class="${(q?1:-1)*r.L[i]>0?'gan':''}"><span class="mc">${f.map(c=>card(c)).join('')}</span><i>${chD(f)}</i></div>`).join('')).join('')}</div>${r.tr||r.bo[0]||r.bo[1]?`<p class="asum chz">${[r.tr?`As três fileiras: ${sg2(r.tr)}`:'',r.bo[0]?`Seu bônus: +${r.bo[0]}`:'',r.bo[1]?`Bônus do rival: +${r.bo[1]}`:''].filter(Boolean).map(x=>`<span>${x}</span>`).join(' ')}</p>`:''}<div class="actl">${cgProx(o)}</div>`}
+  const us=new Set(o.f.flat()),H=o.h[0].filter(c=>!us.has(c)),ch=chCheio(o),ok=ch&&chOk(o);return top+`<div class="chr">${[0,1,2].map(i=>`<div><button class="chl" data-x="r${i}"><b>${chN[i]}</b><span>${o.f[i].length===chQ[i]?chD(o.f[i]):`${o.f[i].length} de ${chQ[i]}`}</span></button><div class="chc">${o.f[i].map(c=>`<button data-x="t${c}" aria-label="Devolver para a mão">${card(c)}</button>`).join('')}${Array.from({length:chQ[i]-o.f[i].length},()=>`<button data-x="r${i}" aria-label="Pôr aqui"><div class="slot"></div></button>`).join('')}</div></div>`).join('')}</div>
+  <p class="ares">${ch?ok?'Tudo certo: pode mostrar':'O fundo precisa ser o mais forte e a frente, a mais fraca':o.sel.length?'Agora toque na fileira':'Escolha cartas e toque na fileira'}</p>${H.length?`<div class="chh" style="--n:${H.length>7?Math.ceil(H.length/2):7}">${H.map(c=>`<button data-x="c${c}" class="${o.sel.includes(c)?'sel':''}" aria-pressed="${o.sel.includes(c)}">${card(c)}</button>`).join('')}</div>`:''}
+  <div class="actl"><div class="row"><button data-x="auto">Sugerir</button><button data-x="limpa" ${us.size?'':'disabled'}>Limpar</button><button class="go2" data-x="ok" ${ok?'':'disabled'}>Mostrar</button></div></div>`}
+function chG(x){const o=AR;if(x==='prox'){if(o.ph!=='end')return;if(o.acab)AR=chNew();else chDeal(o);beep('deal');return arDraw()}if(o.ph!=='play')return;
+  if(x==='auto'){o.f=chMonta(o.h[0]);o.sel=[];beep('card');return arDraw()}if(x==='limpa'){o.f=[[],[],[]];o.sel=[];beep('card');return arDraw()}
+  if(x==='ok'){if(chCheio(o)&&chOk(o)){chFim(o);arDraw()}return}
+  if(x[0]==='c'){const c=+x.slice(1),k=o.sel.indexOf(c);k<0?o.sel.push(c):o.sel.splice(k,1);beep('tap');return arDraw()}
+  if(x[0]==='t'){const c=+x.slice(1);o.f=o.f.map(f=>f.filter(y=>y!==c));beep('tap');return arDraw()}
+  if(x[0]==='r'){const i=+x[1],v=chQ[i]-o.f[i].length;if(!o.sel.length)return toast(v?'Escolha as cartas da mão primeiro':'Toque em uma carta para devolver');if(!v)return toast('Esta fileira já está completa');if(o.sel.length>v)return toast(v>1?`Só cabem mais ${v} cartas aqui`:'Só cabe mais uma carta aqui');o.f[i].push(...o.sel);o.sel=[];const us=o.f.flat(),R=o.h[0].filter(c=>!us.includes(c)),q=o.f.findIndex((f,j)=>chQ[j]-f.length===R.length);if(R.length&&q>=0&&o.f.every((f,j)=>j===q||f.length===chQ[j]))o.f[q].push(...R);beep('card');arDraw()}}
+ARK.chines={n:chNew,v:chView,g:chG,c:'ag',d:()=>AR.ph==='play'?{t:'Comece pelo fundo, com a sua melhor mão. O botão Sugerir monta as três fileiras.',x:['auto']}:null};
+STAT0.chi={v:0,d:0};MODE.chines='Poker chinês';LUGK.chines='jardim';ACH.push(['chines3','Muralha','Ganhe as três fileiras no Poker chinês']);
+V.chinesr=()=>top1('Poker chinês','novo')+`<p>Você recebe 13 cartas e monta três fileiras: três na frente, cinco no meio e cinco no fundo. O fundo precisa ser a mão mais forte, e a frente, a mais fraca.</p><p>Depois cada fileira enfrenta a do rival. Cada uma vale 1 ponto, e quem ganha as três leva mais 3.</p><h3>Bônus</h3><div class="ln"><span>Trinca na frente</span><b>+3</b></div><div class="ln"><span>Full house no meio</span><b>+2</b></div><div class="ln"><span>Quadra no meio</span><b>+8</b></div><div class="ln"><span>Quadra no fundo</span><b>+4</b></div><div class="ln"><span>Straight flush no fundo</span><b>+5</b></div><p>São cinco mãos. Quem somar mais pontos vence.</p><button class="go" data-m="jogo" data-i="chines">Jogar</button><p class="note">Partidas: ${stat.chi.v} vencidas, ${stat.chi.d} perdidas.</p>`;

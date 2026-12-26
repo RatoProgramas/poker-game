@@ -21,13 +21,15 @@ const STAGES=[
  {n:'De volta ao bar',who:[1,10,9,6],chips:3000,lvl:2,felt:'verde',em:'<path d="M20 12h60v10h12q0 28-22 32-6 12-14 14v8h14v12H30V76h14v-8q-8-2-14-14Q8 50 8 22h12z"/>',h:[[1,'Demorou, hein? Sim, a Dama do Baralho era eu. Era, não: sou.'],[1,'Deixei a taça no bar para alguém vir atrás dela. Agora ganhe de mim.']],o:[[1,'Que orgulho! A taça é sua. E o bolo está no forno.']]}];
 const RULE={dois:['Dois é curinga','Todo 2 vale a carta que você precisar.'],extra:['Carta extra','Cada um recebe 3 cartas.'],inverso:['Mundo invertido','No confronto, a pior mão ganha o pote.'],figuras:['Sem figuras','O baralho está sem J, Q e K.'],espia:['Espiadinha','Cada rival mostra uma carta.'],premio:['Pote premiado','Quem ganhar leva mais 5 blinds do banco.'],dobro:['Blinds em dobro','As apostas começam maiores.']};
 let S,opt={lvl:1,hint:false,snd:true,mus:false,vc:1,vr:1,eco:false,conv:true,ms:true,coach:false,four:false,felt:'vermelho',back:'azul',chip:'classica',nick:'',av:'',big:false,hand:'centro',voz:true,vib:true,gest:true,lang:'pt',decks:[],bri:true,fav:[],tst:null,deck:'classico',d3:true,noite:0,fala:false,espia:false,arr:true,cen:'auto',txt:0,dalt:false,rap:true,dr:true,prof:false,pula:false,mesas:[],pac:null,spn:1,vida:true},stat={g:0,w:0};
+// Dificuldade dos outros jogos: na partida final de um jogo, sempre a maior
+const nvl=()=>AR?.mst?2:opt.lvl;
 const STAT0={g:0,w:0,h:0,hw:0,pot:0,best:null,bt:0,bw:0,dec:0,good:0,ach:{},hist:[],car:0,day:{},free:0,mem:{sd:0,bl:0,f:0,ff:0},var:{},tr:{n:0,ok:0,best:0},star:0,wk:{k:'',p:{},d:{}},ts:0,riv:{},est:{m:0,v:0,r:0,a:0,c:0,s:0,w:0},lic:{},pz:{run:0,best:0,d:'',a:''},sob:0,bj:{c:1000,n:0},tru:{v:0,d:0},tr4:{v:0,d:0},pif:{v:0,d:0},bur:{v:0,d:0},cash:{b:2000,top:2000,open:0,n:0},erros:[],trof:{},sem:{},esc:{v:0,d:0},pac:{v:0,n:0},tra:{v:0,d:0},bu4:{v:0,d:0},sue:{v:0,d:0},cop:{v:0,d:0},pfe:{v:0,d:0},mau:{v:0,d:0},rel:{v:0,d:0},bis:{v:0,d:0},tut:{v:0,d:0},dom:{v:0,d:0},gen:{v:0,d:0},spi:{v:0,n:0,top:0},fre:{v:0,n:0,top:0},pir:{v:0,n:0,top:0},yuk:{v:0,n:0,top:0},noi:{t:null,v:0,n:0},avt:{r:null,best:0,v:0,n:0},tri:{v:0,n:0,top:0},gin:{v:0,d:0},can:{v:0,d:0},crp:{v:0,d:0},tb:{n:0,b:0},nv:{r:1000,m:1000,n:0,h:{}},sr:{k:'',st:0,t:0,v:0},jor:{r:null,best:0,v:0,n:0},vm:{d:{}},cam:{t:null,v:0,n:0},pd:{},bau:{n:0,p:0,ab:{}},rv:{n:0,ok:0},cal:{},cap:{},pr:{d:0},sala:{p:{},w:'vinho'},fig:{v:{},c:{}},alb:{n:0,d:{},dia:'',pg:{}}};
 const rnd=n=>Math.floor(Math.random()*n);
 function seeded(str){let h=1779033703;for(const c of str){h=Math.imul(h^c.charCodeAt(0),3432918353);h=h<<13|h>>>19}
   return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuffle(a,f=Math.random){for(let i=a.length-1;i>0;i--){const j=Math.floor(f()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
-const vr=()=>S?.cfg?.variant||'holdem',isShort=()=>vr()==='short',isOm=()=>vr()[0]==='o',isStud=()=>vr()==='stud',isHL=()=>vr()==='omahahl',isDraw=()=>vr()==='draw';
+const vr=()=>S?.cfg?.variant||'holdem',isShort=()=>vr()==='short',isOm=()=>vr()[0]==='o',isRazz=()=>vr()==='razz',isBad=()=>vr()==='badugi',isPine=()=>vr()==='pineapple',isLow=()=>isRazz()||isBad(),isStud=()=>vr()==='stud'||isRazz(),isHL=()=>vr()==='omahahl',isDraw=()=>vr()==='draw'||isBad(),nTr=()=>isBad()?3:1;
 const deckOf=()=>[...Array(52).keys()].filter(c=>(!isShort()||c%13>=4)&&!(S?.rule==='figuras'&&c%13>8&&c%13<12));
 const straight=m=>{for(let h=12;h>=4;h--)if((m>>(h-4)&31)===31)return h;if(isShort())return(m&0x10f0)===0x10f0?7:-1;return(m&0x100f)===0x100f?3:-1};
 // carta 0..51: valor = c%13, naipe = c/13. Retorna nota comparável das 5 melhores.
@@ -69,21 +71,33 @@ const lowR=c=>c%13===12?0:c%13+1;
 function low(h,b){let z=0;if(b.length<3)return 0;const B=TR[b.length].map(t=>{let m=0;for(const i of t){const r=lowR(b[i]);if(r>7||m>>r&1)return 0;m|=1<<r}return m}).filter(Boolean);if(!B.length)return 0;
   for(const[x,y]of P42){const p=lowR(h[x]),q=lowR(h[y]);if(p>7||q>7||p===q)continue;const m=1<<p|1<<q;for(const t of B)if(!(m&t))z=Math.max(z,256-(m|t))}return z}
 const lowTxt=v=>{const m=256-v,o=[];for(let r=7;r>=0;r--)if(m>>r&1)o.push(r?rk(r-1):'A');return o.join(' ')};
+// Badugi: vale o maior grupo sem repetir valor nem naipe, e a carta alta mais baixa
+const BB=14**4,RB=14**5,RZ=1e7;
+function badS(h){let b=0,bs=[];for(let m=1;m<1<<h.length;m++){let r=0,s=0,ok=1,n=0;for(let i=0;i<h.length&&ok;i++)if(m>>i&1){const a=1<<lowR(h[i]),c=1<<(h[i]/13|0);if(r&a||s&c)ok=0;r|=a;s|=c;n++}if(!ok)continue;let x=0,k=0;for(let q=12;q>=0;q--)if(r>>q&1){x=x*14+q+1;k++}for(;k<4;k++)x*=14;const v=n*BB+BB-1-x;if(v>b){b=v;bs=h.filter((_,i)=>m>>i&1)}}return[b,bs]}
+const badV=h=>badS(h)[0];
+// Razz: a melhor mão é A 2 3 4 5; sequência e flush não contam, pares atrapalham
+function razzK(cs){const n=new Array(13).fill(0);for(const c of cs)n[lowR(c)]++;const g=[];for(let r=0;r<13;r++)if(n[r])g.push([n[r],r]);g.sort((a,b)=>b[0]-a[0]||b[1]-a[1]);const p=g.map(x=>x[0]).join('');let k={2:1,3:3,4:7}[p[0]]||0;if(p[0]==='2'&&p[1]==='2')k=2;if(p[0]==='3'&&p[1]>='2')k=6;let v=k,q=0;for(const[,r]of g){v=v*14+r+1;q++}for(;q<5;q++)v*=14;return v}
+function razzS(h){const d=[],u=new Set();for(const c of h.slice().sort((a,b)=>lowR(a)-lowR(b)))if(!u.has(lowR(c))){u.add(lowR(c));d.push(c)}if(d.length>4||h.length<6){const c=d.length>4?d.slice(0,5):h;return[RZ-razzK(c),c]}
+  let b=0,bs=h;const go=(i,a)=>{if(a.length===5){const v=RZ-razzK(a);if(v>b){b=v;bs=a}return}for(let j=i;j<=h.length-5+a.length;j++)go(j+1,[...a,h[j]])};go(0,[]);return[b,bs]}
+const razzV=h=>razzS(h)[0];
+const lowN=r=>r?rk(r-1):'A';
+function lowD(v){const d=[];let x=isBad()?BB-1-v%BB:RZ-v;const n=isBad()?4:5;for(let i=0;i<n;i++){d.unshift(x%14-1);x=Math.floor(x/14)}const L=d.filter(r=>r>=0);if(isBad()){const k=Math.floor(v/BB);return k<1?'':['','Uma carta','Duas cartas','Três cartas','Badugi'][k]+': '+L.map(lowN).join(' ')}
+  return x?['','Par','Dois pares','Trinca','','','Full house','Quadra'][x]+' de '+lowN(L[0]):'Baixa: '+L.map(lowN).join(' ')}
 const ups=p=>p.cards.slice(2,6);
 const INV=6e6,un=v=>S?.rule==='inverso'?INV-v:v;
-const hand=(h,b)=>h.length===4&&isOm()?omaha(h,b):un(score([...h,...b]));
-const cat=v=>cat0(un(v));
+const hand=(h,b)=>isBad()?badV(h):isRazz()?razzV(h):h.length===4&&isOm()?omaha(h,b):un(score([...h,...b]));
+const cat=v=>isLow()?0:cat0(un(v));
 function cat0(v){for(let i=0;i<5;i++)v=Math.floor(v/14);return isShort()&&(v===5||v===6)?11-v:v}
-function describe(v){v=un(v);const k=cat0(v),d=[];for(let i=0;i<5;i++){d.unshift(v%14-1);v=Math.floor(v/14)}
+function describe(v){if(isLow())return lowD(v);v=un(v);const k=cat0(v),d=[];for(let i=0;i<5;i++){d.unshift(v%14-1);v=Math.floor(v/14)}
   const a=rk(d[0]),b=d[1]>=0?rk(d[1]):'';
   if(k===8&&d[0]===12)return'Royal flush';
   return NAMES[k]+[` ${a}`,` de ${a}`,`, ${a} e ${b}`,` de ${a}`,` até ${a}`,`, ${a} alto`,`, ${a} com ${b}`,` de ${a}`,` até ${a}`][k]}
-function best5(h,b){if(h.length===4&&isOm()){let r;omaha(h,b,q=>r=q);return r}
+function best5(h,b){if(isBad())return badS(h)[1];if(isRazz())return razzS(h)[1];if(h.length===4&&isOm()){let r;omaha(h,b,q=>r=q);return r}
   let cs=[...h,...b];const t=score(cs);while(cs.length>5){const k=cs.findIndex((_,i)=>score(cs.filter((_,j)=>j!==i))===t);if(k<0)break;cs=cs.filter((_,j)=>j!==k)}return cs}
 
 const pot=()=>S.p.reduce((a,p)=>a+p.total,0),live=()=>S.p.filter(p=>!p.out&&!p.folded),able=()=>live().filter(p=>p.chips>0);
 const nextIn=(i,f)=>{const n=S.p.length;for(let k=1;k<=n;k++){const j=(i+k)%n;if(f(S.p[j]))return j}return -1};
-const ally=i=>!!S.cfg.team&&i%2===0,sameTeam=()=>S.cfg.team&&new Set(S.p.flatMap((p,i)=>p.out||p.folded?[]:[i%2])).size===1,holes=()=>isDraw()?5:isOm()?4:isStud()||S.rule==='extra'?3:2;
+const ally=i=>!!S.cfg.team&&i%2===0,sameTeam=()=>S.cfg.team&&new Set(S.p.flatMap((p,i)=>p.out||p.folded?[]:[i%2])).size===1,holes=()=>isBad()?4:isPine()?S.st?2:3:isDraw()?5:isOm()?4:isStud()||S.rule==='extra'?3:2;
 const daily=()=>S.cfg.mode==='desafio';
 const EXTRA=['Marta','Otávio','Jussara','Beto','Irene','Caio','Neide','Raul','Sônia','Téo'];
 const seat=(w,chips,n)=>({n:n||WHO[w].n,who:w,chips,cards:[],bet:0,total:0,folded:false,out:false,acted:false,seen:0,say:''});
@@ -118,10 +132,10 @@ function newHand(){
   S.cur=b;S.minR=b;S.phase='bet';S.turn=bb;advance();
 }
 // Seven Card Stud: todos pagam uma entrada e a menor carta aberta começa
-function studOpen(a,b){S.sb=a;S.bb=b;S.st=3;S.ante=Math.max(1,Math.round(b/20)*5||Math.round(b/4));let lo=-1,w=1e9;S.p.forEach((p,i)=>{if(p.out)return;const x=Math.min(S.ante,p.chips);p.chips-=x;p.total+=x;const c=p.cards[2],v=c%13*4+[3,1,2,0][c/13|0];if(p.chips&&v<w){w=v;lo=i}});
+function studOpen(a,b){S.sb=a;S.bb=b;S.st=3;S.ante=Math.max(1,Math.round(b/20)*5||Math.round(b/4));let lo=-1,w=1e9;S.p.forEach((p,i)=>{if(p.out)return;const x=Math.min(S.ante,p.chips);p.chips-=x;p.total+=x;const c=p.cards[2],v=isRazz()?-(lowR(c)*4+[3,1,2,0][c/13|0]):c%13*4+[3,1,2,0][c/13|0];if(p.chips&&v<w){w=v;lo=i}});
   S.cur=0;S.minR=b;S.phase='bet';if(lo<0){S.reveal=true;S.phase='deal';S.turn=-1;return}
   const p=S.p[lo];pay(p,a);p.say='blind';p.acted=true;S.log.push({i:lo,t:'blind',v:p.bet});S.cur=p.bet;S.minR=Math.max(1,b-S.cur);p.seen=S.cur;S.turn=lo;advance()}
-const studFirst=()=>{let j=0,w=-1;S.p.forEach((p,i)=>{if(p.out||p.folded)return;const v=score0(ups(p));if(v>w){w=v;j=i}});return j};
+const studFirst=()=>{let j=0,w=-1;S.p.forEach((p,i)=>{if(p.out||p.folded)return;const v=isRazz()?razzV(ups(p)):score0(ups(p));if(v>w){w=v;j=i}});return j};
 function needs(p){if(p.out||p.folded||!p.chips)return false;
   if(able().length===1&&p.bet>=Math.max(...live().filter(q=>q!==p).map(q=>q.bet)))return false;
   return !p.acted||p.bet<S.cur}
@@ -129,7 +143,7 @@ function advance(){if(live().length===1)return finish();
   if(sameTeam()){S.reveal=true;S.phase='deal';S.turn=-1;return}
   const j=nextIn(S.turn,needs);S.turn=j;S.phase=j<0?'deal':'bet'}
 function legal(i){const p=S.p[i],call=Math.max(0,Math.min(p.chips,S.cur-p.bet)),all=p.bet+p.chips;
-  const max=isOm()||isStud()?Math.min(all,S.cur+pot()+call):all; // Omaha é com limite do pote
+  const max=isOm()||isStud()||isBad()?Math.min(all,S.cur+pot()+call):all; // Omaha é com limite do pote
   const can=max>S.cur&&(!p.acted||S.cur-p.seen>=S.minR)&&able().some(q=>q!==p);
   return{call,max,all,can,min:Math.min(max,S.cur+S.minR)}}
 function act(type,to){const i=S.turn,p=S.p[i],L=legal(i);
@@ -140,7 +154,7 @@ function act(type,to){const i=S.turn,p=S.p[i],L=legal(i);
   else{pay(p,L.call);p.say=!p.chips?'all-in':L.call?'pagou':'passou'}
   S.log.push({i,t:p.say,v:p.bet});p.acted=true;p.seen=S.cur;advance();return p.say}
 function street(){
-  if(isDraw())return trocaAbre();
+  if(isDraw()||isPine()&&!S.st&&S.board.length===3)return trocaAbre();
   if(isStud()?S.st>6:S.board.length===5)return finish();
   for(const p of S.p){p.bet=p.seen=0;p.acted=false;if(!p.folded&&p.chips)p.say=''}
   S.cur=0;S.minR=S.bb;S.raises=0;S.agg=-1;S.deck.pop();
@@ -173,8 +187,8 @@ function finish(){
 /* Adversários: só usam as próprias cartas, a mesa e o que você já mostrou */
 // Stud: conta com as cartas abertas de todos
 function studEq(i,sims){const me=S.p[i],O=S.p.filter((p,j)=>j!==i&&!p.out&&!p.folded),seen=new Set(me.cards);S.p.forEach((p,j)=>{if(j!==i&&!p.out)ups(p).forEach(c=>seen.add(c))});const d=deckOf().filter(c=>!seen.has(c)),U=O.map(ups),k=7-me.cards.length,need=k+U.reduce((a,u)=>a+7-u.length,0);let w=0;
-  for(let s=0;s<sims;s++){for(let q=0;q<need;q++){const j=q+rnd(d.length-q),t=d[q];d[q]=d[j];d[j]=t}const m=un(score([...me.cards,...d.slice(0,k)]));let x=k,tie=1;for(const u of U){const n=7-u.length,v=un(score([...u,...d.slice(x,x+n)]));x+=n;if(v>m){tie=0;break}if(v===m)tie++}if(tie)w+=1/tie}return w/sims}
-const eqOf=(i,opp,sims)=>isDraw()?drawEq(i,sims):isStud()?studEq(i,sims):equity(S.p[i].cards,S.board,opp,sims);
+  for(let s=0;s<sims;s++){for(let q=0;q<need;q++){const j=q+rnd(d.length-q),t=d[q];d[q]=d[j];d[j]=t}const m=hand([...me.cards,...d.slice(0,k)],[]);let x=k,tie=1;for(const u of U){const n=7-u.length,v=hand([...u,...d.slice(x,x+n)],[]);x+=n;if(v>m){tie=0;break}if(v===m)tie++}if(tie)w+=1/tie}return w/sims}
+const eqOf=(i,opp,sims)=>isBad()?badEq(i,sims):isDraw()?drawEq(i,sims):isStud()?studEq(i,sims):equity(S.p[i].cards,S.board,opp,sims);
 function equity(cards,board,opp,sims){
   const used=new Set([...cards,...board]),d=deckOf().filter(c=>!used.has(c)),q=cards.length,k=5-board.length,need=k+q*opp;let w=0;
   if(q===4&&isOm())sims=Math.max(40,sims*.3|0);
@@ -185,7 +199,7 @@ function equity(cards,board,opp,sims){
     w+=(tie?1/tie:0)*(al?.5:1)+(lt?.5/lt:0)}
   return w/sims}
 function think(i){
-  const p=S.p[i],w=WHO[p.who]||WHO[3],L=legal(i),opp=live().length-1,P=pot(),pre=isStud()?S.st<4:isDraw()?!S.st:!S.board.length,sh=1/(opp+1),x=Math.random(),lvl=S.cfg.lvl??opt.lvl;
+  const p=S.p[i],w=WHO[p.who]||WHO[3],L=legal(i),opp=live().length-1,P=pot(),pre=isStud()?S.st<4:isDraw()?S.st<nTr():!S.board.length,sh=1/(opp+1),x=Math.random(),lvl=S.cfg.lvl??opt.lvl;
   if(S.cfg.mode==='tutorial')return['call'];
   let eq=eqOf(i,opp,[80,200,400][lvl])+(Math.random()-.5)*[.16,.07,.02][lvl];
   const size=()=>{const f=.45+Math.random()*.45;let to=pre?S.cur*(2.2+Math.random()):S.cur+f*(P+L.call);
