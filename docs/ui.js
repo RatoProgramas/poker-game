@@ -4,11 +4,10 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pick=a=>a
 const SN=['espadas','copas','ouros','paus'];
 // Naipes desenhados do ás ao 10, nas posições do baralho tradicional
 const PX=[47,65,83],PY={2:[[1,0],[1,3]],3:[[1,0],[1,1.5],[1,3]],4:[[0,0],[2,0],[0,3],[2,3]],5:[[0,0],[2,0],[1,1.5],[0,3],[2,3]],6:[[0,0],[2,0],[0,1.5],[2,1.5],[0,3],[2,3]],7:[[0,0],[2,0],[0,1.5],[2,1.5],[0,3],[2,3],[1,.75]],8:[[0,0],[2,0],[0,1.5],[2,1.5],[0,3],[2,3],[1,.75],[1,2.25]],9:[[0,0],[2,0],[0,1],[2,1],[0,2],[2,2],[0,3],[2,3],[1,1.5]],10:[[0,0],[2,0],[0,1],[2,1],[0,2],[2,2],[0,3],[2,3],[1,.5],[1,2.5]]};
-const PIPS=[2,3,4,5,6,7,8,9,10].map(n=>[0,1,2,3].map(s=>{const z=n>8?19:21,g=(x,y,f)=>`<use href="#s${s}" x="${-z/2}" y="${-z/2}" width="${z}" height="${z}" transform="translate(${x} ${y})${f?' rotate(180)':''}"/>`;return`<svg class="pp" viewBox="0 0 100 142">${PY[n].map(([a,b])=>g(PX[a],19+b*34.7,b>1.5)).join('')}</svg>`}));
-const card=(c,cls='',st='')=>{c%=52;const s=c/13|0,r=c%13,f=r>8&&r<12;return`<div class="c k${s} ${f?'cf':r<8?'cp':r<9?'cp r10':'ca'} ${cls}" style="${st}" role="img" aria-label="${rk(r)} de ${SN[s]}">${f?fig(r-9,s):r<9?PIPS[r][s]:''}<b>${rk(r)}</b><svg class="su"><use href="#s${s}"/>${f?'<use href="#cr" fill="#ffd257"/>':''}</svg></div>`};
-/* Figuras do baralho tradicional: arte de Byron Knoll, em domínio público, nas cores do jogo */
-const fig=(r,s)=>`<i class="fg f${'JQK'[r]}${'SHDC'[s]}"></i>`;let FIGS;
-const figs=()=>{const x=opt.deck==='luxo'?'x':'';if(opt.deck!=='minimalista'&&FIGS?.x!==x)FIGS={x,i:['J','Q','K'].flatMap(r=>['S','H','D','C'].map(s=>{const i=new Image();i.src=`cartas/${r}${s}${x}.webp`;return i}))}};
+const PIPS=[2,3,4,5,6,7,8,9,10].map(n=>[0,1,2,3].map(s=>{const z=n>8?19:21,g=(x,y,f)=>`<use href="#n${s}" x="${-z/2}" y="${-z/2}" width="${z}" height="${z}" transform="translate(${x} ${y})${f?' rotate(180)':''}"/>`;return`<svg class="pp" viewBox="0 0 100 142">${PY[n].map(([a,b])=>g(PX[a],19+b*34.7,b>1.5)).join('')}</svg>`}));
+const card=(c,cls='',st='')=>{c%=52;const s=c/13|0,r=c%13,f=r>8&&r<12;return`<div class="c k${s} ${f?'cf':r<8?'cp':r<9?'cp r10':'ca'} ${cls}" style="${st}" role="img" aria-label="${rk(r)} de ${SN[s]}">${r>8?fig(r,s):PIPS[r][s]}<b>${rk(r)}</b><svg class="su"><use href="#s${s}"/>${f?'<use href="#cr" fill="#ffd257"/>':''}</svg></div>`};
+// Valetes, damas, reis e ases: desenhados em baralho.js
+const fig=(v,s)=>`<i class="fg f${v}${s}"></i>`;
 let raiseTo=0,raising=false,timer,shown=[],dealt=0,was=null,odds={k:''},pre=null,tip='',adv={};
 let RP=null,RF=null,HOME=false;const base=()=>RF?RF.S:RP?RP.S:S;const nm=i=>i?S.p[i].n:'Você',menuOpen=()=>$('menu').open;
 const RM0=matchMedia('(prefers-reduced-motion:reduce)').matches;let RM=RM0;
@@ -229,7 +228,7 @@ function autoPre(){const q=pre;if(!q)return false;pre=null;const L=legal(0);if(q
   timer=setTimeout(()=>{if(S.turn===0)heroAct(q.k==='fold'&&L.call?'fold':'call')},300);return true}
 function resetView(){shown=[];dealt=0;was=null;raising=false;pre=null;tip=''}
 function start(cfg){if(S?.cfg.mode==='cash'&&!S.fake)cashOut();hideHome();clearTimeout(timer);resetView();makeGame(cfg);theme();if($('menu').open)$('menu').close();else{beep('deal');next()}}
-function theme(){const r=document.documentElement.dataset;RM=RM0||!!opt.eco;r.eco=opt.eco?'1':'0';r.vc=opt.vc;const sg0=S?.cfg.mode==='carreira'?STAGES[S.cfg.stage]:null;r.felt=sg0?sg0.felt:FELT[S?.cfg.felt]?S.cfg.felt:opt.felt;set($('felt').querySelector('svg'),sg0?sg0.em:EMB);r.back=opt.back;r.big=opt.big?'1':'0';r.txt=opt.txt;r.dalt=opt.dalt?'1':'0';r.hand=opt.hand;r.four=opt.four?'1':'0';r.deck=opt.deck;r.d3=opt.d3&&!opt.eco?'1':'0';r.noite=opt.noite===1||opt.noite===2&&(new Date().getHours()>19||new Date().getHours()<6)?'1':'0';figs();cena()}
+function theme(){const r=document.documentElement.dataset;RM=RM0||!!opt.eco;r.eco=opt.eco?'1':'0';r.vc=opt.vc;const sg0=S?.cfg.mode==='carreira'?STAGES[S.cfg.stage]:null;r.felt=sg0?sg0.felt:FELT[S?.cfg.felt]?S.cfg.felt:opt.felt;set($('felt').querySelector('svg'),sg0?sg0.em:EMB);r.back=opt.back;r.big=opt.big?'1':'0';r.txt=opt.txt;r.dalt=opt.dalt?'1':'0';r.hand=opt.hand;r.four=opt.four?'1':'0';r.deck=opt.deck;r.d3=opt.d3&&!opt.eco?'1':'0';r.noite=opt.noite===1||opt.noite===2&&(new Date().getHours()>19||new Date().getHours()<6)?'1':'0';bUsa();cena()}
 
 $('ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.a||'',q=b.dataset.p,w=b.dataset.w;
   if(w){pre=pre?.k===w?null:{k:w,cur:S.cur};beep('tap');return controls()}

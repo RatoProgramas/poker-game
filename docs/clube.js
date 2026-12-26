@@ -50,8 +50,8 @@ async function drawHand(h){await Promise.all(['80px Calistoga','700 40px Gabarit
   const txt=(t,x,y,f,c='#fffaf0',al='center',mx=W-80)=>{g.font=f;g.fillStyle=c;g.textAlign=al;let s=t;while(g.measureText(s).width>mx&&s.length>4)s=s.slice(0,-2)+'…';g.fillText(s,x,y)};
   const pic=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
   const cd=async(c,x,y,w,hit)=>{const s=c/13|0,r=c%13,hh=w*1.42,co=['#22161a','#d3182d',opt.four?'#1767c4':'#d3182d',opt.four?'#1c7d3c':'#22161a'][s],suit=(X,Y,z)=>{g.save();g.translate(X,Y);g.scale(z/24,z/24);g.fillStyle=co;g.fill(new Path2D(SP[s]));g.restore()};
-    g.save();g.shadowColor='#0006';g.shadowBlur=18;g.shadowOffsetY=8;g.fillStyle='#fffaf0';g.beginPath();g.roundRect(x,y,w,hh,w*.12);g.fill();g.restore();g.save();g.beginPath();g.roundRect(x,y,w,hh,w*.12);g.clip();const f=r>8&&r<12&&await pic(`cartas/${'JQK'[r-9]}${'SHDC'[s]}.webp`);
-    if(f){g.drawImage(f,x+w*.2,y,w*.86,hh);g.fillStyle='#fffaf0';g.beginPath();g.ellipse(x,y+hh*.2,w*.4,hh*.36,0,0,7);g.fill();g.fillRect(x,y,w*.2,hh)}g.restore();
+    g.save();g.shadowColor='#0006';g.shadowBlur=18;g.shadowOffsetY=8;g.fillStyle='#fffaf0';g.beginPath();g.roundRect(x,y,w,hh,w*.12);g.fill();g.restore();g.save();g.beginPath();g.roundRect(x,y,w,hh,w*.12);g.clip();const f=r>8&&r<12&&await pic(bUri(bArte('classico',r,s,opt.four,0)));
+    if(f){g.drawImage(f,x,y,w,hh)}g.restore();
     g.fillStyle=co;g.font=`${w*(f?.44:.56)}px Calistoga`;g.textAlign='left';g.fillText(rk(r),x+w*.07,y+w*(f?.46:.53),w*.5);f?suit(x+w*.07,y+hh*.36,w*.27):suit(x+w*.36,y+hh*.5,w*.56);if(hit){g.strokeStyle='#ffc83d';g.lineWidth=9;g.beginPath();g.roundRect(x-2,y-2,w+4,hh+4,w*.13);g.stroke()}};
   const row=async(cs,y,w,gp)=>{const n=cs.length,t=n*w+(n-1)*gp;for(let i=0;i<n;i++)await cd(cs[i],(W-t)/2+i*(w+gp),y,w,h.wc?.includes(cs[i]))};
   txt(T('Mesa de poker'),W/2,120,'84px Calistoga');const me=h.p[0],who=h.w.map(k=>k?h.p[k].n:NT[opt.lang].vc).join(' + ');

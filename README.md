@@ -11,3 +11,7 @@ Para lançar uma atualização: mude `jogo/` ou `app/`, rode `python3 montar.py`
 ## Visual
 
 O desenho atual fica em `jogo/visual.css` e `jogo/visual.js`. O visual anterior está guardado no ramo `backup-visual-2026-12`. Para voltar a ele sem perder o resto, tire as duas linhas desses arquivos do `jogo/index.html` e lance de novo.
+
+## Cartas
+
+As figuras (J, Q, K), os ases e os oito baralhos são desenhados em `jogo/baralho.js`, com as medidas em `jogo/baralho.css`. O baralho anterior, com as figuras tradicionais, está no ramo `backup-cartas-2026-12`.

@@ -1,0 +1,16 @@
+/* Cartas: onde ficam o número, o naipe e a arte. As cores e os papéis vêm de baralho.js */
+.fg{position:absolute;inset:0;background:50%/100% 100% no-repeat}
+.c.pv{box-shadow:0 0 0 .5px #0004,0 3px 6px #0005}.c:not(.back):not(.hit){box-shadow:0 0 0 .5px #0005,0 3px 6px #0006}
+[data-deck=luxo] .c:not(.pv,.back)>b,.pluxo>b{text-shadow:0 1px 1px #000}
+[data-deck=antigo] .c:not(.pv)>b,.pantigo>b{font-family:Georgia,"Times New Roman",serif;font-weight:700}
+@container (min-width:43px){
+.c>.fg{display:block}
+.c.cf>b{font-size:42cqw!important;left:6%;top:5%}.c.cf>.su{left:7.500%;right:auto;top:35%;bottom:auto;width:25%!important}.c.cf>.su use+use{display:none}
+:root:not([data-big='1']) .c.cp>.pp{display:block;fill:currentColor}:root:not([data-big='1']) .c.cp>b{font-size:35cqw;left:5.500%;top:5%;letter-spacing:-.09em}:root:not([data-big='1']) .c.cp>.su{left:6.500%;right:auto;top:30%;bottom:auto;width:19%}
+.c.ca>b{font-size:42cqw!important;left:6%;top:5%}.c.ca>.su{display:none}
+[data-deck=azulejo] .c:not(.pv)>b,.c.pazulejo>b{left:13%!important;top:9%!important}:is([data-deck=azulejo] .c:not(.pv),.c.pazulejo).cf>.su,:root:not([data-big='1']) :is([data-deck=azulejo] .c:not(.pv),.c.pazulejo).cp>.su,:root[data-deck=azulejo]:not([data-big='1']) .c.cp:not(.pv)>.su{left:14%!important;top:38%!important}[data-big='1'] .c.cp>.su{right:11%;bottom:9%}
+:is([data-deck=azulejo] .c:not(.pv),.c.pazulejo).cf>b{font-size:36cqw!important}:root[data-deck=azulejo]:not([data-big='1']) .c.cp:not(.pv,.r10)>b,:root:not([data-big='1']) .c.pazulejo.cp:not(.r10)>b{font-size:31cqw!important}:is([data-deck=azulejo] .c:not(.pv),.c.pazulejo)>.pp{inset:9% 9% 9% 5%;width:86%;height:82%}
+[data-deck=caderno] .c:not(.pv)>b,.c.pcaderno>b{left:12%!important}:is([data-deck=caderno] .c:not(.pv),.c.pcaderno).cf>.su,:root:not([data-big='1']) .c.pcaderno.cp>.su,:root[data-deck=caderno]:not([data-big='1']) .c.cp:not(.pv)>.su{left:13%!important}
+:root:not([data-big='1']) .c.r10>b{font-size:31cqw!important;left:4%;letter-spacing:-.11em}:root:not([data-big='1']) :is([data-deck=azulejo] .c:not(.pv),.c.pazulejo).r10>b{font-size:29cqw!important;left:10.5%!important}
+:root:not([data-big='1'])[data-deck=azulejo] .c.r10:not(.pv)>b{font-size:29cqw!important;left:10.5%!important}:root:not([data-big='1'])[data-deck=caderno] .c.r10:not(.pv)>b,:root:not([data-big='1']) .c.pcaderno.r10>b{font-size:29cqw!important;left:11%!important}
+}
