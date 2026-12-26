@@ -4,15 +4,15 @@ const arOn=()=>!!AR,arc=()=>$('arc'),later=(f,ms)=>{clearTimeout(arT);const a=AR
 /* Partidas em andamento ficam guardadas: fechar o jogo no meio não perde nada */
 let ARS={};try{ARS=JSON.parse(localStorage.getItem('poker-ar'))||{}}catch(e){}
 const arGrava=()=>{try{localStorage.setItem('poker-ar',JSON.stringify(ARS))}catch(e){}},arFim=o=>!!(o.acab||o.fim||o.ph==='end'&&(/^truco/.test(o.k)&&Math.max(...o.pt)>=12));
-function arGuarda(){const o=AR;if(!o||NET||o.spec||!arK||arK==='pac'||o.ph==='wait')return;if(arK==='21'?!['play','op'].includes(o.ph):arFim(o))delete ARS[arK];else ARS[arK]=o;arGrava()}
+function arGuarda(){const o=AR;if(!o||!arK||arK==='pac'||o.ph==='wait')return;if(arK==='21'?!['play','op'].includes(o.ph):arFim(o))delete ARS[arK];else ARS[arK]=o;arGrava()}
 let arK='';
 function openArc(k,novo){clearTimeout(timer);if(RF)redoExit();if(!HOME)showHome();const v=ARS[k];if(novo||!v)delete ARS[k];arK=k;
   if(v&&!novo)try{showArc(k,structuredClone(v));ARK[k].s?.();return void toast('Partida retomada')}catch(e){clearTimeout(arT);delete ARS[k];arK=k}
   showArc(k,ARK[k].n());ARK[k].s?.()}
 function showArc(k,o){AR=o;$('home').hidden=true;arc().hidden=false;arc()._h='';arc().className=ARK[k].c;arc().scrollTop=0;arDraw()}
-function closeArc(){if(NET?.tk)return netLeave();shutArc();showHome()}
+function closeArc(){shutArc();showHome()}
 function shutArc(){clearTimeout(arT);AR=null;arK='';arc().hidden=true;arc()._h=''}
-const bk='<div class="c back"></div>',arTop=(t,s)=>`<div class="atop"><button data-x="sair" aria-label="Voltar">‹</button><h2>${t}</h2><b>${s}</b>${NET?.tk?'<button data-rx="1" aria-label="Enviar mensagem"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16q2 0 2 2v10q0 2-2 2h-8l-6 5v-5H4q-2 0-2-2V5q0-2 2-2z"/></svg></button>':''}</div>`;
+const bk='<div class="c back"></div>',arTop=(t,s)=>`<div class="atop"><button data-x="sair" aria-label="Voltar">‹</button><h2>${t}</h2><b>${s}</b></div>`;
 const arFace=()=>`<div class="aface ${AR.mood||''}">${FACES[AR.who]}<b>${WHO[AR.who].n}</b>${AR.say?`<span class="asay">${esc(AR.say)}</span>`:''}</div>`;
 function arDraw(){if(!AR)return;arGuarda();set(arc(),`<div class="ain">${ARK[AR.k].v()}</div>`)}
 /* Vinte e um: a banca para no 17; vinte e um de saída paga 3 por 2 */

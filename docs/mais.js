@@ -3,9 +3,9 @@
 const TELL={1:['oculos','Ajeita os óculos'],2:['sua','Começa a suar'],3:['olha','Desvia o olhar'],4:['ri','Dá um risinho'],5:['mexe','Balança a cabeça'],6:['oculos','Ajeita os óculos'],7:['ri','Dá um risinho'],8:['mexe','Balança a cabeça'],9:['olha','Desvia o olhar'],10:['sua','Começa a suar'],11:['pisca','Pisca sem parar'],12:['bico','Assobia baixinho'],13:['barba','Abaixa a cabeça e esconde o rosto']};
 const riv=w=>stat.riv[w]??={v:0,d:0,t:0,j:0},isChar=p=>WHO[p.who]?.n===p.n;
 function setTell(i,bluff){if(S.tell===i)S.tell=-1;if(isChar(S.p[i])&&Math.random()<(bluff?.65:.06))S.tell=i}
-function rivEnd(){if(NET)return;const w=S.win,k=w.ids[0];S.p.forEach((p,i)=>{if(!i||p.out||!isChar(p))return;const r=riv(p.who);if(S.hand===1)r.j++;if(p.chips<=0&&k===0){r.v++;r.u='v'}if(i===k&&S.p[0].chips<=0&&!S.p[0].out){r.d++;r.u='d'}});
+function rivEnd(){const w=S.win,k=w.ids[0];S.p.forEach((p,i)=>{if(!i||p.out||!isChar(p))return;const r=riv(p.who);if(S.hand===1)r.j++;if(p.chips<=0&&k===0){r.v++;r.u='v'}if(i===k&&S.p[0].chips<=0&&!S.p[0].out){r.d++;r.u='d'}});
   if(S.weak>0&&S.weak===S.tell&&isChar(S.p[S.weak])){const p=S.p[S.weak];if(!p.folded){const r=riv(p.who);r.t++;if(r.t===2)toast('Sinal descoberto: '+p.n+'. Veja em Rivais');if(Object.values(stat.riv).filter(x=>x.t>1).length>2)unlock('leitor')}}}
-function greet(){if(S.hand!==1||NET||RP||RF||HOME||S.cfg.mode==='tutorial'||S.phase==='end')return;const c=S.p.map((p,i)=>i).filter(i=>i&&isChar(S.p[i])),i=c.sort((a,b)=>{const f=k=>{const r=stat.riv[S.p[k].who];return r?r.v+r.d:0};return f(b)-f(a)})[0];if(!i)return;
+function greet(){if(S.hand!==1||RP||RF||HOME||S.cfg.mode==='tutorial'||S.phase==='end')return;const c=S.p.map((p,i)=>i).filter(i=>i&&isChar(S.p[i])),i=c.sort((a,b)=>{const f=k=>{const r=stat.riv[S.p[k].who];return r?r.v+r.d:0};return f(b)-f(a)})[0];if(!i)return;
   const r=riv(S.p[i].who),t=(r.am||0)>10?OI.bom:(r.am||0)<-29?OI.mau:r.u==='v'?['Você me tirou da última vez. Hoje não!','Quero revanche!']:r.u==='d'?['Voltou? Suas fichas já me conhecem.','Da última vez foi fácil.']:r.j>2?['De novo você? Que bom!','Hoje promete.']:['Prazer! Boa sorte.','Mesa nova, sorte nova.'];
   pop(i,pick(t),'talk happy',3400);balao(i);voice(S.p[i].who,'oi')}
 // Vozes: sílabas sem palavras, com o tom de cada personagem
@@ -63,10 +63,10 @@ let PZ=null;const pzDone=()=>stat.pz.d===today();
 V.puzzle=()=>{const d=today();if(PZ?.day!==d)PZ=mkPuzzle(d);const o=PZ,z=stat.pz,pc=x=>Math.round(x*100)+'%',A=['Desistir','Pagar','All-in'],done=pzDone(),ok=done&&+z.a===o.best;
   return top1('Quebra-cabeça','hoje')+`<p>O rival deixou as cartas à mostra e paga qualquer aposta. Falta uma carta. Qual jogada rende mais?</p><div class="spot"><div class="lb">Cartas do rival</div><span class="cs bigc">${o.v.map(c=>card(c)).join('')}</span><div class="lb">Mesa</div><span class="cs bigc">${o.b.map(c=>card(c)).join('')}</span><div class="lb">Suas cartas</div><span class="cs bigc">${o.c.map(c=>card(c)).join('')}</span></div><p class="q">Pote de <b>${fmt(o.P)}</b>. Pagar custa <b>${fmt(o.call)}</b>. Depois disso, cada um ainda tem <b>${fmt(o.R)}</b>.</p>
   ${done?`<p class="tip ${ok?'tok':'tno'}"><b class="${ok?'ok':'bad'}">${ok?'Certo!':'Não.'}</b> <span>A melhor jogada é ${A[o.best]}.</span> <span>Você ganha com ${fmt(o.w)} das 44 cartas: ${pc(o.e)}.</span> <span>O preço de pagar é ${pc(o.pr)}.</span></p>${A.map((a,i)=>`<div class="ln ${i===o.best?'me':''}"><span>${a}</span><b>${sg(Math.round(o.ev[i]))}</b></div>`).join('')}<p class="note">Fichas que cada jogada rende, em média. Sequência: ${z.run}, recorde: ${z.best}. Amanhã tem outro.</p>`:`<div class="opts tri">${A.map((a,i)=>`<button data-m="pzans" data-i="${i}">${a}</button>`).join('')}</div>`}`};
-V.hoje=()=>{const d=stat.day[today()];return top1('Hoje')+calH()+go1('desafio',armed==='desafio'?'Abandonar o jogo atual e começar':'Desafio do dia',d?d.s!=null?`Feito hoje: ${fmt(d.s)} fichas. Volte amanhã.`:'Já iniciado hoje':'10 mãos, as mesmas cartas para todos')+go1('puzzle','Quebra-cabeça',pzDone()?'Feito hoje':'Uma situação, uma jogada certa')+'<h3>Missões da semana</h3>'+missions().map(([k,t,n])=>{const v=Math.min(n,stat.wk.p[k]||0);return`<div class="mis"><b>${t}</b><span>${stat.wk.d[k]?'Cumprida':v+' de '+n}</span><div class="bar"><i style="width:${v/n*100}%"></i></div></div>`}).join('')+go1('missoes','O que as estrelas liberam')};
+V.hoje=()=>{const d=stat.day[today()];return top1('Hoje')+calH()+go1('desafio',armed==='desafio'?'Abandonar o jogo atual e começar':'Desafio do dia',d?d.s!=null?`Feito hoje: ${fmt(d.s)} fichas. Volte amanhã.`:'Já iniciado hoje':'10 mãos, com cartas novas a cada dia')+go1('puzzle','Quebra-cabeça',pzDone()?'Feito hoje':'Uma situação, uma jogada certa')+'<h3>Missões da semana</h3>'+missions().map(([k,t,n])=>{const v=Math.min(n,stat.wk.p[k]||0);return`<div class="mis"><b>${t}</b><span>${stat.wk.d[k]?'Cumprida':v+' de '+n}</span><div class="bar"><i style="width:${v/n*100}%"></i></div></div>`}).join('')+go1('missoes','O que as estrelas liberam')};
 
 /* Refazer uma mão a partir de uma decisão */
-function redo(i,k){const h=stat.hist[i];if(!h?.dk||NET)return;if(RP)replayExit();if(RF)redoExit();clearTimeout(timer);const b={S,i,k,x:h.x,home:HOME,h};
+function redo(i,k){const h=stat.hist[i];if(!h?.dk)return;if(RP)replayExit();if(RF)redoExit();clearTimeout(timer);const b={S,i,k,x:h.x,home:HOME,h};
   S={id:'f'+Date.now(),cfg:{mode:'refazer',variant:h.va,chips:1500,pace:8,lv:[h.sb,h.bb],stack:h.dk,lvl:opt.lvl},p:h.p.map((p,j)=>({...seat(p.w??j,p.s),n:j?p.n:'Você',av:p.av||''})),hand:h.h-1,dealer:(h.dl-1+h.p.length)%h.p.length,board:[],deck:[],phase:'idle',buys:1,errs:[],ch:[]};
   newHand();for(const l of h.l.slice(0,k)){if(l.b){if(S.phase==='deal')street();continue}if(l.t==='blind')continue;if(S.phase!=='bet'||S.turn!==l.i)break;act(l.t==='desistiu'?'fold':l.t==='apostou'||l.t==='aumentou'||l.t==='all-in'&&l.v>S.cur?'raise':'call',l.v)}
   if(S.turn!==0){S=b.S;return toast('Não deu para refazer esta mão')}
@@ -79,23 +79,11 @@ function redoBtn(a){const r=redoExit();if(a==='Fr'){redo(r.i,r.k);if(RF)RF.dir=r
 const ruleOpts=()=>S.opts?.h===S.hand?S.opts.k:(S.opts={h:S.hand,k:shuffle(Object.keys(RULE).filter(k=>k!==S.rule)).slice(0,3)}).k;
 
 /* Gestos na mesa: arrastar as cartas para cima desiste; dois toques passam */
-{let y0=null,x0,last=0;const hc=$('hc'),can=()=>opt.gest&&S?.turn===0&&!S.spec&&S.phase==='bet'&&S.cfg.mode!=='tutorial'&&!RP&&!HOME;
+{let y0=null,x0,last=0;const hc=$('hc'),can=()=>opt.gest&&S?.turn===0&&S.phase==='bet'&&S.cfg.mode!=='tutorial'&&!RP&&!HOME;
 hc.addEventListener('pointerdown',e=>{if(can()){y0=e.clientY;x0=e.clientX;try{hc.setPointerCapture(e.pointerId)}catch(x){}}});
 hc.addEventListener('pointermove',e=>{if(y0===null)return;const d=Math.min(0,e.clientY-y0);hc.style.transform=`translateY(${d}px) rotate(${(e.clientX-x0)/18}deg)`;hc.style.opacity=d<-80?.45:1});
 const end=e=>{if(y0===null)return;const d=e.clientY-y0;y0=null;hc.style.transform=hc.style.opacity='';if(e.type==='pointerup'&&d<-80&&can()){raising=false;heroAct('fold')}};hc.addEventListener('pointerup',end);hc.addEventListener('pointercancel',end);
 $('table').addEventListener('pointerup',e=>{if(!can()||e.target.closest('button,.seat,#h1'))return;const t=Date.now();if(t-last<320){last=0;if(legal(0).call)toast('Para pagar, use o botão');else{raising=false;heroAct('call')}}else last=t})}
-
-/* Liga entre amigos: pontos da semana e do mês, no mesmo lugar do ranking */
-const month=()=>today().slice(0,7);
-function pts(n){if(!n)return;const L=stat.lg;for(const k of[week().k,'m'+month()])L[k]=(L[k]||0)+n;const ks=Object.keys(L).sort();for(const g of[ks.filter(k=>k[0]!=='m').slice(0,-5),ks.filter(k=>k[0]==='m').slice(0,-3)])g.forEach(k=>delete L[k]);S.pts=(S.pts||0)+n}
-const okLg=o=>{const r={};if(o&&typeof o==='object')for(const k of Object.keys(o).slice(0,12))if(/^m?\d{4}-\d\d(-\d\d)?$/.test(k))r[k]=int(o[k],0,1e5);return r};
-
-/* Desafio entre amigos: o código leva as cartas e o resultado */
-const chk1=t=>'ABCDEFGHJKMNPQRSTUVXZ'[[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))%9973,7)%21],mkCode=(seed,n)=>{const t=seed+n.toString(36).toUpperCase();return t+chk1(t)};
-const rdCode=t=>{t=String(t).toUpperCase().replace(/[^A-Z0-9]/g,'');const m=/^([A-Z]{4})([0-9A-Z]{1,5})$/.exec(t.slice(0,-1));return m&&chk1(t.slice(0,-1))===t.at(-1)?{seed:m[1],s:parseInt(m[2],36)}:null};
-const friendGame=(seed,rv)=>start({mode:'amigo',seed:'am'+seed,sd:seed,rv,chips:1000,lvl:1,who:shuffle([1,2,3,4,5,6,7,8],seeded('mesa'+seed)).slice(0,4)});
-const shareH=()=>{const c=mkCode(S.cfg.sd,S.p[0].chips);return`<div class="code sm"><span>Mande este código</span><b>${c}</b></div><button class="go" data-m="copia" data-i="${c}">Copiar convite</button>`};
-V.desafiar=()=>top1('Desafiar um amigo','amigos')+`<p>Vocês jogam as mesmas 10 mãos, cada um na sua hora. No fim, compare as fichas.</p>${go1('desnovo',armed==='desnovo'?'Abandonar o jogo atual e começar':'Criar um desafio','Jogue primeiro e mande o código','red')}<h3>Recebi um código</h3><div class="join"><input id="dcode" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="ABCD1AB" aria-label="Código do desafio"><button data-m="descod">${armed==='descod'?'Confirmar':'Jogar'}</button></div><p class="err" role="alert">${esc(netMsg)}</p>`;
 
 /* Rivais e história */
 V.historia=i=>{const s=STAGES[i];return`<div class="stage hd" style="--a:${FELT[s.felt][0]};--b:${FELT[s.felt][1]}"><svg viewBox="0 0 100 100">${s.em}</svg><h2>${s.n}</h2></div>${s.h.map(([w,t])=>dlg(w,t)).join('')}<button class="go" data-m="fasego" data-i="${i}">${armed==='fasego'+i?'Abandonar o jogo atual e começar':'Sentar à mesa'}</button>${go1('carreira','Voltar')}`};
@@ -106,14 +94,11 @@ const ACT={
  licao(i){LC={i:+i,s:0,ok:0,a:null};view('licao')},
  licnext(){const l=LIC[LC.i];LC.s++;LC.a=null;if(LC.s===l.t.length+l.q.length&&LC.ok===3){stat.lic[l.k]=1;stat.ts=Date.now();beep('ach');if(LIC.every(x=>stat.lic[x.k]))unlock('escola');save();accSave()}view('licao')},
  licans(i){const l=LIC[LC.i];LC.a=+i;if(LC.a===l.q[LC.s-l.t.length].r){LC.ok++;beep('turn')}view('licao')},
- pzans(i){if(pzDone())return;const z=stat.pz,y=new Date();y.setDate(y.getDate()-1);const yd=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0'),ok=+i===PZ.best;z.run=ok?(z.d===yd?z.run:0)+1:0;z.best=Math.max(z.best,z.run);z.d=today();z.a=i;stat.ts=Date.now();if(ok){pts(2);beep('ach');if(z.run>=5)unlock('quebra')}save();accSave();view('puzzle')},
+ pzans(i){if(pzDone())return;const z=stat.pz,y=new Date();y.setDate(y.getDate()-1);const yd=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0'),ok=+i===PZ.best;z.run=ok?(z.d===yd?z.run:0)+1:0;z.best=Math.max(z.best,z.run);z.d=today();z.a=i;stat.ts=Date.now();if(ok){beep('ach');if(z.run>=5)unlock('quebra')}save();accSave();view('puzzle')},
  refazer(i){const[a,b]=i.split(',');redo(+a,+b)},
  sobrev(i,arm){arm('sobrev',()=>start({mode:'sobrev',n:2,chips:1500,lvl:0,variant:cfgN().variant}))},
  dupla(i,arm){arm('dupla',()=>start({mode:'dupla',team:true,n:3,chips:1500,pace:6,variant:cfgN().variant}))},
  curinga(i,arm){arm('curinga',()=>start({mode:'curinga',n:4,chips:1500,pace:8}))},
- desnovo(i,arm){arm('desnovo',()=>friendGame([...Array(4)].map(()=>'ABCDEFGHJKMNPQRSTUVXZ'[rnd(21)]).join('')))},
- descod(i,arm){const c=$('dcode').value,r=rdCode(c);if(!r){netMsg='Este código não vale. Confira as letras.';view('desafiar');$('dcode').value=c;return}arm('descod',()=>friendGame(r.seed,r.s));if($('dcode'))$('dcode').value=c},
- async copia(c){const t={pt:`Joguei Mesa de poker e fiz ${fmt(S.p[0].chips)} fichas em 10 mãos. Jogue as mesmas cartas: abra Com amigos, Desafiar um amigo, e use o código ${c}`,en:`I played Poker table and got ${fmt(S.p[0].chips)} chips in 10 hands. Play the same cards: open Friends, Challenge a friend, and use the code ${c}`,es:`Jugué Mesa de póker e hice ${fmt(S.p[0].chips)} fichas en 10 manos. Juega las mismas cartas: abre Con amigos, Desafiar a un amigo, y usa el código ${c}`}[opt.lang];try{await navigator.clipboard.writeText(t);toast('Convite copiado')}catch(e){toast('Não deu para copiar. Anote o código')}},
  fase(i){if(+i===0&&!stat.cap[0]&&!stat.car)return capAbre(0);view('historia',i)},
  fasego(i,arm){arm('fasego'+i,()=>{const s=STAGES[i];start({mode:'carreira',stage:+i,who:s.who,chips:s.chips,lvl:s.lvl})})},
  revanche(i,arm){start({mode:'duelo',who:[+i],chips:2000,pace:8,lvl:2})},

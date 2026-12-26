@@ -3,7 +3,6 @@ const LNAMES=[...WHO.slice(1).map(w=>w.n),...EXTRA].sort((a,b)=>b.length-a.lengt
 const LTOK=new RegExp(`(?<![\\p{L}\\d])(?:${LNAMES})(?![\\p{L}\\d])|(?<=(?:de|até|e|com|alta|Trinca de|Par de|,) )[AKQJ](?=$|[ ,.:])|[+−-]?\\d[\\d.,]*\\d%?|[+−-]?\\d%?`,'gu');
 const lkey=t=>{const v=[];return[t.replace(LTOK,m=>{v.push(m);return/^[+−-]?\d|^[AKQJ]$/.test(m)?'#':'@'}),v]};
 const LDIC=`Mesa de poker|Poker table|Mesa de póker
-Enviar reação|Send a reaction|Enviar reacción
 Menu e regras|Menu and rules|Menú y reglas
 Pote|Pot|Bote
 O que eu faço?|Any advice?|¿Qué hago?
@@ -14,8 +13,6 @@ Aprender jogando|Learn by playing|Aprender jugando
 Uma mão guiada, passo a passo|One guided hand, step by step|Una mano guiada, paso a paso
 Já sei jogar|I can play|Ya sé jugar
 Torneio de #|Tournament of #|Torneo de #
-Com amigos|Friends|Con amigos
-Mesa online|Online table|Mesa en línea
 Carreira|Career|Carrera
 Fase # de #|Stage # of #|Fase # de #
 Hoje|Today|Hoy
@@ -23,12 +20,10 @@ Desafio e missões|Challenge, missions|Desafío y misiones
 Tudo feito|All done|Todo hecho
 Escola|School|Escuela
 Números|Stats|Números
-Ranking|Ranking|Ranking
 Regras|Rules|Reglas
 Ajustes|Settings|Ajustes
 Menu|Menu|Menú
 Voltar ao jogo|Back to the game|Volver al juego
-Voltar à mesa|Back to the table|Volver a la mesa
 Novo jogo|New game|Juego nuevo
 Escolher modo|Choose a mode|Elegir modo
 Todos os modos|All modes|Todos los modos
@@ -38,7 +33,6 @@ Rivais|Rivals|Rivales
 Sinais e placar|Tells and record|Señales y marcador
 Montar o rosto|Build your face|Armar la cara
 Seu desempenho|How you are doing|Tu rendimiento
-Histórico|History|Historial
 Rever e refazer mãos|Review and replay hands|Ver y rehacer manos
 Conquistas|Achievements|Logros
 # de #|# of #|# de #
@@ -78,7 +72,6 @@ Outras cartas|Other card games|Otras cartas
 Até # pontos|Up to # points|Hasta # puntos
 Vinte e um|Blackjack|Veintiuno
 Contra a @|Against @|Contra @
-Saia da mesa online antes de começar outro jogo.|Leave the online table before starting another game.|Sal de la mesa en línea antes de empezar otro juego.
 Regras do torneio|Tournament rules|Reglas del torneo
 Modalidade|Variant|Variante
 Adversários|Opponents|Rivales
@@ -283,27 +276,7 @@ Fundo|Background|Fondo
 Fundo #|Background #|Fondo #
 Roupa|Clothes|Ropa
 Roupa #|Clothes #|Ropa #
-Testar conexão|Test connection|Probar conexión
-Para testar com outro celular, abra esta tela nos dois ao mesmo tempo.|To test with another phone, open this screen on both at the same time.|Para probar con otro celular, abre esta pantalla en los dos a la vez.
-O tempo de resposta aparece quando o outro responder.|The response time shows once the other one answers.|El tiempo de respuesta aparece cuando el otro responda.
-Sala online|Online room|Sala en línea
-Proteção das cartas|Card protection|Protección de las cartas
-Dados na conta|Account data|Datos en la cuenta
-Pessoas com o jogo aberto|People with the game open|Personas con el juego abierto
-Tempo de resposta|Response time|Tiempo de respuesta
-Fluidez da tela|Screen smoothness|Fluidez de la pantalla
-Tamanho da tela|Screen size|Tamaño de la pantalla
-Começar teste|Start test|Empezar prueba
-Testar de novo|Test again|Probar de nuevo
-testando…|testing…|probando…
-conectada|connected|conectada
 ativa|on|activa
-acessíveis|available|accesibles
-indisponível|unavailable|no disponible
-indisponíveis|unavailable|no disponibles
-não suportada|not supported|no compatible
-ninguém respondeu|nobody answered|nadie respondió
-# quadros/s|# fps|# fps
 Junte as suas cartas com as # da mesa|Combine your cards with the # on the table|Combina tus cartas con las # de la mesa
 valem as # melhores.|the best # count.|valen las # mejores.
 Há apostas antes da mesa abrir e depois da #ª, #ª e #ª carta.|You bet before the flop and after cards #, # and #.|Se apuesta antes de abrir la mesa y tras las cartas #, # y #.
@@ -324,20 +297,11 @@ Cada um recebe # cartas e usa exatamente # delas com # da mesa.|Each player gets
 A maior aposta permitida é o tamanho do pote.|The biggest bet allowed is the size of the pot.|La mayor apuesta permitida es el tamaño del bote.
 Baralho de # cartas, do # ao ás.|A #-card deck, from # to ace.|Baraja de # cartas, del # al as.
 O flush vale mais que o full house, e A#### é sequência.|A flush beats a full house, and A#### is a straight.|El color vale más que el full house, y A#### es escalera.
-Desafiar um amigo|Challenge a friend|Desafiar a un amigo
 Mesmas cartas, cada um na sua hora|Same cards, each in your own time|Las mismas cartas, cada uno a su hora
-Liga da semana|Weekly league|Liga de la semana
 Pontos e campeão do mês|Points and monthly champion|Puntos y campeón del mes
-Cada pessoa abre este mesmo link no próprio celular.|Everyone opens this same link on their own phone.|Cada persona abre este mismo enlace en su celular.
-Quem abrir a mesa vira o anfitrião.|Whoever opens the table is the host.|Quien abre la mesa es el anfitrión.
 Seu apelido|Your nickname|Tu apodo
 Até # letras|Up to # letters|Hasta # letras
-Abrir uma mesa|Open a table|Abrir una mesa
-Entrar com código|Join with a code|Entrar con código
-Código da mesa|Table code|Código de la mesa
 Entrar|Join|Entrar
-Confira antes de marcar uma partida|Check before planning a game|Compruébala antes de quedar para jugar
-Mesas abertas agora|Tables open now|Mesas abiertas ahora
 # pessoas|# people|# personas
 # pessoa|# person|# persona
 Na mesa|At the table|En la mesa
@@ -345,48 +309,16 @@ você|you|tú
 anfitrião|host|anfitrión
 pronto|ready|listo
 Partida|Match|Partida
-Duplas: dois contra dois|Pairs: two against two|Parejas: dos contra dos
-Completar com o computador|Fill up with the computer|Completar con la computadora
-Começar partida|Start match|Empezar partida
-Deixe esta tela aberta|Keep this screen open|Deja esta pantalla abierta
-a partida roda no seu aparelho.|the match runs on your device.|la partida corre en tu dispositivo.
-Esperando o anfitrião começar.|Waiting for the host to start.|Esperando a que empiece el anfitrión.
-Esperando o anfitrião começar outra.|Waiting for the host to start another.|Esperando a que el anfitrión empiece otra.
-Procurando a mesa.|Looking for the table.|Buscando la mesa.
-Confira o código se demorar.|Check the code if it takes long.|Revisa el código si tarda.
-A partida está em andamento.|The match is on.|La partida está en curso.
-Sair da mesa online|Leave the online table|Salir de la mesa en línea
-Placar de hoje|Today's score|Marcador de hoy
 # vitórias|# wins|# victorias
 # vitória|# win|# victoria
 Revanche|Rematch|Revancha
-Mudar a partida|Change the match|Cambiar la partida
 Liga|League|Liga
 Torneios|Tournaments|Torneos
 Desafio|Challenge|Desafío
 Você tem|You have|Tienes
-pontos nesta semana.|points this week.|puntos esta semana.
-Ganhar online|Online win|Ganar en línea
 Torneio|Tournament|Torneo
-#, # ou # pelos três primeiros lugares.|#, # or # for the top three.|#, # o # para los tres primeros.
 #, # ou #.|#, # or #.|#, # o #.
-Duelo, duplas e carreira|Duel, pairs and career|Duelo, parejas y carrera
-# por vitória.|# per win.|# por victoria.
-Desafio do dia com # fichas ou mais|Daily challenge with # chips or more|Desafío del día con # fichas o más
-Quebra-cabeça certo|Puzzle solved|Acertijo resuelto
-Seu lugar|Your spot|Tu lugar
-Enviar meu resultado|Send my result|Enviar mi resultado
-O ranking só funciona no link do jogo, com a conta do Claude conectada.|The ranking only works on the game link, signed in to Claude.|El ranking solo funciona en el enlace del juego, con tu cuenta de Claude conectada.
 Torneios vencidos|Tournaments won|Torneos ganados
-Desafio de hoje|Today's challenge|Desafío de hoy
-Esta semana|This week|Esta semana
-Este mês|This month|Este mes
-Campeão do mês passado|Last month's champion|Campeón del mes pasado
-Ninguém pontuou ainda nesta semana.|Nobody has scored this week yet.|Nadie ha puntuado esta semana.
-Ninguém pontuou ainda neste mês.|Nobody has scored this month yet.|Nadie ha puntuado este mes.
-Ninguém venceu ainda.|Nobody has won yet.|Nadie ha ganado aún.
-Seja a primeira pessoa.|Be the first.|Sé la primera persona.
-Ninguém terminou o desafio de hoje.|Nobody has finished today's challenge.|Nadie ha terminado el desafío de hoy.
 Cinco lições de dois minutos, com exercícios.|Five two-minute lessons with exercises.|Cinco lecciones de dos minutos, con ejercicios.
 Posição|Position|Posición
 # explicações e # exercícios|# explanations and # exercises|# explicaciones y # ejercicios
@@ -411,16 +343,9 @@ Cartas do rival|Rival's cards|Cartas del rival
 . Pagar custa|. Calling costs|. Pagar cuesta
 . Depois disso, cada um ainda tem|. After that, each player still has|. Después, cada uno aún tiene
 Desafio do dia|Daily challenge|Desafío del día
-# mãos, as mesmas cartas para todos|# hands, the same cards for everyone|# manos, las mismas cartas para todos
 Uma situação, uma jogada certa|One spot, one right play|Una situación, una jugada correcta
 Missões da semana|This week's missions|Misiones de la semana
 O que as estrelas liberam|What stars unlock|Qué desbloquean las estrellas
-Vocês jogam as mesmas # mãos, cada um na sua hora.|You both play the same # hands, each in your own time.|Los dos juegan las mismas # manos, cada uno a su hora.
-No fim, compare as fichas.|Compare chips at the end.|Al final, comparen las fichas.
-Criar um desafio|Create a challenge|Crear un desafío
-Jogue primeiro e mande o código|Play first, then send the code|Juega primero y manda el código
-Recebi um código|I got a code|Recibí un código
-Código do desafio|Challenge code|Código del desafío
 Jogar|Play|Jugar
 Confirmar|Confirm|Confirmar
 Quando blefam, eles às vezes fazem um gesto.|When they bluff, they sometimes make a gesture.|Cuando farolean, a veces hacen un gesto.
@@ -651,19 +576,7 @@ Missão cumprida|Mission done|Misión cumplida
 Sinal descoberto|Tell found|Señal descubierta
 Veja em Rivais|See it in Rivals|Mírala en Rivales
 Para pagar, use o botão|To call, use the button|Para pagar, usa el botón
-Convite copiado|Invite copied|Invitación copiada
-Não deu para copiar.|Couldn't copy.|No se pudo copiar.
-Anote o código|Write down the code|Anota el código
 Não deu para refazer esta mão|This hand can't be replayed|No se pudo rehacer esta mano
-A conexão com a mesa caiu.|The table connection dropped.|Se cayó la conexión con la mesa.
-O anfitrião fechou a mesa.|The host closed the table.|El anfitrión cerró la mesa.
-O anfitrião caiu.|The host dropped out.|El anfitrión se cayó.
-Procurando outro…|Looking for another…|Buscando otro…
-A partida não pôde continuar.|The match couldn't continue.|La partida no pudo continuar.
-Agora você é o anfitrião.|You're the host now.|Ahora eres el anfitrión.
-A mão foi refeita.|The hand was dealt again.|La mano se repartió de nuevo.
-Não foi possível enviar.|Couldn't send.|No se pudo enviar.
-Tente de novo.|Try again.|Inténtalo de nuevo.
 Dois é curinga|Twos are wild|El dos es comodín
 Todo # vale a carta que você precisar.|Every # counts as any card you need.|Cada # vale la carta que necesites.
 Carta extra|Extra card|Carta extra
@@ -678,22 +591,6 @@ Pote premiado|Bonus pot|Bote premiado
 Quem ganhar leva mais # blinds do banco.|The winner gets # extra blinds from the bank.|Quien gane se lleva # ciegas más del banco.
 Blinds em dobro|Double blinds|Ciegas dobles
 As apostas começam maiores.|Bets start bigger.|Las apuestas empiezan más altas.
-A mesa online só funciona no link do jogo, com a conta do Claude conectada e acesso por convite.|The online table only works on the game link, signed in to Claude and invited.|La mesa en línea solo funciona en el enlace del juego, con tu cuenta de Claude conectada y con invitación.
-Seu acesso a este link não permite mesas online.|Your access to this link doesn't allow online tables.|Tu acceso a este enlace no permite mesas en línea.
-Não deu para conectar.|Couldn't connect.|No se pudo conectar.
-O código tem # letras.|The code has # letters.|El código tiene # letras.
-Escreva seu apelido primeiro.|Type your nickname first.|Escribe tu apodo primero.
-Conectando…|Connecting…|Conectando…
-Resultado enviado.|Result sent.|Resultado enviado.
-Este código não vale.|This code isn't valid.|Este código no sirve.
-Confira as letras.|Check the letters.|Revisa las letras.
-Seu acesso é só de leitura|You have view-only access|Tu acceso es de solo lectura
-peça a quem compartilhou para dar permissão de edição.|ask whoever shared it for edit access.|pide a quien lo compartió permiso de edición.
-Entre na sua conta do Claude para participar.|Sign in to Claude to take part.|Entra en tu cuenta de Claude para participar.
-Não deu para enviar.|Couldn't send.|No se pudo enviar.
-Carregando…|Loading…|Cargando…
-O ranking não respondeu ainda.|The ranking hasn't answered yet.|El ranking aún no responde.
-Não foi possível abrir o ranking agora.|Couldn't open the ranking right now.|No se pudo abrir el ranking ahora.
 Vovó ensina!|Granny teaches!|¡La abuela enseña!
 Que gracinha de pote.|What a cute pot.|Qué bote más lindo.
 Meu Deus do céu…|Oh my goodness…|Dios mío…
@@ -724,10 +621,6 @@ Eu não tinha nada!|I had nothing!|¡No tenía nada!
 Blefei bonito.|Nice bluff, me.|Qué buen farol.
 Caíram!|You fell for it!|¡Cayeron!
 Boa!|Nice!|¡Buena!
-Que sorte!|Lucky!|¡Qué suerte!
-Isso é blefe!|That's a bluff!|¡Eso es farol!
-Vamos lá!|Come on!|¡Vamos!
-Bem jogado|Well played|Bien jugado
 Ai…|Ouch…|Ay…
 Você me tirou da última vez.|You knocked me out last time.|Me sacaste la última vez.
 Hoje não!|Not today!|¡Hoy no!
@@ -798,7 +691,6 @@ Hum…|Hmm…|Mmm…
 Dava para passar de graça.|You could have checked for free.|Podías pasar gratis.
 Pular para o fim da mão|Skip to the end of the hand|Saltar al final de la mano
 Próxima mão|Next hand|Próxima mano
-Próxima mão em instantes|Next hand in a moment|Próxima mano en un momento
 Pague.|Call.|Paga.
 Sua chance é # e pagar custa # do pote.|Your chance is # and calling costs # of the pot.|Tu probabilidad es # y pagar cuesta # del bote.
 Desistiu com # de chance; pagar custava só # do pote.|You folded with a # chance; calling cost only # of the pot.|Te retiraste con # de probabilidad; pagar costaba solo # del bote.
@@ -813,7 +705,6 @@ Suas fichas acabaram|You're out of chips|Te quedaste sin fichas
 Você ficou em #º lugar, depois de # mãos.|You placed #, after # hands.|Quedaste en el lugar #, tras # manos.
 Você ficou em #º lugar, depois de # mão.|You placed #, after # hand.|Quedaste en el lugar #, tras # mano.
 Você ficou em #º lugar de #, depois de # mãos.|You placed # of #, after # hands.|Quedaste en el lugar # de #, tras # manos.
-# pontos na liga.|# league points.|# puntos en la liga.
 Revanche com @|Rematch with @|Revancha con @
 Um contra um|One on one|Uno contra uno
 Escolher outro jogo|Choose another game|Elegir otro juego
@@ -907,18 +798,9 @@ Cartas na mesa|Cards on the table|Cartas en la mesa
 Você começou com # e jogou # mãos.|You started with # and played # hands.|Empezaste con # y jugaste # manos.
 Você começou com # e jogou # mão.|You started with # and played # hand.|Empezaste con # y jugaste # mano.
 O próximo desafio sai amanhã.|The next challenge comes tomorrow.|El próximo desafío sale mañana.
-Ver o ranking|See the ranking|Ver el ranking
 Outro jogo|Another game|Otro juego
 Desafio de amigo|Friend challenge|Desafío de amigo
-Agora mande o código.|Now send the code.|Ahora manda el código.
-Seu amigo joga as mesmas cartas.|Your friend plays the same cards.|Tu amigo juega las mismas cartas.
-Mande este código|Send this code|Manda este código
-Copiar convite|Copy invite|Copiar invitación
-Outro desafio|Another challenge|Otro desafío
-Seu amigo ganhou|Your friend won|Ganó tu amigo
 Você fez #.|You got #.|Hiciste #.
-Seu amigo fez #.|Your friend got #.|Tu amigo hizo #.
-Você ganhou o desafio!|You won the challenge!|¡Ganaste el desafío!
 Empate!|Tie!|¡Empate!
 Jogar esta fase de novo|Play this stage again|Jugar esta fase de nuevo
 Próxima fase|Next stage|Próxima fase
@@ -927,8 +809,6 @@ Você e @ dividem o pote|You and @ split the pot|Tú y @ dividen el bote
 Sem apostas.|No bets.|Sin apuestas.
 Sair da mesa|Leave the table|Salir de la mesa
 Comprar #|Buy #|Comprar #
-Você está assistindo|You're watching|Estás mirando
-Você está assistindo e entra na próxima partida|You're watching and join the next match|Estás mirando y entras en la próxima partida
 Jogar de verdade|Play for real|Jugar de verdad
 Fim da mão|End of the hand|Fin de la mano
 abrem-se as cartas e a melhor combinação leva o pote.|cards are shown and the best combination takes the pot.|se muestran las cartas y la mejor combinación se lleva el bote.
@@ -994,8 +874,6 @@ Bati!|I'm out!|¡Cerré!
 Vença uma partida de Cacheta|Win a game of Cacheta|Gana una partida de Cacheta
 Canastra limpa|Clean canasta|Canasta limpia
 Vença uma partida de Buraco|Win a game of Buraco|Gana una partida de Buraco
-Campeão da chave|Bracket champion|Campeón del cuadro
-Vença um torneio com chaves|Win a bracket tournament|Gana un torneo por eliminación
 Apostar arrastando as fichas até o pote|Bet by dragging your chips to the pot|Apostar arrastrando las fichas al bote
 Cartas viradas:|Cards face down:|Cartas boca abajo:
 segure para levantar a ponta e espiar|hold to lift the corner and peek|mantén pulsado para levantar la punta y mirar
@@ -1018,17 +896,12 @@ Cada um recebe sete:|Everyone gets seven:|Cada uno recibe siete:
 duas fechadas, quatro abertas e a última fechada.|two face down, four face up and the last face down.|dos tapadas, cuatro descubiertas y la última tapada.
 Todos pagam uma entrada, a menor carta aberta começa e depois fala primeiro quem mostra a melhor mão.|Everyone pays an ante, the lowest open card starts, and then the best hand showing acts first.|Todos pagan una entrada, empieza la carta descubierta más baja y después habla primero quien muestra la mejor mano.
 A maior aposta é o tamanho do pote.|The biggest bet is the size of the pot.|La apuesta máxima es el tamaño del bote.
-Cada um na sua hora|Each in your own time|Cada uno a su hora
-Pontos e campeões|Points and champions|Puntos y campeones
 Clube|Club|Club
-Ranking só de vocês|A ranking just for you|Ranking solo de ustedes
 Torneio com chaves|Bracket tournament|Torneo por eliminación
 Até # pessoas|Up to # people|Hasta # personas
 Meus erros|My mistakes|Mis errores
 Mãos em que você errou|Hands you got wrong|Manos en las que fallaste
 Em duplas, com o computador|In pairs, with the computer|En parejas, con la computadora
-Em duplas com amigos|In pairs with friends|En parejas con amigos
-Abra uma mesa online e escolha Truco|Open an online table and pick Truco|Abre una mesa online y elige Truco
 Em duplas:|In pairs:|En parejas:
 Nenhuma mão para treinar agora.|No hands to practise right now.|Ninguna mano para practicar ahora.
 Quando você errar uma decisão cara, ela aparece aqui.|When you make a costly mistake, it shows up here.|Cuando falles una decisión cara, aparecerá aquí.
@@ -1051,11 +924,7 @@ O banco pagou|The bank paid|Pagó la banca
 Alto e baixo|High and low|Alto y bajo
 Blinds em chamas|Blinds on fire|Ciegas en llamas
 Mesa dos chefes|Bosses' table|Mesa de los jefes
-Um grupo fixo de amigos, com ranking e histórico só de vocês.|A regular group of friends, with your own ranking and history.|Un grupo fijo de amigos, con ranking e historial solo de ustedes.
-Criar um clube|Create a club|Crear un club
-Nome do clube|Club name|Nombre del club
 Criar|Create|Crear
-Código do clube|Club code|Código del club
 Imagem da mão|Hand image|Imagen de la mano
 Desenhando a imagem…|Drawing the image…|Dibujando la imagen…
 Três jogadores, nove cartas para cada um.|Three players, nine cards each.|Tres jugadores, nueve cartas para cada uno.
@@ -1080,15 +949,9 @@ Depois disso, só bate quem tem uma canastra.|After that, you can only go out wi
 Bater vale # e terminar sem pegar o morto custa #.|Going out is worth # and ending without the reserve hand costs #.|Cerrar vale # y terminar sin tomar el muerto cuesta #.
 Para aumentar um jogo, escolha as cartas e toque nele.|To extend a meld, pick the cards and tap it.|Para aumentar un juego, elige las cartas y tócalo.
 De # a # pessoas.|From # to # people.|De # a # personas.
-Cada confronto é um duelo de # fichas, e quem vence avança até a final.|Each match is a # chip duel, and winners advance to the final.|Cada cruce es un duelo de # fichas, y quien gana avanza hasta la final.
-Organizar um torneio|Host a tournament|Organizar un torneo
-Código do torneio|Tournament code|Código del torneo
-Ir para a mesa do clube|Go to the club table|Ir a la mesa del club
 venceu|won|ganó
 jogou|played|jugó
 Truco em duplas|Team Truco|Truco en parejas
-Sair do clube|Leave the club|Salir del club
-Tocar de novo para sair|Tap again to leave|Toca otra vez para salir
 Pegar # fichas|Get # chips|Tomar # fichas
 Abandonar o jogo atual?|Leave the current game?|¿Dejar el juego actual?
 Troféu conquistado!|Trophy won!|¡Trofeo conseguido!
@@ -1107,26 +970,6 @@ Passar é de graça.|Checking is free.|Pasar es gratis.
 Para treinar:|To practise:|Para practicar:
 A mão sai da lista quando você acerta.|A hand leaves the list when you get it right.|La mano sale de la lista cuando aciertas.
 Sua chance era #.|Your chance was #.|Tu probabilidad era #.
-organiza|host|organiza
-Sortear e começar|Draw and start|Sortear y empezar
-Sair do torneio|Leave the tournament|Salir del torneo
-Faltam pessoas para começar|More people needed to start|Faltan personas para empezar
-Esperando quem organiza começar.|Waiting for the host to start.|Esperando a que empiece quien organiza.
-Seu próximo adversário:|Your next opponent:|Tu próximo rival:
-Jogar minha partida|Play my match|Jugar mi partida
-Semifinal|Semi-final|Semifinal
-folga|bye|libre
-venceu o torneio!|won the tournament!|¡ganó el torneo!
-Você avançou!|You advanced!|¡Avanzaste!
-Espere o próximo adversário.|Wait for your next opponent.|Espera al próximo rival.
-Você saiu do torneio|You are out of the tournament|Quedaste fuera del torneo
-Você saiu do torneio.|You are out of the tournament.|Quedaste fuera del torneo.
-Acompanhe a chave até o fim.|Follow the bracket to the end.|Sigue el cuadro hasta el final.
-Esperando seu adversário:|Waiting for your opponent:|Esperando a tu rival:
-Meu adversário não veio|My opponent didn't show up|Mi rival no vino
-Voltar à chave|Back to the bracket|Volver al cuadro
-Quartas de final|Quarter-finals|Cuartos de final
-Primeira fase|First round|Primera ronda
 Compartilhar|Share|Compartir
 Se preferir, segure a imagem para salvar.|If you prefer, hold the image to save it.|Si prefieres, mantén pulsada la imagen para guardarla.
 # pontos|# points|# puntos
@@ -1187,8 +1030,6 @@ Sua dupla venceu a partida!|Your pair won the game!|¡Tu pareja ganó la partida
 Sua dupla correu|Your pair folded|Tu pareja se retiró
 A outra dupla ganhou a mão|The other pair won the hand|La otra pareja ganó la mano
 A outra dupla venceu a partida|The other pair won the game|La otra pareja ganó la partida
-O primeiro convidado joga com você.|The first guest plays with you.|El primer invitado juega contigo.
-Lugares vazios ficam com o computador.|The computer fills empty seats.|La computadora ocupa los lugares vacíos.
 Melhor jogada|Best play|Mejor jugada
 Rendeu perto de # fichas|Worth about # chips|Rindió cerca de # fichas
 Pior erro|Worst mistake|Peor error
@@ -1235,15 +1076,6 @@ Estas cartas não entram neste jogo|These cards don't fit this meld|Estas cartas
 Para bater, faça uma canastra de # cartas|To go out, make a canasta of # cards|Para cerrar, haz una canasta de # cartas
 Canastra suja:|Dirty canasta:|Canasta sucia:
 Canastra limpa:|Clean canasta:|Canasta limpia:
-A conexão com o torneio caiu.|The tournament connection dropped.|Se cayó la conexión con el torneo.
-Jogador|Player|Jugador
-Agora você organiza o torneio.|You now host the tournament.|Ahora organizas el torneo.
-Seu adversário saiu.|Your opponent left.|Tu rival se fue.
-Você ficou fora do ar e perdeu a partida.|You went offline and lost the match.|Te quedaste sin conexión y perdiste la partida.
-Você está assistindo a este torneio.|You are watching this tournament.|Estás viendo este torneo.
-Dê um nome ao clube.|Give the club a name.|Ponle un nombre al club.
-Não achei este clube.|I couldn't find this club.|No encontré este club.
-Confira o código.|Check the code.|Revisa el código.
 Não deu para criar a imagem|Couldn't create the image|No se pudo crear la imagen
 Imagem salva.|Image saved.|Imagen guardada.
 Para salvar, segure o dedo na imagem.|To save, press and hold the image.|Para guardar, mantén pulsada la imagen.
@@ -1280,8 +1112,6 @@ Trancou|Locked it up|Trancaste
 Vença uma partida de Tranca|Win a game of Tranca|Gana una partida de Tranca
 Bom de papo|Good company|Buena charla
 Faça amizade com # rivais|Make friends with # rivals|Hazte amigo de # rivales
-Campeão da temporada|Season champion|Campeón de la temporada
-Termine um mês em primeiro no clube|Finish a month first in the club|Termina un mes primero en el club
 Conforto|Comfort|Confort
 Professor ao vivo:|Live coach:|Profesor en vivo:
 dica e motivo em cada jogada|a tip and the reason on every move|consejo y motivo en cada jugada
@@ -1368,10 +1198,6 @@ Mesas guardadas|Saved tables|Mesas guardadas
 # mesas guardadas|# saved tables|# mesas guardadas
 Apagar|Delete|Borrar
 Jogue mais # mãos nesta semana para ver onde você ganha e onde perde.|Play # more hands this week to see where you win and lose.|Juega # manos más esta semana para ver dónde ganas y dónde pierdes.
-Jogar com amigos|Play with friends|Jugar con amigos
-Abra uma mesa online e escolha Cacheta|Open an online table and pick Cacheta|Abre una mesa online y elige Cacheta
-Abra uma mesa online e escolha Buraco|Open an online table and pick Buraco|Abre una mesa online y elige Buraco
-Abra uma mesa online e escolha Tranca|Open an online table and pick Tranca|Abre una mesa online y elige Tranca
 Cacheta|Cacheta|Cacheta
 Buraco|Buraco|Buraco
 Tranca|Tranca|Tranca
@@ -1491,12 +1317,7 @@ Treine com as mãos que você errou.|Practice the hands you misplayed.|Practica 
 Na semana anterior:|The week before:|La semana anterior:
 # mãos, saldo de # blinds.|# hands, net # blinds.|# manos, saldo de # ciegas.
 Três jogadores.|Three players.|Tres jugadores.
-joga o primeiro convidado, os outros assistem.|the first guest plays, the others watch.|juega el primer invitado, los demás miran.
 Faltam # dias|# days left|Faltan # días
-Termina hoje|Ends today|Termina hoy
-Ninguém pontuou ainda.|Nobody has scored yet.|Nadie ha puntuado aún.
-Torneios, duelos e mesas online valem pontos.|Tournaments, duels and online tables earn points.|Torneos, duelos y mesas online valen puntos.
-Campeões|Champions|Campeones
 Tranca a dois|Tranca for two|Tranca de a dos
 Compre do monte|Draw from the stock|Roba del mazo
 Três vermelho!|Red three!|¡Tres rojo!
@@ -1600,22 +1421,7 @@ Alguém:|Someone:|Alguien:
 A mesa tem lugar para # rivais|The table seats # rivals|La mesa tiene lugar para # rivales
 Dê um nome para a mesa|Give the table a name|Ponle un nombre a la mesa
 Mesa guardada|Table saved|Mesa guardada
-# pessoa assistindo|# person watching|# persona mirando
-# pessoas assistindo|# people watching|# personas mirando
-Você está assistindo.|You are watching.|Estás mirando.
-Assistindo|Watching|Mirando
-Mande uma mensagem no botão do alto.|Send a message with the button at the top.|Envía un mensaje con el botón de arriba.
-Só assistir|Just watch|Solo mirar
-Você vê a mesa e manda mensagens|See the table and send messages|Ves la mesa y envías mensajes
-Mensagens|Messages|Mensajes
-Enviar mensagem|Send message|Enviar mensaje
 Obrigado!|Thanks!|¡Gracias!
-Desculpa!|Sorry!|¡Perdón!
-Estou de olho|I'm watching you|Te estoy mirando
-Já volto|Be right back|Ya vuelvo
-Mais uma?|One more?|¿Otra más?
-Que mesa boa|Great table|Qué buena mesa
-Sem pressa|No rush|Sin prisa
 Sua mesa|Your table|Tu mesa
 Mesa de treino|Practice table|Mesa de práctica
 Mudar a mesa|Change the table|Cambiar la mesa
@@ -1641,7 +1447,6 @@ Sete de ouros|Seven of diamonds|Siete de diamantes
 Mais setes|Most sevens|Más sietes
 (# a #)|(# to #)|(# a #)
 Virou|Turned|Salió
-Convidado|Guest|Invitado
 Ana|Ana|Ana
 Três vermelho|Red threes|Tres rojo
 Um contra um:|One on one:|Uno contra uno:
@@ -1699,8 +1504,6 @@ Rivais puxam conversa entre as mãos|Rivals chat between hands|Los rivales charl
 O pôquer clássico, sem cartas na mesa.|Classic poker, with no cards on the table.|El póker clásico, sin cartas en la mesa.
 Cada um recebe cinco, aposta, troca até três e aposta de novo.|Each player gets five, bets, swaps up to three and bets again.|Cada uno recibe cinco, apuesta, cambia hasta tres y apuesta otra vez.
 Quem não troca nenhuma costuma ter jogo pronto, ou estar blefando.|Anyone who swaps none usually has a made hand, or is bluffing.|Quien no cambia ninguna suele tener juego hecho, o está blufeando.
-Mesa marcada|Scheduled table|Mesa programada
-Combinar dia e hora|Set a day and time|Acordar día y hora
 Calendário do mês|Monthly calendar|Calendario del mes
 # de # cartas.|# of # cards.|# de # cartas.
 O que já aprendeu sobre você|What they have learned about you|Lo que ya aprendió sobre ti
@@ -1825,14 +1628,6 @@ Toque em um lugar da sala para decorar.|Tap a spot in the room to decorate it.|T
 Parede|Wall|Pared
 Vinho|Wine|Vino
 Ouro|Gold|Oro
-Combine o dia e a hora.|Agree on a day and time.|Acuerda el día y la hora.
-A contagem aparece no menu de todos.|The countdown shows on everyone's menu.|La cuenta regresiva aparece en el menú de todos.
-Dia e hora|Day and time|Día y hora
-Marcar mesa|Schedule table|Programar mesa
-Código da mesa marcada|Scheduled table code|Código de la mesa programada
-Mão da semana|Hand of the week|Mano de la semana
-Entre em um clube para escolher sua mão e votar.|Join a club to pick your hand and vote.|Entra en un club para elegir tu mano y votar.
-Ver clubes|See clubs|Ver clubes
 Três minutos no relógio|Three minutes on the clock|Tres minutos en el reloj
 Mude o fim de uma mão perdida|Change how a lost hand ends|Cambia el final de una mano perdida
 De vazas|Trick-taking|De bazas
@@ -1848,43 +1643,13 @@ Modo economia:|Saver mode:|Modo ahorro:
 tela parada, sem #D nem animações|still screen, no #D or animations|pantalla quieta, sin #D ni animaciones
 Ganho|Won|Ganado
 Vencida na revanche|Won in the rematch|Ganada en la revancha
-Hoje às #:# AM|Today at #:# AM|Hoy a las #:# AM
-Hoje às #:# PM|Today at #:# PM|Hoy a las #:# PM
-Amanhã às #:# AM|Tomorrow at #:# AM|Mañana a las #:# AM
-Amanhã às #:# PM|Tomorrow at #:# PM|Mañana a las #:# PM
-Hoje às #:#|Today at #:#|Hoy a las #:#
-Amanhã às #:#|Tomorrow at #:#|Mañana a las #:#
 Faltam # h # min|# h # min to go|Faltan # h # min
 Faltam # min|# min to go|Faltan # min
 Falta # min|# min to go|Falta # min
 Falta # dia|# day to go|Falta # día
 Falta # dia e # h|# day and # h to go|Falta # día y # h
 Faltam # dias e # h|# days and # h to go|Faltan # días y # h
-É agora!|It is time!|¡Es ahora!
-Entrar na mesa|Join the table|Entrar a la mesa
-A mesa abre # minutos antes.|The table opens # minutes early.|La mesa abre # minutos antes.
-A mesa está aberta.|The table is open.|La mesa está abierta.
-O primeiro a entrar vira o anfitrião.|The first one in becomes the host.|El primero en entrar es el anfitrión.
-Convide|Invite|Invita
-Mande este código.|Send this code.|Manda este código.
-Seu amigo cola nesta mesma tela.|Your friend pastes it on this same screen.|Tu amigo lo pega en esta misma pantalla.
 Código|Code|Código
-Quem é do seu clube já vê a contagem, sem código.|Your club members already see the countdown, no code needed.|Los de tu club ya ven la cuenta regresiva, sin código.
-Desmarcar|Cancel table|Cancelar mesa
-Tocar de novo para desmarcar|Tap again to cancel|Toca otra vez para cancelar
-Marcada por @|Scheduled by @|Programada por @
-Cada um escolhe sua melhor mão, e o clube vota até domingo.|Everyone picks their best hand, and the club votes until Sunday.|Cada uno elige su mejor mano, y el club vota hasta el domingo.
-Campeã da semana passada|Last week's winner|Campeona de la semana pasada
-# votos|# votes|# votos
-# voto|# vote|# voto
-Seu voto|Your vote|Tu voto
-No clube|In the club|En el club
-Votar|Vote|Votar
-Escolher a minha|Pick mine|Elegir la mía
-Trocar a minha|Change mine|Cambiar la mía
-Melhor mão da semana|Best hand of the week|Mejor mano de la semana
-Escolha a sua e vote|Pick yours and vote|Elige la tuya y vota
-As próximas partidas do clube aparecem aqui.|The club's next games show up here.|Las próximas partidas del club aparecen aquí.
 Quando cheguei, a porta estava trancada.|When I got here, the door was locked.|Cuando llegué, la puerta estaba cerrada con llave.
 Quem levou tinha a chave.|Whoever took it had the key.|Quien se la llevó tenía la llave.
 Que coisa estranha, meu bem.|How strange, dear.|Qué cosa rara, querido.
@@ -1983,7 +1748,6 @@ Deixar vazio|Leave empty|Dejar vacío
 Na sala|In the room|En la sala
 Painel de azulejos|Tile panel|Panel de azulejos
 Quadro do royal|Royal flush painting|Cuadro del royal
-Flâmula do clube|Club pennant|Banderín del club
 Ampulheta|Hourglass|Reloj de arena
 Busto da Dama|Bust of the Lady|Busto de la Dama
 Fichas do cash|Cash game chips|Fichas del cash
@@ -2028,8 +1792,6 @@ Código copiado|Code copied|Código copiado
 Cole em uma mensagem para você.|Paste it into a message to yourself.|Pégalo en un mensaje para ti.
 Este código não está completo.|This code is not complete.|Este código no está completo.
 Copie de novo e cole inteiro.|Copy it again and paste all of it.|Cópialo de nuevo y pégalo entero.
-Escolha uma hora que ainda não passou, nos próximos # dias.|Pick a time that has not passed yet, within the next # days.|Elige una hora que aún no pasó, en los próximos # días.
-Este código não vale ou já passou.|This code is not valid or has expired.|Este código no vale o ya pasó.
 Obrigado pelas fichas!|Thanks for the chips!|¡Gracias por las fichas!
 Aproveite, é empréstimo|Enjoy, it is a loan|Disfruta, es un préstamo
 Foi só sorte sua|You just got lucky|Fue pura suerte
@@ -2121,8 +1883,6 @@ Essa é sua!|This one is yours!|¡Esta es tuya!
 Belo monte!|Nice pile!|¡Buen montón!
 Essa valeu.|Worth it.|Esa valió.
 Quem fez isso?|Who did that?|¿Quién hizo eso?
-Está na hora da mesa marcada!|Time for the scheduled table!|¡Es hora de la mesa programada!
-Mão escolhida|Hand picked|Mano elegida
 Compre #|Draw #|Roba #
 Jogue um # ou compre #|Play a # or draw #|Juega un # o roba #
 Nada serve:|Nothing fits:|Nada sirve:
@@ -2166,7 +1926,6 @@ ouros|diamonds|diamantes
 mesmo naipe ou mesmo valor|same suit or same rank|mismo palo o mismo valor
 calçada|sidewalk|vereda
 lua|moon|luna
-Desafios|Challenges|Desafíos
 Instalar|Install|Instalar
 Aplicativo instalado|App installed|Aplicación instalada
 O jogo ganha um ícone no seu celular, abre em tela cheia e funciona sem internet.|The game gets an icon on your phone, opens full screen and works offline.|El juego tiene un ícono en tu celular, abre en pantalla completa y funciona sin internet.
@@ -2182,8 +1941,6 @@ Já jogava antes?|Played before?|¿Ya jugabas antes?
 Crie um código em Perfil, Cópia de segurança, no jogo antigo.|Create a code in Profile, Backup, in the old game.|Crea un código en Perfil, Copia de seguridad, en el juego anterior.
 Depois cole aqui.|Then paste it here.|Después pégalo aquí.
 Trazer meu progresso|Bring my progress|Traer mi progreso
-No aplicativo, a mesa online, o ranking e o clube ainda não funcionam.|In the app, the online table, ranking and club do not work yet.|En la aplicación, la mesa en línea, el ranking y el club aún no funcionan.
-Eles só abrem pelo link do Claude.|They only open from the Claude link.|Solo abren desde el enlace de Claude.
 Versão nova pronta.|New version ready.|Nueva versión lista.
 Ela entra quando você voltar ao menu inicial.|It starts when you return to the main menu.|Entra cuando vuelvas al menú inicial.
 Atualização pronta.|Update ready.|Actualización lista.
@@ -2202,7 +1959,10 @@ Começar outra|Start another|Empezar otra
 A partida guardada será trocada|The saved game will be replaced|La partida guardada se reemplazará
 Um contra um: continuar|One on one: continue|Uno contra uno: continuar
 Em duplas, com o computador: continuar|In pairs, with the computer: continue|En parejas, con la computadora: continuar
-Voltar para Hoje|Back to Today|Volver a Hoy`;
+Voltar para Hoje|Back to Today|Volver a Hoy
+# de # cumpridas|# of # done|# de # cumplidas
+# mãos, com cartas novas a cada dia|# hands, new cards every day|# manos, con cartas nuevas cada día
+Flâmula de campeão|Champion's pennant|Banderín de campeón`;
 let LMAP=null,LOBS=null;
 const LRX=[[/^(.+) está pensando$/u,'$1 is thinking','$1 está pensando'],[/^(.+) ganhou$/u,'$1 won','$1 ganó'],[/^(.+) levou o pote$/u,'$1 took the pot','$1 se llevó el bote'],[/^(.+) venceu!$/u,'$1 won!','¡Ganó $1!'],[/^(.+) voltou\.$/u,'$1 is back.','$1 volvió.'],[/^(.+) saiu; o computador joga no lugar\.$/u,'$1 left; the computer plays instead.','$1 salió; juega la computadora.'],[/^Mesa de (.+)$/u,"$1's table",'Mesa de $1'],[/^(.+) \(desistiu\)$/u,'$1 (folded)','$1 (se retiró)'],[/^(.+) dividem o pote$/u,'$1 split the pot','$1 dividen el bote']];
 const LCARD=/^(10|[2-9AKQJ]) de (espadas|copas|ouros|paus)$/,LSU={espadas:['spades','picas'],copas:['hearts','corazones'],ouros:['diamonds','diamantes'],paus:['clubs','tréboles']};
@@ -2218,8 +1978,6 @@ const LAT=['aria-label','placeholder'];
 function lnode(n){if(n.nodeType===3){if(n.data===n._tr)return;const r=tr(n.data);if(r!==n.data){n._pt=n.data;n._tr=r;n.data=r}else n._pt=n._tr=null}
   else if(n.nodeType===1&&n.tagName!=='SCRIPT'&&n.tagName!=='STYLE'){for(const k of LAT){const v=n.getAttribute(k);if(v&&v!==n['_t'+k]){const r=tr(v);if(r!==v){n['_p'+k]=v;n['_t'+k]=r;n.setAttribute(k,r)}}}n.childNodes.forEach(lnode)}}
 function lback(n){if(n.nodeType===3){if(n._pt&&n.data===n._tr)n.data=n._pt;n._pt=n._tr=null}else if(n.nodeType===1){for(const k of LAT)if(n['_p'+k]&&n.getAttribute(k)===n['_t'+k]){n.setAttribute(k,n['_p'+k]);n['_p'+k]=n['_t'+k]=null}n.childNodes.forEach(lback)}}
-// Apelidos de pessoas nas mesas online: traduz a frase como se fosse um personagem e devolve o apelido
-tr=(f=>s=>{if(LMAP&&NET&&typeof s==='string')for(const p of AR?.pl||S.p){const n=p.n;if(n&&n.length>1&&!p.who&&s.trim().startsWith(n)&&s.trim().length>n.length){const r=f(s.replace(n,'Tonhão'));return r.replace('Tonhão',()=>n)}}return f(s)})(tr);
 function setLang(l){l=['en','es'].includes(l)?l:'pt';LOBS?.disconnect();LOBS=null;lback(document.body);opt.lang=l;document.documentElement.lang={pt:'pt-BR',en:'en',es:'es'}[l];LMAP=null;if(l==='pt')return;
   LMAP=new Map(LDIC.split('\n').map(x=>{const[k,...v]=x.split('|');return[k.replace(/(?<=com )J(?=[ ,])/g,'#'),v]}));lnode(document.body);
   LOBS=new MutationObserver(ms=>{for(const m of ms)if(m.type==='childList')m.addedNodes.forEach(lnode);else lnode(m.target)});LOBS.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:LAT})}

@@ -9,11 +9,11 @@ function drawHome(){const cont=!S.done&&!S.fake,novo=!cont&&!stat.h,c=S.cfg,d=st
   const b=(m,i,t,s)=>`<button class="hb" data-m="${m}">${ico(i)}<span><b>${t}</b>${s}</span></button>`;
   const tab=(m,i,t)=>`<button data-m="${m}">${ico(i)}${t}</button>`;
   set($('home'),`<div class="hin"><div class="htop"><button data-m="avatar" aria-label="Seu avatar">${AV(opt.av)||FACES[0]}${esc(opt.nick||'Seu avatar')}</button><button data-m="missoes" aria-label="Missões, ${stat.star} estrelas"><svg class="st" viewBox="0 0 24 24"><path d="m12 2 3 6.500 7 .8-5.200 4.800 1.400 7L12 17.600 5.800 21.100l1.400-7L2 9.300l7-.8z"/></svg>${stat.star}</button></div>
-  <h1>Mesa de poker</h1>${mmHome()}
+  <h1>Mesa de poker</h1>
   <div class="scene" aria-hidden="true"><div class="hand">${[court('J',0),court('K',0),court('Q',1)].map((x,i)=>`<i class="n${i}">${x}</i>`).join('')}</div></div>
   <nav>${cont?main('continuar','Continuar',sub):novo?main('tutorial','Aprender jogando','Uma mão guiada, passo a passo'):main('novo','Jogar','Escolha o seu jogo')}
-  <div class="hg2">${cont?b('novo','plus','Novo jogo','Escolher modo'):novo?b('rapido','plus','Já sei jogar','Torneio de 5'):b('rivais','clock','Rivais','Sinais e placar')}${b('amigos','two','Com amigos','Mesa online')}${b('carreira','map','Carreira',stat.car>=STAGES.length?'Completa':`Fase ${stat.car+1} de ${STAGES.length}`)}${b('hoje','cal','Hoje',d&&pzDone()?'Tudo feito':'Desafio do dia')}</div></nav>
-  <div class="tabs">${tab('licoes','cap','Escola')}${tab('stats','user','Perfil')}${tab('ranking','cup','Ranking')}${tab('regras','book','Regras')}${tab('ajustes','gear','Ajustes')}</div></div>`)}
-function showHome(){HOME=true;clearTimeout(timer);$('rx').hidden=true;$('rxB').hidden=true;drawHome();$('home').classList.remove('bye');$('home').hidden=false;document.body.classList.add('home')}
+  <div class="hg2">${cont?b('novo','plus','Novo jogo','Escolher modo'):novo?b('rapido','plus','Já sei jogar','Torneio de 5'):b('rivais','clock','Rivais','Sinais e placar')}${b('missoes','cup','Missões',`${Object.keys(week().d).length} de 3 cumpridas`)}${b('carreira','map','Carreira',stat.car>=STAGES.length?'Completa':`Fase ${stat.car+1} de ${STAGES.length}`)}${b('hoje','cal','Hoje',d&&pzDone()?'Tudo feito':'Desafio do dia')}</div></nav>
+  <div class="tabs">${tab('licoes','cap','Escola')}${tab('stats','user','Perfil')}${tab('ach','cup','Conquistas')}${tab('regras','book','Regras')}${tab('ajustes','gear','Ajustes')}</div></div>`)}
+function showHome(){HOME=true;clearTimeout(timer);drawHome();$('home').classList.remove('bye');$('home').hidden=false;document.body.classList.add('home')}
 function hideHome(){if(!HOME)return;HOME=false;const h=$('home');document.body.classList.remove('home');if(RM||h.hidden){h.hidden=true;return}
   h.classList.add('bye');setTimeout(()=>{h.classList.remove('bye');if(!HOME)h.hidden=true},620)}

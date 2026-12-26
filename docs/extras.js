@@ -28,9 +28,9 @@ const lockTxt=q=>typeof q==='number'?q+(q>1?' estrelas':' estrela'):/^c\d/.test(
 /* Progresso na conta: junta sem perder nada de nenhum aparelho */
 const Acc={st:'local'};
 function mergeStat(a,b){const newer=(b.ts||0)>(a.ts||0)?b:a,o={...STAT0,...a};for(const k of['g','w','h','hw','pot','bt','bw','dec','good','car','star','sob'])o[k]=Math.max(a[k]||0,b[k]||0);
-  o.ach={...a.ach,...b.ach};o.lic={...a.lic,...b.lic};o.lg={...a.lg};for(const k in b.lg||{})o.lg[k]=Math.max(o.lg[k]||0,b.lg[k]);o.var={...a.var,...b.var};o.day={...a.day};for(const d in b.day||{})o.day[d]={s:Math.max(a.day?.[d]?.s??-1,b.day[d]?.s??-1)};for(const d in o.day)if(o.day[d]?.s===-1)o.day[d]={s:null};
-  const B=[a.best,b.best].filter(Boolean).sort((x,y)=>y.k-x.k||y.v-x.v);o.best=B[0]||null;for(const k of['mem','tr','hist','free','riv','est','pz','bj','tru','tr4','pif','bur','cash','erros','clube','sem','esc','pac','tra','bu4'])o[k]=newer[k]??o[k];
-  o.trof={...a.trof,...b.trof};o.tpc={...a.tpc,...b.tpc};
+  o.ach={...a.ach,...b.ach};o.lic={...a.lic,...b.lic};o.var={...a.var,...b.var};o.day={...a.day};for(const d in b.day||{})o.day[d]={s:Math.max(a.day?.[d]?.s??-1,b.day[d]?.s??-1)};for(const d in o.day)if(o.day[d]?.s===-1)o.day[d]={s:null};
+  const B=[a.best,b.best].filter(Boolean).sort((x,y)=>y.k-x.k||y.v-x.v);o.best=B[0]||null;for(const k of['mem','tr','hist','free','riv','est','pz','bj','tru','tr4','pif','bur','cash','erros','sem','esc','pac','tra','bu4'])o[k]=newer[k]??o[k];
+  o.trof={...a.trof,...b.trof};
   const x=a.wk||STAT0.wk,y=b.wk||STAT0.wk;if(x.k!==y.k)o.wk=x.k>y.k?x:y;else{o.wk={k:x.k,p:{...x.p},d:{...x.d,...y.d}};for(const k in y.p)o.wk.p[k]=Math.max(o.wk.p[k]||0,y.p[k])}o.ts=newer.ts||0;return structuredClone(o)}
 async function accLoad(){try{const o=await openStore();if(!o.db||!o.id)return;const ref=o.db.doc('data/users/'+o.id+'/progresso');const s=await ref.get();if(s.metadata?.fromCache&&!s.exists)return;
   if(s.exists){const d=s.data();if(d.stat)stat=mergeStat(stat,d.stat);if(d.opt)opt={...opt,nick:opt.nick||clean(d.opt.nick),av:opt.av||okAv(d.opt.av)}}
@@ -38,7 +38,7 @@ async function accLoad(){try{const o=await openStore();if(!o.db||!o.id)return;co
 let accT,accBusy;function accSave(){if(!Acc.ref)return;clearTimeout(accT);accT=setTimeout(async()=>{if(accBusy)return accSave();accBusy=1;try{await Acc.ref.set(JSON.parse(JSON.stringify({stat:{...stat,hist:stat.hist.map(({dk,...h})=>h)},opt:{nick:opt.nick,av:opt.av}})));Acc.st='conta'}catch(e){Acc.st=e.code==='invalid_argument'?'leitura':'falha'}accBusy=0},3000)}
 
 /* Replay de uma mão do histórico, na própria mesa */
-function replay(i){const h=stat.hist[i];if(!h||NET)return;if(RF)redoExit();clearTimeout(timer);RP={S,h,i,k:0,on:true,home:HOME};hideHome();resetView();
+function replay(i){const h=stat.hist[i];if(!h)return;if(RF)redoExit();clearTimeout(timer);RP={S,h,i,k:0,on:true,home:HOME};hideHome();resetView();
   S={id:'r'+Date.now(),cfg:{mode:'replay',variant:h.va},rule:h.ru,st:3,tell:-1,hand:h.h,board:[],deck:[],phase:'bet',turn:-1,cur:0,minR:0,sb:h.sb||10,bb:h.bb||20,dealer:h.dl??0,reveal:true,win:null,log:[],
     p:h.p.map((p,j)=>({n:j?p.n:'Você',who:p.w??Math.max(0,WHO.findIndex(w=>w.n===p.n)),av:p.av||'',chips:p.s??1500,cards:h.va==='stud'?p.c.slice(0,3):p.ini&&p.c.length?p.ini:p.c,bet:0,total:0,folded:false,out:!!p.o,say:''}))};
   $('menu').close();render();rpTick(900)}

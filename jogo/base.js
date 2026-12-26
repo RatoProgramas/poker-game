@@ -1,6 +1,6 @@
 /* Base: ritmo, cópia de segurança e calendário do mês. */
 const VELN=[[0,'Devagar'],[1,'Normal'],[2,'Rápido'],[3,'Voando']];
-const NOVAS=['sue','cop','pfe','mau','rel','rv','sala','mm','mh','vt'];
+const NOVAS=['sue','cop','pfe','mau','rel','rv','sala'];
 mergeStat=(f=>(a,b)=>{const o=f(a,b),n=(b.ts||0)>(a.ts||0)?b:a;for(const k of NOVAS)o[k]=structuredClone(n[k]!==undefined?n[k]:STAT0[k]);o.cap={...a.cap,...b.cap};o.pr={d:Math.max(a.pr?.d||0,b.pr?.d||0)};o.cal={};for(const c of[a.cal,b.cal])for(const m in c||{})o.cal[m]=[...new Set([...(o.cal[m]||[]),...c[m]])].sort((x,y)=>x-y);return o})(mergeStat);
 
 /* Cópia de segurança: um código com todo o progresso. Ao voltar, junta com o que já existe e não apaga nada. */
@@ -14,7 +14,7 @@ function bkLimpa(x,n=0){if(n>9)return null;if(typeof x==='string')return x.repla
 const bkTipo=x=>Array.isArray(x)?'a':x===null?'n':typeof x;
 const bkForma=(x,m)=>{const o={};for(const k in m){const q=x?.[k],t=bkTipo(m[k]);if(q===undefined)continue;if(t==='n'?!['n','object'].includes(bkTipo(q)):bkTipo(q)!==t)continue;o[k]=t==='object'&&Object.keys(m[k]).length?{...m[k],...Object.fromEntries(Object.entries(q).filter(([c,v])=>m[k][c]===undefined||bkTipo(m[k][c])===bkTipo(v)))}:q}return o};
 async function bkLe(t){const m=/MP1\.([0-9a-z]+)\.([01][\w-]+)/.exec(String(t).replace(/\s+/g,''));if(!m||soma32(m[2])!==m[1])return null;try{let u=ub(m[2].slice(1).replace(/-/g,'+').replace(/_/g,'/'));if(m[2][0]==='1')u=await zipa(u,new DecompressionStream('deflate-raw'));const x=bkLimpa(JSON.parse(new TextDecoder().decode(u)));
-  if(!x?.s||typeof x.s!=='object')return null;const s={...structuredClone(STAT0),...bkForma(x.s,STAT0)};s.hist=[];if(s.clube&&(!okK(s.clube.c)||typeof s.clube.n!=='string'))s.clube=null;if(s.mm&&!okMm([s.mm.t,s.mm.c]))s.mm=null;if(s.best&&!(Array.isArray(s.best.c)&&s.best.c.every(okCard)))s.best=null;s.erros=s.erros.filter(e=>Array.isArray(e?.c)&&Array.isArray(e.b)&&[...e.c,...e.b].every(okCard));s.mh=s.mh.filter(h=>Array.isArray(h?.c)&&h.c.every(okCard));
+  if(!x?.s||typeof x.s!=='object')return null;const s={...structuredClone(STAT0),...bkForma(x.s,STAT0)};s.hist=[];if(s.best&&!(Array.isArray(s.best.c)&&s.best.c.every(okCard)))s.best=null;s.erros=s.erros.filter(e=>Array.isArray(e?.c)&&Array.isArray(e.b)&&[...e.c,...e.b].every(okCard));
   const o=bkForma(x.o,Object.fromEntries(BKO.map(k=>[k,opt[k]])));if(o.nick!==undefined)o.nick=clean(o.nick);if(o.av!==undefined)o.av=okAv(o.av);if(o.mesas)o.mesas=o.mesas.filter(c=>Array.isArray(c?.who)&&c.who.every(w=>BIO[w])).slice(0,6);if(!FELT[o.felt])delete o.felt;if(!BACK[o.back])delete o.back;if(!CHIPS[o.chip])delete o.chip;if(!CENN[o.cen])delete o.cen;if(!HANDN[o.hand])delete o.hand;return{s,o}}catch(e){return null}}
 let BKP={};
 V.copiaseg=()=>{const B=BKP;return top1('Cópia de segurança','stats')+`<p>Um código guarda conquistas, rivais, fichas, coleção e ajustes. Cole no jogo do outro celular e continue de onde parou.</p>${B.cod?`<textarea id="bkc" class="bk1" readonly rows="4" aria-label="Seu código">${B.cod}</textarea><button class="go" data-m="bkcopia">Copiar código</button>${go1('bksalva','Salvar em um arquivo','Para guardar ou mandar por mensagem')}<p class="note">${B.msg||'Código com '+fmt(B.cod.length)+' letras. As últimas mãos não entram nele.'}</p>`:'<button class="go" data-m="bkcria">Criar meu código</button>'}

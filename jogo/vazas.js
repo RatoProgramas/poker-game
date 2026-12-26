@@ -57,7 +57,7 @@ V.copasr=()=>top1('Copas','novo')+`<p>Quatro jogadores, cada um por si. O melhor
 /* Pife: a Cacheta sem curinga, até três vitórias */
 function newPife(){const o={k:'pife',pf:1,N:3,who:[0,...shuffle([1,2,3,4,5,7,8,11,12,13]).slice(0,2)],pt:[0,0,0],lead:rnd(3)};pfDeal(o);return o}
 function pfDeal(o){const d=shuffle([...Array(104).keys()]);o.fora=[false,false,false];o.h=[0,1,2].map(()=>d.splice(0,9));o.v=null;o.m=-1;o.ds=[d.pop()];o.dk=d;o.sel=null;o.sy=null;o.mo={};o.rs=null;o.novo=null;o.acab=0;o.conta=0;o.hn=(o.hn||0)+1;o.inn=[1,1,1];o.lead=(o.lead+1)%3;o.turn=o.lead;o.ph='draw';cxSort(o)}
-CG.pife={n:()=>newPife(),deal:pfDeal,bot:cxBot,auto:cxBot,do:cxDo,N:3};ARK.pife={n:newPife,v:cxV,g:cxGo,c:'ag',s:cgGo};
+CG.pife={n:()=>newPife(),deal:pfDeal,bot:cxBot,do:cxDo,N:3};ARK.pife={n:newPife,v:cxV,g:cxGo,c:'ag',s:cgGo};
 V.pifer=()=>top1('Pife','novo')+`<p>Três jogadores e nove cartas para cada um. Ganha a mão quem combinar as nove em trincas ou sequências.</p><p>Trinca: três ou quatro cartas do mesmo valor, de naipes diferentes. Sequência: três ou mais cartas seguidas do mesmo naipe. Não há curinga.</p><p>Na sua vez, compre do monte ou pegue o descarte e largue uma carta. Vence quem ganhar três mãos.</p><button class="go" data-m="jogo" data-i="pife">Jogar</button>${plac('pfe')}`;
 
 /* Mau-Mau: mesmo naipe ou mesmo valor, até ficar sem cartas */
@@ -78,7 +78,7 @@ function mmDo(o,i,x,cs=[]){if(o.turn!==i||o.ph==='end')return false;const h=o.h[
 function mmBot(o,i){const h=o.h[i];if(o.ph==='naipe'){const n=[0,0,0,0];h.forEach(c=>n[cS(c)]++);return mmDo(o,i,'n'+n.indexOf(Math.max(...n)))}
   const L=h.filter(c=>mmOk(o,c));if(!L.length)return mmDo(o,i,o.pg?'passar':'monte');const px=o.h[(i+o.dir+4)%4].length,v=c=>{const r=cR(c);return(r===MJ?-6:0)+([M7,MA,MQ].includes(r)?px<3?8:-1:0)+h.filter(x=>x!==c&&cS(x)===cS(c)).length+Math.random()*(opt.lvl?1:6)};
   if(h.length===2)o.dizer=Math.random()>[.35,.12,.04][opt.lvl];return mmDo(o,i,'joga',[L.sort((a,b)=>v(b)-v(a))[0]])}
-CG.mau={n:()=>newMau(),deal:mmDeal,bot:mmBot,auto:mmBot,do:mmDo,N:4};
+CG.mau={n:()=>newMau(),deal:mmDeal,bot:mmBot,do:mmDo,N:4};
 function mmV(){const o=AR,my=o.turn===0&&o.ph==='play',nz=o.turn===0&&o.ph==='naipe',end=o.ph==='end',h=o.h[0],ord=[1,2,3];
   return arTop('Mau-Mau',`${o.pt[0]} de 3`)+`<div class="mfs m3">${ord.map(i=>mFace(o,i,`${o.h[i].length} ${o.h[i].length===1?'carta':'cartas'}<br>${o.pt[i]} de 3`)).join('')}</div>
   <div class="tm"><button class="pil" data-x="monte" ${my&&!o.pg?'':'disabled'} aria-label="Comprar do monte"><div class="c back"></div><span>${o.pn?'Compre '+o.pn:'Monte'}</span></button><div class="pil vv0">${card(o.ds.at(-1),'new')}<span>Mesa</span></div><div class="vira"><span>Naipe</span>${naipe(o.nz,34)}<span>${o.dir>0?'Gira à direita':'Gira à esquerda'}</span></div></div>
