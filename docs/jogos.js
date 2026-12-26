@@ -14,6 +14,8 @@ function closeArc(){shutArc();showHome()}
 function shutArc(){clearTimeout(arT);AR=null;arK='';arc().hidden=true;arc()._h=''}
 const bk='<div class="c back"></div>',arTop=(t,s)=>`<div class="atop"><button data-x="sair" aria-label="Voltar">‹</button><h2>${t}</h2><b>${s}</b></div>`;
 const arFace=()=>`<div class="aface ${AR.mood||''}">${FACES[AR.who]}<b>${WHO[AR.who].n}</b>${AR.say?`<span class="asay">${esc(AR.say)}</span>`:''}</div>`;
+// Chamado no fim de qualquer partida fora do poker: o = jogo, v = venceu
+function fimJogo(o,v){stat.ts=Date.now()}
 function arDraw(){if(!AR)return;arGuarda();set(arc(),`<div class="ain">${ARK[AR.k].v()}</div>`)}
 /* Vinte e um: a banca para no 17; vinte e um de saída paga 3 por 2 */
 const bjN=cs=>{let t=0,a=0;for(const c of cs){const r=c%13;t+=r===12?11:r>=8?10:r+2;if(r===12)a++}while(t>21&&a){t-=10;a--}return t};
@@ -38,8 +40,8 @@ const tSt=(c,m)=>c%13===m?100+[1,2,0,3][c/13|0]:TV(c%13);
 function newTruco(){const o={k:'truco',who:pick([2,4,8,1,5,11,12,13]),pt:[0,0],lead:rnd(2),n:0};trDeal(o);return o}
 function trDeal(o){const d=shuffle([...Array(52).keys()].filter(c=>c%13<6||c%13>8));o.h=[d.splice(0,3),d.splice(0,3)];o.v=d.pop();const s=[0,1,2,3,4,5,9,10,11,12].sort((a,b)=>TV(a)-TV(b));o.m=s[(s.indexOf(o.v%13)+1)%10];o.val=1;o.by=-1;o.t=[null,null];o.r=[];o.first=o.lead;o.lead=1-o.lead;o.turn=o.first;o.ph='play';o.res='';o.say='';o.mood='';o.n++;
   const e=o.pt.map(p=>p===11);if(e[0]&&!e[1])o.ph='onze';else if(e[1]&&!e[0]){if(trPow(o)>.42)o.val=3,o.say='Eu jogo. Vale três!';else{o.ph='end';o.w=0;o.gain=1;o.res='O rival correu da mão de onze'}}}
-const trPow=o=>{const s=o.h[1].map(c=>{const x=tSt(c,o.m);return x>=100?.86+(x-100)*.045:x/9*.72}).sort((a,b)=>b-a),r=o.r[0];return Math.max(0,Math.min(1,(s[0]||0)*.6+(s[1]??s[0]??.3)*.4+(r===1?.22:r===0?-.16:0)))};
-function trV(){const o=AR,[a,b]=o.pt,mine=o.ph==='play'&&o.turn===0,up=UPV[o.val],can=mine&&up&&o.by!==0&&a<11&&b<11&&!o.t.every(x=>x!==null);
+let trPow=o=>{const s=o.h[1].map(c=>{const x=tSt(c,o.m);return x>=100?.86+(x-100)*.045:x/9*.72}).sort((a,b)=>b-a),r=o.r[0];return Math.max(0,Math.min(1,(s[0]||0)*.6+(s[1]??s[0]??.3)*.4+(r===1?.22:r===0?-.16:0)))};
+function trV(){const o=AR,[a,b]=o.pt,mine=o.ph==='play'&&o.turn===0&&o.t[0]===null,up=UPV[o.val],can=mine&&up&&o.by!==0&&a<11&&b<11&&!o.t.every(x=>x!==null);
   return arTop('Truco',`${a} × ${b}`)+arFace()+`<div class="acs sml">${o.h[1].map(()=>bk).join('')}</div>
   <div class="tm"><div class="vira"><span>Vira</span>${card(o.v)}</div><div class="tb2">${o.t[1]!==null?card(o.t[1],'new'):'<div class="slot"></div>'}${o.t[0]!==null?card(o.t[0],'new'):'<div class="slot"></div>'}</div><div class="vira"><span>Manilha</span><b class="man">${rk(o.m)}</b><span>Vale ${o.val}</span></div></div>
   <div class="trk" aria-label="Rodadas">${[0,1,2].map(i=>`<i class="${o.r[i]===0?'g':o.r[i]===1?'b':o.r[i]===2?'e':''}"></i>`).join('')}</div><p class="ares">${o.ph==='end'?`<strong>${o.res}</strong>`:o.ph==='ask'?`<strong>${TN[o.ask]}!</strong>`:mine?'Sua vez: toque em uma carta':''}</p>
@@ -50,11 +52,11 @@ function trGo(x){const o=AR;
   if(x==='correr'){return trEnd(1,o.ph==='onze'?1:o.val,'Você correu')}
   if(x==='aceita'){o.val=o.ask;o.by=1;o.ph='play';o.say='';beep('chip');arDraw();return trNext()}
   if(x==='sobe')return trAsk(UPV[o.ask],o.ask);if(x==='truco')return trAsk(UPV[o.val],o.val);
-  if(x[0]==='c'&&o.ph==='play'&&o.turn===0){o.t[0]=o.h[0].splice(+x[1],1)[0];o.turn=1;o.say='';beep('card');arDraw();trNext()}}
+  if(x[0]==='c'&&o.ph==='play'&&o.turn===0&&o.t[0]===null){o.t[0]=o.h[0].splice(+x[1],1)[0];o.turn=1;o.say='';beep('card');arDraw();trNext()}}
 // Você pediu: o rival responde
 function trAsk(v,cur){const o=AR;o.val=cur;o.ph='wait';beep('chip');arDraw();later(()=>{const s=trPow(o)+(Math.random()-.5)*.16,lim={3:.4,6:.52,9:.62,12:.7}[v];if(s<lim){voice(o.who,'fold');return trEnd(0,cur,WHO[o.who].n+' correu')}
   if(UPV[v]&&s>lim+.27){o.val=v;o.ask=UPV[v];o.ph='ask';o.say=TN[o.ask]+'!';voice(o.who,'truco');return arDraw()}o.val=v;o.by=0;o.ph='play';o.say=pick(['Aceito!','Desce!','Cai dentro!']);voice(o.who,'bet');arDraw();trNext()},900)}
-function trEnd(w,g,res){const o=AR;clearTimeout(arT);o.ph='end';o.t=[null,null];o.pt[w]=Math.min(12,o.pt[w]+g);o.res=res;o.mood=w?'happy':'sad';if(o.pt[w]>=12){o.res=w?WHO[o.who].n+' venceu a partida':'Você venceu a partida!';if(w)stat.tru.d++;else{stat.tru.v++;unlock('truco')}stat.ts=Date.now();accSave()}else o.res+=`: +${g}`;beep(w?'tap':'win');save();arDraw()}
+function trEnd(w,g,res){const o=AR;clearTimeout(arT);o.ph='end';o.t=[null,null];o.pt[w]=Math.min(12,o.pt[w]+g);o.res=res;o.mood=w?'happy':'sad';if(o.pt[w]>=12){o.res=w?WHO[o.who].n+' venceu a partida':'Você venceu a partida!';if(w)stat.tru.d++;else{stat.tru.v++;unlock('truco')}fimJogo(o,!w);accSave()}else o.res+=`: +${g}`;beep(w?'tap':'win');save();arDraw()}
 function trNext(){const o=AR;if(o.ph!=='play')return;
   if(o.t[0]!==null&&o.t[1]!==null)return later(()=>{const a=tSt(o.t[0],o.m),b=tSt(o.t[1],o.m),w=a>b?0:b>a?1:2;o.r.push(w);const r=o.r,n=r.length;let z=null;
     if(n===2){if(r[0]===2)z=r[1]===2?null:r[1];else if(r[1]===2||r[0]===r[1])z=r[0]}else if(n===3)z=r[2]!==2?r[2]:r[0]!==2?r[0]:-1;

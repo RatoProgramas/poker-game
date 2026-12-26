@@ -14,7 +14,7 @@ i = D / 'index.html'; h = i.read_text()
 def troca(padrao, novo):
     global h
     h, n = re.subn(padrao, lambda m: novo, h); assert n == 1, padrao
-troca(r'<meta name="claude:search"[^>]*>', '<meta name="description" content="Poker, Truco, Sueca, Copas e outros jogos de cartas contra o computador."><meta name="robots" content="noindex"><meta name="theme-color" content="#c71f37"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Poker"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">')
+troca(r'<meta name="claude:search"[^>]*>', '<meta name="description" content="Poker, Truco, Sueca, Buraco, Dominó, paciências e outros jogos de mesa contra o computador."><meta name="robots" content="noindex"><meta name="theme-color" content="#c71f37"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Poker"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">')
 troca(r'<link href="https://fonts\.googleapis[^>]*>', '<link rel="stylesheet" href="app.css">')
 troca(r'<script src="boot\.js">', '<script src="app.js"></script><script src="boot.js">')
 i.write_text(h)

@@ -9,7 +9,7 @@ function cgGo(){const o=AR,G=CG[o?.k];if(!G)return;arDraw();
   if(o.ph==='in')return;
   const i=o.turn;if(!gente(o,i))return later(()=>{if(G.bot(o,i)!==false)cgGo()},o.ph==='draw'?850:900);}
 // Resultado da partida para quem está vendo: 1 venceu, -1 perdeu
-function cgFim(o,v,key,m){if(o.conta)return;o.conta=1;const t=stat[key];v?t.v++:t.d++;if(v){confetti(50);}stat.ts=Date.now();save();accSave()}
+function cgFim(o,v,key,m){if(o.conta)return;o.conta=1;const t=stat[key];v?t.v++:t.d++;if(v){confetti(50)}fimJogo(o,v);save();accSave()}
 
 /* Combinações da Cacheta: trinca de naipes diferentes ou sequência do mesmo naipe, com até um curinga */
 function cxOk(cs,m){const n=cs.filter(c=>cR(c)!==m),w=cs.length-n.length;if(w>1||n.length<2)return false;
@@ -44,7 +44,7 @@ function cxDo(o,i,x,cs=[]){const h=o.h[i];if(o.ph==='in'){if(o.inn[i]!=null)retu
 function cxBot(o,i){const h=o.h[i];if(o.ph==='draw'){const t=o.ds.at(-1);cxDo(o,i,t!==undefined&&(cR(t)===o.m||cxBest([...h,t],o.m)[1]>cxCov(h,o.m))?'lixo':'monte');beep('card')}else if(!cxDo(o,i,'bater')){cxDo(o,i,'desc',[h[cxBest(h,o.m)[0]]]);beep('card')}}
 CG.cacheta={n:newCacheta,deal:cxDeal,bot:cxBot,N:3};
 function cxV(){const o=AR,my=o.turn===0,dr=o.ph==='draw'&&my,di=o.ph==='disc'&&my,t=o.ds.at(-1),h=o.h[0];let bat=0;if(di){const s=cxSolve(h,o.m);bat=s.f(s.all)[0]===10?2:cxBest(h,o.m)[1]===9?1:0}o.bat=bat;const end=o.ph==='end',ask=o.ph==='in'&&o.inn[0]==null;
-  return arTop(o.pf?'Pife':'Cacheta',o.pf?`${o.pt[0]} de 3`:`${o.pt[0]} ${o.pt[0]===1?'ponto':'pontos'}`)+`<div class="mfs">${[1,2].map(i=>mFace(o,i,o.pf?`${o.pt[i]} de 3`:o.pt[i]<=0?'fora':`${o.pt[i]} pontos`)).join('')}</div>
+  return arTop(o.pf?'Pife':o.k==='cacheta2'?'Cacheta a dois':'Cacheta',o.pf?`${o.pt[0]} de 3`:`${o.pt[0]} ${o.pt[0]===1?'ponto':'pontos'}`)+`<div class="mfs">${[1,2].slice(0,o.k==='cacheta2'?1:2).map(i=>mFace(o,i,o.pf?`${o.pt[i]} de 3`:o.pt[i]<=0?'fora':`${o.pt[i]} pontos`)).join('')}</div>
   ${end?`<div class="cxm">${[1,2].filter(i=>o.h[i].length).map(i=>`<div class="mc">${o.h[i].slice().sort((a,b)=>cS(a)-cS(b)||cR(a)-cR(b)).map(c=>card(c)).join('')}</div>`).join('')}</div>`:`<div class="tm"><button class="pil" data-x="monte" ${dr?'':'disabled'} aria-label="Comprar do monte"><div class="c back"></div><span>Monte</span></button><button class="pil" data-x="lixo" ${dr?'':'disabled'} aria-label="Pegar o descarte">${t===undefined?'<div class="slot"></div>':card(t,'new')}<span>Descarte</span></button>${o.pf?'':`<div class="vira"><span>Curinga</span><b class="man">${rk(o.m)}</b><span>Virou <i class="vv">${rk(cR(o.v))}</i></span></div>`}</div>`}
   <p class="ares">${end?`<strong>${esc(cxRes(o))}</strong>`:ask?'Quer jogar esta mão?':dr?'Compre do monte ou pegue o descarte':di?bat?'Você pode bater!':'Escolha uma carta para descartar':o.fora[0]?'Você está fora desta mão':''}</p>
   <div class="acs hnd h10 ${di?'':'par'}">${h.map((c,i)=>`<button data-x="h${i}" class="${o.gr?.[i]?'g'+o.gr[i]:''} ${o.sel===i?'sel':''}" ${di?'':'disabled'} aria-pressed="${o.sel===i}">${card(c,c===o.novo?'hit':'')}</button>`).join('')}</div>

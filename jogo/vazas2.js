@@ -1,0 +1,44 @@
+/* Bisca e Tute (um contra um, com monte), e Cacheta a dois. */
+const DV={bisca:{n:'Bisca',st:'bis',ord:[12,5,11,9,10,4,3,2,1,0],p:{12:11,5:10,11:4,9:3,10:2},mao:3},tute:{n:'Tute',st:'tut',ord:[12,1,11,10,9,5,4,3,2,0],p:{12:11,1:10,11:4,10:3,9:2},mao:8}};
+const dvP=(o,c)=>DV[o.k].p[cR(c)]||0,dvF=(o,c)=>10-DV[o.k].ord.indexOf(cR(c)),dvSrt=o=>o.h[0].sort((a,b)=>(cS(a)===o.tf)-(cS(b)===o.tf)||cS(a)-cS(b)||dvF(o,b)-dvF(o,a));
+// A segunda carta ganha se for do mesmo naipe e maior, ou trunfo sobre outro naipe
+const dvGan=(o,a,b)=>cS(b)===cS(a)?dvF(o,b)>dvF(o,a):cS(b)===o.tf;
+function dvNew(k){const o={k,who:pick(GENTE),pt:[0,0],lead:rnd(2),hn:0};dvDeal(o);return o}
+function dvDeal(o){const D=DV[o.k],d=shuffle([...Array(52).keys()].filter(c=>D.ord.includes(cR(c))));o.h=[d.splice(0,D.mao),d.splice(0,D.mao)];o.v=d[0];o.tf=cS(o.v);o.dk=d;o.t=[null,null];o.sc=[0,0];o.ca=[[],[]];o.pc=-1;o.lead=1-o.lead;o.turn=o.li=o.lead;o.ph='play';o.sai=[];o.novo=null;o.say=o.mood='';o.res='';o.acab=0;o.conta=0;o.hn++;dvSrt(o)}
+// No Tute, quando o monte acaba é preciso seguir o naipe, ganhar se puder e cortar com trunfo
+function dvLeg(o,i){const h=o.h[i],a=o.t[1-i];if(o.k!=='tute'||o.dk.length||a===null)return h;const s=h.filter(c=>cS(c)===cS(a)),g=(s.length?s:h.filter(c=>cS(c)===o.tf)),m=g.filter(c=>dvGan(o,a,c));return m.length?m:s.length?s:g.length?g:h}
+const dvCan=(o,i)=>o.k==='tute'&&o.pc===i&&o.ph==='play'&&o.turn===i?[0,1,2,3].filter(s=>!o.ca[i].includes(s)&&[10,11].every(r=>o.h[i].includes(s*13+r))):[];
+const dvTute=(o,i)=>o.k==='tute'&&[10,11].some(r=>[0,1,2,3].every(s=>o.h[i].includes(s*13+r)));
+function dvCanta(o,i,s){o.ca[i].push(s);const v=s===o.tf?40:20;o.sc[i]+=v;if(i){o.say=(v===40?'Quarenta':'Vinte')+' em '+SN[s]+'!';voice(o.who,'truco')}else{toast(`Você cantou ${v} em ${SN[s]}`);if(v===40)unlock('quarenta')}beep('ach')}
+// Escolha do computador; também serve para a dica. Devolve a carta e o motivo
+function dvPensa(o,i,lv=2){const L=dvLeg(o,i),a=o.t[1-i],P=c=>dvP(o,c),F=c=>dvF(o,c),T=c=>cS(c)===o.tf,par=c=>o.k==='tute'&&[10,11].includes(cR(c))&&!o.ca[i].includes(cS(c))&&o.h[i].includes(cS(c)*13+(cR(c)===10?11:10)),bar=c=>P(c)*2+F(c)*.3+(T(c)?9:0)+(par(c)?14:0),min=x=>x.slice().sort((p,q)=>bar(p)-bar(q))[0];
+  if(L.length===1)return[L[0],'É a única carta que você pode jogar.'];if(Math.random()<[.3,.07,0][lv])return[pick(L),''];
+  if(a===null){if(!o.dk.length){const seg=L.filter(c=>!o.h[1-i].some(x=>dvGan(o,c,x))&&lv>1&&P(c));if(seg.length&&i)return[seg.sort((p,q)=>P(q)-P(p))[0],''];const al=L.filter(c=>T(c)&&F(c)===10);if(al.length&&L.filter(T).length>2)return[al[0],'O ás de trunfo tira os trunfos do rival.']}
+    const c=min(L);return[c,P(c)?'Todas as suas cartas valem alguma coisa: esta custa menos.':'Saia com uma carta sem valor e veja o que o rival faz.']}
+  const g=L.filter(c=>dvGan(o,a,c)),n=g.filter(c=>!T(c)||T(a)),pa=P(a),t=g.filter(c=>T(c));
+  if(n.length&&!T(a)){const c=n.slice().sort((p,q)=>P(q)-P(p)||F(p)-F(q))[0];if(P(c)+pa>0&&!par(c))return[c,'Esta ganha a vaza sem gastar trunfo.']}
+  if(pa>9&&t.length)return[min(t),'Tem muito ponto na mesa: vale usar um trunfo.'];if(pa>1&&t.length&&P(min(t))<4&&(pa>3||!o.dk.length||o.dk.length>14&&o.k==='tute'))return[min(t),'Um trunfo baixo já leva estes pontos.'];
+  const r=L.filter(c=>!g.includes(c)),c=min(r.length?r:L);return[c,P(c)?'Não dá para ganhar bem: entregue poucos pontos.':'Não vale a pena ganhar esta vaza: jogue uma carta sem valor.']}
+function dvJoga(o,i,c){if(o.ph!=='play'||o.turn!==i||!dvLeg(o,i).includes(c))return false;o.h[i].splice(o.h[i].indexOf(c),1);o.t[i]=c;o.sai.push(c);if(i)o.say='';else o.novo=null;o.pc=-1;if(o.t[1-i]===null)o.turn=1-i;else o.ph='ver';return true}
+function dvVaza(o){const l=o.li,a=o.t[l],b=o.t[1-l],w=dvGan(o,a,b)?1-l:l,p=dvP(o,a)+dvP(o,b);o.sc[w]+=p;o.t=[null,null];o.li=o.turn=w;o.pc=w;o.ph='play';if(p>13&&w)o.say=pick(['Belo monte!','Essa eu queria.']);
+  if(o.dk.length){for(const i of[w,1-w]){const c=o.dk.pop();if(c!==undefined){o.h[i].push(c);if(!i)o.novo=c}}dvSrt(o)}else if(!o.h[0].length){if(o.k==='tute')o.sc[w]+=10;return dvFim(o)}
+  if(o.k==='tute'&&dvTute(o,w)){o.sc[w]=Math.max(o.sc[w],200);o.tt=1;return dvFim(o,w)}}
+function dvFim(o,t){const[a,b]=o.sc,w=t??(a>b?0:b>a?1:-1);o.ph='end';if(w>=0)o.pt[w]++;o.acab=o.pt[w]>2?1:0;o.mood=w<0?'':w?'happy':'sad';o.say='';o.res=o.acab?w?WHO[o.who].n+' venceu a partida':'Você venceu a partida!':t!==undefined?w?WHO[o.who].n+' fez Tute!':'Você fez Tute!':w<0?'Empate: ninguém marca':w?WHO[o.who].n+' ganhou a mão':'Você ganhou a mão';if(o.acab)cgFim(o,!w,DV[o.k].st,o.k);voice(o.who,w>0?'win':'fold');beep(w===0?'win':'tap')}
+function dvGo(){const o=AR;if(!DV[o?.k])return;arDraw();if(o.ph==='ver')return later(()=>{dvVaza(o);dvGo()},1200);if(o.ph!=='play')return;
+  if(o.turn)later(()=>{const s=dvCan(o,1);if(s.length)dvCanta(o,1,s.includes(o.tf)?o.tf:s[0]);dvJoga(o,1,dvPensa(o,1,opt.lvl)[0]);beep('card');dvGo()},s1(o));else beep('turn')}
+const s1=o=>dvCan(o,1).length?1300:850;
+function dvX(x){const o=AR;if(x==='prox'){if(o.ph!=='end')return;if(o.acab)AR=dvNew(o.k);else dvDeal(o);beep('deal');return dvGo()}
+  if(x[0]==='k'){const s=+x[1];if(dvCan(o,0).includes(s)){dvCanta(o,0,s);arDraw()}return}if(x[0]==='c'&&dvJoga(o,0,+x.slice(1))){clearTimeout(arT);beep('card');dvGo()}}
+function dvV(){const o=AR,my=o.ph==='play'&&o.turn===0,L=my?dvLeg(o,0):[],end=o.ph==='end',ct=dvCan(o,0),g=o.ph==='ver'?dvGan(o,o.t[o.li],o.t[1-o.li])?1-o.li:o.li:-1,sl=i=>o.t[i]===null?'<div class="slot"></div>':card(o.t[i],g===i?'hit':'new');
+  return arTop(DV[o.k].n,`${o.pt[0]} × ${o.pt[1]}`)+arFace()+`<div class="acs sml">${o.h[1].map(()=>bk).join('')}</div><div class="tm"><div class="vira dvm"><span>Trunfo</span>${o.dk.length?card(o.v):naipe(o.tf,34)}<span>Monte: ${o.dk.length}</span></div><div class="tb2">${sl(1)}${sl(0)}</div><div class="vira"><span>Pontos</span><b class="man">${o.sc[0]}</b><span>Rival: ${o.sc[1]}</span></div></div>
+  <p class="ares">${end?`<strong>${esc(o.res)}</strong>`:my?ct.length?'Você pode cantar antes de jogar':o.k==='tute'&&!o.dk.length&&o.t[1]!==null?'O monte acabou: siga o naipe':'Sua vez: toque em uma carta':''}</p>
+  ${end?`<div class="bsum"><div><span></span><b>Você</b><b>${WHO[o.who].n}</b></div><div class="tt"><span>Pontos</span><b>${o.sc[0]}</b><b>${o.sc[1]}</b></div></div>`:maoL(o.h[0],c=>`<button data-x="c${c}" ${L.includes(c)?'':'disabled'} aria-label="Jogar">${card(c,c===o.novo||cS(c)===o.tf?'hit':'')}</button>`,my?'my':'')}
+  <div class="actl">${end?`<button class="go2" data-x="prox">${o.acab?'Nova partida':'Próxima mão'}</button>`:ct.length?`<div class="row">${ct.map(s=>`<button class="go2" data-x="k${s}">Cantar ${s===o.tf?40:20} ${naipe(s,22)}</button>`).join('')}</div>`:''}</div>`}
+for(const k of['bisca','tute'])ARK[k]={n:()=>dvNew(k),v:dvV,g:dvX,c:k==='bisca'?'ag':'at',s:dvGo,d(){const o=AR;if(o.ph!=='play'||o.turn)return null;const s=dvCan(o,0);if(s.length)return{t:'Cante antes de jogar: são pontos de graça.',x:['k'+s[0]]};const[c,m]=dvPensa(o,0);return{t:m||'Jogue esta carta.',x:['c'+c]}}};
+V.biscar=()=>top1('Bisca','novo')+`<p>Um contra um, com 40 cartas e três na mão. A carta virada mostra o naipe de trunfo.</p><p>Jogue qualquer carta, sem precisar seguir o naipe. Ganha a vaza a maior do naipe que abriu, ou o trunfo. Depois, cada um compra uma carta.</p><p>A ordem é ás, 7, rei, valete, dama, 6, 5, 4, 3 e 2. O ás vale 11 pontos, o 7 vale 10, o rei 4, o valete 3 e a dama 2.</p><p>Quem fizer mais de 60 dos 120 pontos ganha a mão. Vence quem ganhar três.</p><button class="go" data-m="jogo" data-i="bisca">Jogar</button>${plac('bis')}`;
+V.tuter=()=>top1('Tute','novo')+`<p>Um contra um, com 40 cartas e oito na mão. A carta virada mostra o naipe de trunfo.</p><p>A ordem é ás, 3, rei, dama, valete, 7, 6, 5, 4 e 2. O ás vale 11 pontos, o 3 vale 10, o rei 4, a dama 3 e o valete 2.</p><p>Ao ganhar uma vaza, quem tem rei e dama do mesmo naipe pode cantar: vale 20 pontos, ou 40 se for trunfo. Quem juntar os quatro reis ou as quatro damas faz Tute e ganha a mão na hora.</p><p>Quando o monte acaba, é preciso seguir o naipe e ganhar, se der. Sem o naipe, corte com trunfo. A última vaza vale mais 10.</p><p>Ganha a mão quem tiver mais pontos. Vence quem ganhar três.</p><button class="go" data-m="jogo" data-i="tute">Jogar</button>${plac('tut')}`;
+
+/* Cacheta a dois: a mesma regra, com o terceiro lugar vazio */
+const cx2New=()=>{const o=newCacheta();o.k='cacheta2';o.pt=[10,10,0];cxDeal(o);return o};
+CG.cacheta2={n:cx2New,deal:cxDeal,bot:cxBot,do:cxDo,N:3};ARK.cacheta2={n:cx2New,v:cxV,g:cxGo,c:'av',s:cgGo};
+V.cachetar=(f=>()=>f().replace('<button class="go"','<p>A dois, a regra é a mesma, e a partida anda mais rápido.</p>$&').replace('>Jogar</button>','>Três jogadores</button><button class="go" style="margin-top:10px" data-m="jogo" data-i="cacheta2">Um contra um</button>'))(V.cachetar);

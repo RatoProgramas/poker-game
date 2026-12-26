@@ -1962,9 +1962,651 @@ Em duplas, com o computador: continuar|In pairs, with the computer: continue|En 
 Voltar para Hoje|Back to Today|Volver a Hoy
 # de # cumpridas|# of # done|# de # cumplidas
 # mãos, com cartas novas a cada dia|# hands, new cards every day|# manos, con cartas nuevas cada día
-Flâmula de campeão|Champion's pennant|Banderín de campeón`;
+Flâmula de campeão|Champion's pennant|Banderín de campeón
+# a # ou # a #|# to # or # to #|# a # o # a #
+# baús fechados|# closed chests|# cofres cerrados
+baú fechado|closed chest|cofre cerrado
+# baú fechado|# closed chest|# cofre cerrado
+baús fechados|closed chests|cofres cerrados
+# de # cidades|# of # cities|# de # ciudades
+# de # cidades vencidas.|# of # cities won.|# de # ciudades ganadas.
+# de # estrelas|# of # stars|# de # estrellas
+# de # para o próximo|# of # to the next one|# de # para el próximo
+# de # partidas vencidas|# of # matches won|# de # partidas ganadas
+# de # terminadas.|# of # finished.|# de # terminadas.
+# naipe|# suit|# palo
+# naipes|# suits|# palos
+# pedra|# tile|# ficha
+# pedras|# tiles|# fichas
+# rivais|# rivals|# rivales
+# rivais da semana vencidos.|# rivals of the week beaten.|# rivales de la semana vencidos.
+# rival da semana vencido.|# rival of the week beaten.|# rival de la semana vencido.
+A cada # estrelas daqui, um baú.|Every # stars here give you a chest.|Cada # estrellas de aquí, un cofre.
+A cada rodada você enfrenta um rival diferente.|You face a different rival each round.|En cada ronda enfrentas a un rival distinto.
+A carta de cima do lixo encaixa|The top discard fits|La carta de arriba del descarte encaja
+A carta virada do monte também serve.|The face-up card from the deck works too.|La carta descubierta del mazo también sirve.
+A carta virada mostra o naipe de trunfo.|The turned-up card shows the trump suit.|La carta descubierta muestra el palo de triunfo.
+A cidade espera a sua volta.|The city awaits your return.|La ciudad espera tu regreso.
+A clássica|The classic|El clásico
+A do lado de quem perde.|The one on the losing side.|La del lado de quien pierde.
+A dois, a regra é a mesma, e a partida anda mais rápido.|With two players the rules are the same and the match goes faster.|De a dos, la regla es la misma y la partida va más rápido.
+A maior que ainda não ganha|The highest that still doesn't win|La más alta que aún no gana
+A mesa está vazia|The table is empty|La mesa está vacía
+A mão dá para jogar.|This hand is playable.|La mano se puede jugar.
+A ordem é ás, #, rei, dama, valete, #, #, #, # e #|The order is ace, #, king, queen, jack, #, #, #, # and #|El orden es as, #, rey, reina, jota, #, #, #, # y #
+A outra dupla está ganhando|The other pair is winning|La otra pareja va ganando
+A outra dupla fez # ponto|The other pair scored # point|La otra pareja hizo # punto
+A outra dupla fez # pontos|The other pair scored # points|La otra pareja hizo # puntos
+A pior mão ganha.|The worst hand wins.|Gana la peor mano.
+A primeira mão de cada mesa vem com um par.|Your first hand at each table is a pair.|La primera mano de cada mesa viene con un par.
+A primeira rodada vale muito|The first round matters a lot|La primera ronda vale mucho
+A próxima partida terá # naipe|The next match will have # suit|La próxima partida tendrá # palo
+A próxima partida terá # naipes|The next match will have # suits|La próxima partida tendrá # palos
+A sorte não entra|Luck doesn't count|La suerte no cuenta
+A temporada fica guardada|The season is saved|La temporada queda guardada
+A três ou um contra um|Three players or one on one|De a tres o uno contra uno
+A última vaza vale mais #|The last trick is worth # more|La última baza vale # más
+Abrir baú|Open chest|Abrir cofre
+Abrir o baú|Open the chest|Abrir el cofre
+Abrir outro (#)|Open another (#)|Abrir otro (#)
+Acabaram as jogadas|No more moves|No quedan jugadas
+Aceitar a aposta|Take the bet|Aceptar la apuesta
+Admito|I admit it|Lo admito
+Agora jogue os outros dados.|Now roll the other dice.|Ahora tira los otros dados.
+All-in|All-in|All-in
+Ao ganhar uma vaza, quem tem rei e dama do mesmo naipe pode cantar|After winning a trick, whoever holds the king and queen of the same suit may declare them|Al ganar una baza, quien tiene rey y reina del mismo palo puede cantar
+Aposta alto para animar a torcida.|Bets big to get the crowd going.|Apuesta alto para animar a la hinchada.
+Aposta de honra|Bet of honor|Apuesta de honor
+Aposta ganha!|Bet won!|¡Apuesta ganada!
+Aposta perdida|Bet lost|Apuesta perdida
+Aposto que você nem aparece esta semana.|I bet you won't even show up this week.|Apuesto a que ni apareces esta semana.
+Aprendiz|Apprentice|Aprendiz
+Aprendiz, #|Apprentice, #|Aprendiz, #
+Aqui a mesa começa com música.|Here the table starts with music.|Aquí la mesa empieza con música.
+Aqui se joga com cinco cartas e troca.|Here we play five-card draw.|Aquí se juega con cinco cartas y cambio.
+As cartas estão soltas|Your cards don't connect|Las cartas están sueltas
+As contas ficam mais bonitas.|The math gets prettier.|Las cuentas quedan más bonitas.
+As últimas fichas|The last chips|Las últimas fichas
+Ases na mão|Pocket aces|Ases en la mano
+Aumenta sem medo e desiste sem drama.|Raises without fear and folds without drama.|Sube sin miedo y se retira sin drama.
+Aventuras|Adventures|Aventuras
+Azulejado|Tiled|Azulejos
+Bangcoc|Bangkok|Bangkok
+Bangcoc vencida!|Bangkok won!|¡Bangkok ganada!
+Baralho curto, mar aberto.|Short deck, open sea.|Baraja corta, mar abierto.
+Baralho do # ao ás.|Deck from # to ace.|Baraja del # al as.
+Barbearia|Barbershop|Barbería
+Bata no Dominó com uma pedra que serve nas duas pontas|Go out in Dominoes with a tile that fits both ends|Cierra en Dominó con una ficha que sirve en las dos puntas
+Bater com carroça, que é a pedra de dois lados iguais.|Going out with a double, the tile with two equal sides.|Cerrar con un doble, la ficha de dos lados iguales.
+Batida simples, ou jogo trancado com menos pontos na mão.|A plain finish, or a blocked game with fewer points in hand.|Cierre simple, o juego trancado con menos puntos en la mano.
+Baús|Chests|Cofres
+Boteco da ladeira|Hillside bar|Bar de la cuesta
+Buraco vai até # pontos e o poker é um duelo.|Buraco goes to # points and poker is a heads-up duel.|Buraco va hasta # puntos y el poker es un duelo.
+Cacheta a dois|Cacheta for two|Cacheta de a dos
+Cada casa só pode ser usada uma vez, mesmo que valha zero.|Each box can be used only once, even if it scores zero.|Cada casilla se usa una sola vez, aunque valga cero.
+Cada decisão no poker conta|Every poker decision counts|Cada decisión en el poker cuenta
+Cada mão que você ganha rende mais # blind.|Each hand you win pays # extra blind.|Cada mano que ganas rinde # ciega más.
+Cada rival eliminado rende mais # fichas.|Each rival knocked out pays # extra chips.|Cada rival eliminado rinde # fichas más.
+Cada um recebe cinco cartas, aposta, troca até três e aposta de novo.|Everyone gets five cards, bets, swaps up to three and bets again.|Cada uno recibe cinco cartas, apuesta, cambia hasta tres y vuelve a apostar.
+Cada um recebe quatro cartas e usa exatamente duas delas.|Everyone gets four cards and uses exactly two of them.|Cada uno recibe cuatro cartas y usa exactamente dos.
+Cada uma joga de um jeito e guarda um prêmio.|Each one plays its own way and holds a prize.|Cada una juega a su manera y guarda un premio.
+Café|Café|Café
+Cairo|Cairo|El Cairo
+Cairo vencida!|Cairo won!|¡El Cairo ganada!
+Campeonato|Championship|Campeonato
+Campeonato, jornada, cidades e a aposta da semana também dão baús.|The championship, journey, cities and weekly bet give chests too.|El campeonato, la travesía, las ciudades y la apuesta de la semana también dan cofres.
+Campeão da temporada|Season champion|Campeón de la temporada
+Cantar #|Declare #|Cantar #
+Cante # no Tute|Declare # in Tute|Canta # en el Tute
+Cante antes de jogar|Declare before you play|Canta antes de jugar
+Cante rei e dama|Declare king and queen|Canta rey y reina
+Cara fechada|Stone face|Cara de piedra
+Carroças são difíceis de encaixar|Doubles are hard to place|Los dobles son difíciles de encajar
+Carta trocada|Card swap|Carta cambiada
+Caçador|Hunter|Cazador
+Caçador: +#|Hunter: +#|Cazador: +#
+Chegue ao nível Mestre|Reach the Master level|Llega al nivel Maestro
+Cinco cartas, dois rivais e poucas fichas.|Five cards, two rivals and few chips.|Cinco cartas, dos rivales y pocas fichas.
+Cinco dados|Five dice|Cinco dados
+Cinco dados e até três lançamentos por vez.|Five dice and up to three rolls per turn.|Cinco dados y hasta tres tiros por turno.
+Cinco jogos, uma tabela|Five games, one table|Cinco juegos, una tabla
+Cobertura|Penthouse|Ático
+Colchão|Cushion|Colchón
+Com um pote de # ou mais|With a pot of # or more|Con un bote de # o más
+Comece com a carroça de seis|Start with the double six|Empieza con el doble seis
+Começar|Start|Empezar
+Começar jornada|Start journey|Empezar travesía
+Começar temporada|Start season|Empezar temporada
+Como funciona|How it works|Cómo funciona
+Complete uma jornada|Complete a journey|Completa una travesía
+Conte os números.|Count the numbers.|Cuenta los números.
+Conte só as que você ganhar sem mostrar as cartas.|Count only the ones you win without showing your cards.|Cuenta solo las que ganes sin mostrar las cartas.
+Continuar a jornada|Continue the journey|Seguir la travesía
+Contra @|Against @|Contra @
+Coral|Coral|Coral
+Corri dez quilômetros antes de sentar.|I ran ten kilometers before sitting down.|Corrí diez kilómetros antes de sentarme.
+Corte com trunfo|Cut with a trump|Corta con triunfo
+Cozinha do circo|Circus kitchen|Cocina del circo
+Cristal|Crystal|Cristal
+Cruzada|Crossed|Cruzada
+Curinga na manga|Wild card up the sleeve|Comodín en la manga
+Dado #|Die #|Dado #
+Dar mais dez cartas|Deal ten more cards|Dar diez cartas más
+Depois de cada vitória, escolha uma vantagem e o próximo caminho.|After each win, choose an advantage and the next path.|Después de cada victoria, elige una ventaja y el próximo camino.
+Depois, cada um compra uma carta.|Then each player draws a card.|Después, cada uno roba una carta.
+Desafio pronto|Set challenge|Desafío armado
+Desafios prontos|Set challenges|Desafíos armados
+Descarte esta|Discard this one|Descarta esta
+Desceu # pontos neste mês.|Down # points this month.|Bajó # puntos este mes.
+Desde então, repara em quem fica quieto.|Ever since, notices whoever goes quiet.|Desde entonces, se fija en quien se queda callado.
+Dez mãos para multiplicar as suas fichas.|Ten hands to multiply your chips.|Diez manos para multiplicar tus fichas.
+Dez mãos.|Ten hands.|Diez manos.
+Dia #|Day #|Día #
+Dizem que você anda ganhando.|They say you've been winning.|Dicen que andas ganando.
+Do # ao #, foram todos ao fundo.|From # to #, they all sank.|Del # al #, se fueron todos al fondo.
+Dobre em dez|Double in ten|Dobla en diez
+Doces|Candy|Dulces
+Dois baralhos|Two decks|Dos barajas
+Dois baralhos em dez colunas.|Two decks in ten columns.|Dos barajas en diez columnas.
+Dois blinds contra a @.|Two blinds against @.|Dos ciegas contra @.
+Dois reis na mão e um rival confiante demais.|Two kings in hand and an overconfident rival.|Dos reyes en la mano y un rival demasiado confiado.
+Dominó|Dominoes|Dominó
+Doze cidades.|Twelve cities.|Doce ciudades.
+Doze mãos com blinds altos contra quatro rivais difíceis.|Twelve hands with high blinds against four tough rivals.|Doce manos con ciegas altas contra cuatro rivales difíciles.
+Duelo com o @, e ele começa com o dobro.|A duel with @, who starts with double.|Duelo con @, que empieza con el doble.
+Duelo de poker|Poker duel|Duelo de poker
+Dá para aceitar.|You can accept.|Se puede aceptar.
+Dá para fazer melhor.|You can do better.|Se puede hacer mejor.
+Dá para trocar até # cartas|You can swap up to # cards|Puedes cambiar hasta # cartas
+Dá tempo de um Omaha.|There's time for some Omaha.|Da tiempo para un Omaha.
+E blinds em dobro, porque aqui tudo é exagero.|And double blinds, because everything here is over the top.|Y ciegas dobles, porque aquí todo es exagerado.
+E começa a transmissão!|And we're on the air!|¡Y empieza la transmisión!
+Em até # mãos|In up to # hands|En hasta # manos
+Em avaliação|Being assessed|En evaluación
+Em qual ponta?|Which end?|¿En qué punta?
+Empatar aqui já ajuda você.|A tie here already helps you.|Empatar aquí ya te ayuda.
+Encerrar esta jornada|End this journey|Terminar esta travesía
+Encosta a mão na boina|Touches the beret|Se toca la boina
+Ensina xadrez na praça.|Teaches chess in the park.|Enseña ajedrez en la plaza.
+Entra no ritmo!|Get into the rhythm!|¡Entra en ritmo!
+Entre um e outro, guarde os dados que quiser.|Between rolls, keep the dice you want.|Entre uno y otro, guarda los dados que quieras.
+Era só fermento!|It was all yeast!|¡Era pura levadura!
+Era só narração!|It was just commentary!|¡Era pura narración!
+Escolha o caminho|Choose your path|Elige el camino
+Escolha uma casa para marcar|Choose a box to score|Elige una casilla para anotar
+Escolha uma vantagem|Choose an advantage|Elige una ventaja
+Escolha uma vantagem (faltam #)|Choose an advantage (# left)|Elige una ventaja (faltan #)
+Especialista|Specialist|Especialista
+Especialista, #|Specialist, #|Especialista, #
+Espere a sua vez|Wait for your turn|Espera tu turno
+Essa eu queria.|I wanted that one.|Esa la quería yo.
+Esta bate o jogo!|This one wins the hand!|¡Esta cierra el juego!
+Esta casa é a que mais rende agora.|This box scores the most right now.|Esta casilla es la que más rinde ahora.
+Esta entra em um jogo seu que já está na mesa.|This one fits a meld you already have on the table.|Esta entra en un juego tuyo que ya está en la mesa.
+Esta ganha a vaza sem gastar trunfo.|This wins the trick without spending a trump.|Esta gana la baza sin gastar triunfo.
+Esta ganha a vaza.|This one wins the trick.|Esta gana la baza.
+Esta ganha gastando o mínimo.|This one wins at the lowest cost.|Esta gana gastando lo mínimo.
+Esta é a maior que resta do naipe|This is the highest left in the suit|Esta es la más alta que queda del palo
+Estação abandonada|Abandoned station|Estación abandonada
+Está bem, você mereceu.|Fine, you earned it.|Está bien, te lo mereciste.
+Está pronto|You're ready|Está listo
+Eu avisei!|I told you so!|¡Te lo dije!
+Eu não acredito em boato.|I don't believe in rumors.|Yo no creo en rumores.
+Falta # decisão no poker para calcular o seu nível.|# more poker decision to work out your level.|Falta # decisión en el poker para calcular tu nivel.
+Faltam # decisões no poker para calcular o seu nível.|# more poker decisions to work out your level.|Faltan # decisiones en el poker para calcular tu nivel.
+Falta # mesa.|# table to go.|Falta # mesa.
+Faltam # mesas.|# tables to go.|Faltan # mesas.
+Faltam # pontos|# points to go|Faltan # puntos
+Faltam lugares livres para mover|Not enough free spots to move|Faltan lugares libres para mover
+Faltam oito para terminar.|Eight are needed to finish.|Faltan ocho para terminar.
+Farol velho|Old lighthouse|Faro viejo
+Faça o pote crescer e ganhe.|Grow the pot and win it.|Haz crecer el bote y gana.
+Feira noturna|Night market|Feria nocturna
+Fim da jornada|End of the journey|Fin de la travesía
+Fique o mais baixo possível.|Stay as low as you can.|Quédate lo más bajo posible.
+Floral|Floral|Floral
+Floresta|Forest|Bosque
+Fogo|Fire|Fuego
+Foi um gambito!|It was a gambit!|¡Fue un gambito!
+Full|Full house|Full
+Ganha a mão a dupla de quem ficar sem pedras primeiro.|The hand goes to the pair of whoever runs out of tiles first.|Gana la mano la pareja de quien se quede sin fichas primero.
+Ganha a mão quem tiver mais pontos.|Whoever has more points wins the hand.|Gana la mano quien tenga más puntos.
+Ganha a pior mão.|The worst hand wins.|Gana la peor mano.
+Ganha a vaza a maior do naipe que abriu, ou o trunfo.|The highest card of the led suit wins the trick, or a trump.|Gana la baza la más alta del palo de salida, o el triunfo.
+Ganhe #|Win #|Gana #
+Ganhe # sem mostrar|Win # without showing|Gana # sin mostrar
+Ganhe a mão|Win the hand|Gana la mano
+Ganhou um baú e uma estrela.|You earned a chest and a star.|Ganaste un cofre y una estrella.
+Garagem da esquina|Corner garage|Garaje de la esquina
+General de primeira vale #|A General on the first roll is worth #|General de primera vale #
+Guarde estes dados e jogue os outros.|Keep these dice and roll the others.|Guarda estos dados y tira los otros.
+Guardei uma cadeira para você.|I saved you a seat.|Te guardé una silla.
+Havana|Havana|La Habana
+Havana vencida!|Havana won!|¡La Habana ganada!
+Hora de largar|Time to let go|Hora de soltar
+Iate parado|Docked yacht|Yate anclado
+Iniciante|Beginner|Principiante
+Iniciante, #|Beginner, #|Principiante, #
+Jade|Jade|Jade
+Joga devagar, pensa em três rodadas à frente e só aposta com motivo.|Plays slowly, thinks three rounds ahead and only bets for a reason.|Juega despacio, piensa tres rondas adelante y solo apuesta con motivo.
+Jogador da casa|Regular|Habitual
+Jogador da casa, #|Regular, #|Habitual, #
+Jogar a rodada|Play the round|Jugar la ronda
+Jogar os dados|Roll the dice|Tirar los dados
+Jogo trancado e empatado|Blocked and tied|Juego trancado y empatado
+Jogo trancado|Blocked game|Juego trancado
+Jogue a mais forte e feche a mão.|Play the strongest and close the hand.|Juega la más fuerte y cierra la mano.
+Jogue esta carta.|Play this card.|Juega esta carta.
+Jogue os dados para começar.|Roll the dice to start.|Tira los dados para empezar.
+Jogue qualquer carta, sem precisar seguir o naipe.|Play any card, no need to follow suit.|Juega cualquier carta, sin seguir el palo.
+Jogue uma mão neste mês para começar o gráfico.|Play a hand this month to start the chart.|Juega una mano este mes para empezar el gráfico.
+Jornada|Journey|Travesía
+Jornada completa!|Journey complete!|¡Travesía completa!
+jornada completa|completed journey|travesía completa
+jornadas completas|completed journeys|travesías completas
+Junte # estrelas nos desafios prontos|Collect # stars in set challenges|Junta # estrellas en los desafíos armados
+Já escolhi o que vou fazer com as suas fichas.|I've already decided what to do with your chips.|Ya elegí qué voy a hacer con tus fichas.
+Já estão no seu cash game.|They're already in your cash game.|Ya están en tu cash game.
+Já saíram # de # prêmios especiais.|# of # special prizes found so far.|Ya salieron # de # premios especiales.
+Já é seu|Already yours|Ya es tuyo
+Ladrão de potes|Pot thief|Ladrón de botes
+Lenda, #|Legend, #|Leyenda, #
+Letreiro|Neon sign|Letrero
+Leva uma carta de baralho no painel|Keeps a playing card on the dashboard|Lleva una carta en el tablero
+Leve cada naipe do ás ao rei para as quatro casas à direita.|Build each suit from ace to king in the four spots on the right.|Lleva cada palo del as al rey a los cuatro lugares de la derecha.
+Limpe a mesa depressa.|Clear the table fast.|Limpia la mesa rápido.
+Limpe a mesa em até # mãos|Clear the table in up to # hands|Limpia la mesa en hasta # manos
+Limpe a mesa.|Clear the table.|Limpia la mesa.
+Livre-se das pedras mais pesadas.|Get rid of the heaviest tiles.|Deshazte de las fichas más pesadas.
+Livre-se destas|Get rid of these|Deshazte de estas
+Lugar livre|Free spot|Lugar libre
+Luzes, querida!|Lights, darling!|¡Luces, querida!
+Lá e lô|Both ends|Dos puntas
+Mais # pontos na tabela.|# more points in the standings.|# puntos más en la tabla.
+Mar|Sea|Mar
+Marcar em #|Score in #|Anotar en #
+Marcar em Full|Score in Full house|Anotar en Full
+Marcar em General|Score in General|Anotar en General
+Marcar em Quadra|Score in Four of a kind|Anotar en Póker
+Marcar em Seguida|Score in Straight|Anotar en Escalera
+Meio blind de graça|Free half blind|Media ciega gratis
+Melhor marca: #|Best: #|Mejor marca: #
+Menos você, relaxa.|Except you, relax.|Menos tú, tranquilo.
+Mesa # de #|Table # of #|Mesa # de #
+Mesa com vida|Living table|Mesa con vida
+Mesa de chefe|Boss table|Mesa de jefe
+Mesa vencida!|Table won!|¡Mesa ganada!
+Mestre|Master|Maestro
+Mestre, #|Master, #|Maestro, #
+Metade das fichas|Half the chips|La mitad de las fichas
+Monte sequências de rei a ás do mesmo naipe|Build runs from king to ace in the same suit|Arma secuencias de rey a as del mismo palo
+Mão fraca para tanto ponto|Weak hand for that many points|Mano floja para tantos puntos
+Mão fraca|Weak hand|Mano floja
+Mão muito boa|Very good hand|Mano muy buena
+Mão quente|Hot hand|Mano caliente
+Na sua vez, encaixe uma pedra em uma das pontas.|On your turn, place a tile at one of the ends.|En tu turno, encaja una ficha en una de las puntas.
+Na trave…|Hit the post…|Al palo…
+Nada bom desta vez|Nothing good this time|Nada bueno esta vez
+Nada do lixo encaixa|Nothing in the discard fits|Nada del descarte encaja
+Nada encaixa|Nothing fits|Nada encaja
+Nairóbi|Nairobi|Nairobi
+Nairóbi vencida!|Nairobi won!|¡Nairobi ganada!
+Narra futebol no rádio e narra a própria mão sem perceber.|Calls soccer on the radio, and calls their own hands without noticing.|Narra fútbol en la radio y narra su propia mano sin darse cuenta.
+Nas colunas, desça de um em um, alternando preto e vermelho.|In the columns, go down one at a time, alternating black and red.|En las columnas, baja de uno en uno, alternando negro y rojo.
+Nenhum baú fechado agora.|No closed chests right now.|Ningún cofre cerrado por ahora.
+Nenhum dado ajuda|No die helps|Ningún dado ayuda
+Nenhuma ganha|None of them wins|Ninguna gana
+Nenhuma pedra serve|No tile fits|Ninguna ficha sirve
+Nenhuma pode estar vazia.|None can be empty.|Ninguna puede estar vacía.
+Nervos de aço|Nerves of steel|Nervios de acero
+No Truco|In Truco|En el Truco
+No deserto, tudo vira ao contrário.|In the desert, everything turns upside down.|En el desierto, todo se da vuelta.
+No empate, vale o confronto direto.|Ties go to the head-to-head result.|En el empate, vale el enfrentamiento directo.
+No fim da vez, marque uma das dez casas.|At the end of your turn, fill one of the ten boxes.|Al final del turno, anota en una de las diez casillas.
+Noitada|Night out|Noche larga
+Nova York|New York|Nueva York
+Nova York vencida!|New York won!|¡Nueva York ganada!
+Nova temporada|New season|Nueva temporada
+Novo nível|New level|Nuevo nivel
+Nápoles|Naples|Nápoles
+Nápoles vencida!|Naples won!|¡Nápoles ganada!
+Não conte para ninguém.|Don't tell anyone.|No se lo cuentes a nadie.
+Não dá para ganhar bem|You can't win this well|No se puede ganar bien
+Não foi desta vez|Not this time|No fue esta vez
+Não trocar|Don't swap|No cambiar
+Não vale a pena ganhar esta vaza|This trick isn't worth winning|No vale la pena ganar esta baza
+O bolo de fubá da @ usa a farinha dele.|@'s corn cake is made with this baker's flour.|La torta de maíz de @ lleva su harina.
+O descarte completa um jogo seu.|The discard completes one of your melds.|El descarte completa un juego tuyo.
+O descarte não ajuda|The discard doesn't help|El descarte no ayuda
+O flush vale mais que o full house.|A flush beats a full house.|El color vale más que el full.
+O lixo está grande, mas nada encaixa agora.|The discard pile is big, but nothing fits now.|El descarte está grande, pero nada encaja ahora.
+O melhor começo que existe, contra três.|The best start there is, against three.|El mejor comienzo que existe, contra tres.
+O monte pode ser passado três vezes.|You can go through the deck three times.|El mazo se puede pasar tres veces.
+O próximo já passou no #|The next player already passed on #|El siguiente ya pasó en #
+O pão está no forno.|The bread is in the oven.|El pan está en el horno.
+O rei vale # e sai sozinho.|The king is worth # and goes alone.|El rey vale # y sale solo.
+O sinal de blefe dos rivais aparece sempre.|Rivals' bluff tells always show.|La señal de farol de los rivales aparece siempre.
+O troféu da temporada é seu.|The season trophy is yours.|El trofeo de la temporada es tuyo.
+O ás de trunfo tira os trunfos do rival.|The ace of trumps draws out the rival's trumps.|El as de triunfo saca los triunfos del rival.
+O ás vale # pontos, o # vale #, o rei #, a dama # e o valete #|The ace is worth # points, the # is worth #, the king #, the queen # and the jack #|El as vale # puntos, el # vale #, el rey #, la reina # y la jota #
+O ás vale #, o valete # e a dama #|The ace is worth #, the jack # and the queen #|El as vale #, la jota # y la reina #
+Obrigado pelas fichas.|Thanks for the chips.|Gracias por las fichas.
+Oceano|Ocean|Océano
+Oito mesas seguidas, com poucas fichas no bolso.|Eight tables in a row, with few chips in your pocket.|Ocho mesas seguidas, con pocas fichas en el bolsillo.
+Oito mesas, uma vida|Eight tables, one life|Ocho mesas, una vida
+Oito mãos para lucrar.|Eight hands to make a profit.|Ocho manos para ganar fichas.
+Olhada rápida|Quick peek|Vistazo rápido
+Olhar um rival|Peek at a rival|Mirar a un rival
+Olho vivo|Sharp eye|Ojo atento
+Os # pontos ficaram com @.|The # points went to @.|Los # puntos fueron para @.
+Os dois fingem que é segredo.|They both pretend it's a secret.|Los dos fingen que es un secreto.
+Os quatro lugares à esquerda guardam uma carta cada um, para abrir caminho.|The four spots on the left hold one card each, to clear the way.|Los cuatro lugares de la izquierda guardan una carta cada uno, para abrir camino.
+Os rivais desistem mais das suas apostas.|Rivals fold more often to your bets.|Los rivales se retiran más ante tus apuestas.
+Outro rival aparece na segunda-feira.|Another rival shows up on Monday.|El lunes aparece otro rival.
+Outros jogos|Other games|Otros juegos
+Paciência de santo|Patience of a saint|Paciencia de santo
+Paciências|Solitaire games|Solitarios
+Padeiro das quatro da manhã.|A four-in-the-morning baker.|Panadero de las cuatro de la mañana.
+Paga para ver quase tudo e nunca fica de mau humor.|Calls almost everything and is never in a bad mood.|Paga por ver casi todo y nunca está de mal humor.
+Para a primeira estrela|For the first star|Para la primera estrella
+Passaporte|Passport|Pasaporte
+Passaporte cheio|Full passport|Pasaporte lleno
+Passo|Pass|Paso
+Pedir revanche|Ask for a rematch|Pedir revancha
+Pedir uma dica|Ask for a tip|Pedir una pista
+Pedra # e #|Tile # and #|Ficha # y #
+Pedras e dados|Tiles and dice|Fichas y dados
+Pegue suas fichas antes que eu mude de ideia.|Take your chips before I change my mind.|Toma tus fichas antes de que cambie de idea.
+Perdeu a voz numa final e escutou o jogo pela primeira vez.|Lost their voice during a final and listened to the game for the first time.|Perdió la voz en una final y escuchó el partido por primera vez.
+Perdeu, acabou|Lose and it's over|Si pierdes, se acabó
+Perfeito!|Perfect!|¡Perfecto!
+Pilota aviões pequenos entre cidades sem estrada.|Flies small planes between towns without roads.|Pilota aviones pequeños entre ciudades sin carretera.
+Pirâmide|Pyramid|Pirámide
+Poker diferente|Poker with a twist|Poker diferente
+Ponta com #|End with #|Punta con #
+Pontas|Ends|Puntas
+Porão do teatro|Theater basement|Sótano del teatro
+Pousei agora.|I just landed.|Acabo de aterrizar.
+Pouso perfeito.|Perfect landing.|Aterrizaje perfecto.
+Preencha as colunas vazias antes|Fill the empty columns first|Llena antes las columnas vacías
+Pronto, já está em uso|Done, it's in use now|Listo, ya está en uso
+Prêmio|Prize|Premio
+Próxima parada|Next stop|Próxima parada
+Próximo baú|Next chest|Próximo cofre
+Próximo desafio|Next challenge|Próximo desafío
+Puxe espadas baixas para fazer a dama aparecer.|Lead low spades to flush out the queen.|Sal con picas bajas para que aparezca la reina.
+Puxe trunfo para limpar os das outras mãos.|Lead trumps to clear the other hands' trumps.|Sal con triunfo para limpiar los de las otras manos.
+Pé na estrada|On the road|En camino
+Quando o monte acaba, é preciso seguir o naipe e ganhar, se der.|When the deck runs out, you must follow suit and win if you can.|Cuando se acaba el mazo, hay que seguir el palo y ganar, si se puede.
+Quanto mais lugares livres, mais cartas em ordem andam juntas.|The more free spots, the more ordered cards move together.|Cuantos más lugares libres, más cartas en orden se mueven juntas.
+Quantos naipes|How many suits|Cuántos palos
+Quarenta|Forty|Cuarenta
+Quarenta!|Forty!|¡Cuarenta!
+Quase toda partida tem solução.|Almost every deal can be solved.|Casi toda partida tiene solución.
+Queimou…|It burned…|Se quemó…
+Quem fizer mais de # dos # pontos ganha a mão.|Whoever scores more than # of the # points wins the hand.|Quien haga más de # de los # puntos gana la mano.
+Quem ganhar o pote leva prêmio da casa!|Whoever wins the pot gets a house bonus!|¡Quien gane el bote se lleva premio de la casa!
+Quem juntar os quatro reis ou as quatro damas faz Tute e ganha a mão na hora.|Whoever collects all four kings or all four queens makes Tute and wins the hand at once.|Quien junte los cuatro reyes o las cuatro reinas hace Tute y gana la mano al instante.
+Quem tem a carroça de seis começa.|Whoever has the double six starts.|Empieza quien tiene el doble seis.
+Quem terminar na frente leva um baú e uma estrela.|Whoever finishes first gets a chest and a star.|Quien termine primero se lleva un cofre y una estrella.
+Quer lenço?|Need a tissue?|¿Quieres un pañuelo?
+Receber os prêmios|Collect the prizes|Recibir los premios
+Recorde: #|Record: #|Récord: #
+Resista|Hold out|Resiste
+Rival|Rival|Rival
+Rival da semana|Rival of the week|Rival de la semana
+Rodada # de #|Round # of #|Ronda # de #
+Rodada #|Round #|Ronda #
+Rodada perdida|Round lost|Ronda perdida
+Rosa|Pink|Rosa
+Rápida, com trunfo|Quick, with trumps|Rápida, con triunfo
+Sacrifiquei a peça errada.|I sacrificed the wrong piece.|Sacrifiqué la pieza equivocada.
+Sai em um baú|Found in a chest|Sale en un cofre
+Saia baixo e deixe os pontos para o parceiro.|Lead low and leave the points to your partner.|Sal bajo y deja los puntos para tu pareja.
+Saia baixo|Lead low|Sal bajo
+Saia com uma carta sem valor e veja o que o rival faz.|Lead a worthless card and see what the rival does.|Sal con una carta sin valor y mira qué hace el rival.
+Saiu do forno!|Fresh from the oven!|¡Recién salido del horno!
+Savana|Savanna|Sabana
+Se as fichas acabarem, você volta uma vez com #|If you run out of chips, you come back once with #|Si se te acaban las fichas, vuelves una vez con #
+Se nada servir, passe.|If nothing fits, pass.|Si nada sirve, pasa.
+Se perder, dá para pedir uma revanche.|If you lose, you can ask for a rematch.|Si pierdes, puedes pedir una revancha.
+Se perder, paga #|If you lose, you pay #|Si pierdes, pagas #
+Se vencer, você leva # fichas para o cash game, uma estrela e um baú.|If you win, you get # chips for the cash game, a star and a chest.|Si ganas, te llevas # fichas para el cash game, una estrella y un cofre.
+Seguida|Straight|Escalera
+Seguida, full e quadra de primeira valem mais #|Straight, full house and four of a kind on the first roll are worth # more|Escalera, full y póker de primera valen # más
+Segunda chance|Second chance|Segunda oportunidad
+Sem jogadas, toque no monte|No moves left, tap the deck|Sin jugadas, toca el mazo
+Sem mostrar as cartas|Without showing|Sin mostrar las cartas
+Sem mudança neste mês.|No change this month.|Sin cambios este mes.
+Sem o naipe, corte com trunfo.|If you're out of the suit, cut with a trump.|Sin el palo, corta con triunfo.
+Sem regra especial|No special rule|Sin regla especial
+Sete e dois, a pior mão do poker.|Seven and two, the worst hand in poker.|Siete y dos, la peor mano del poker.
+Seu nível|Your level|Tu nivel
+Seu nível neste mês, dia a dia|Your level this month, day by day|Tu nivel este mes, día a día
+Seu parceiro está ganhando|Your partner is winning|Tu pareja va ganando
+Seu parceiro já está ganhando|Your partner is already winning|Tu pareja ya va ganando
+Seus pedidos de truco ainda confundem a mesa.|Your truco calls still confuse the table.|Tus pedidos de truco todavía confunden a la mesa.
+Situações montadas, com até três estrelas cada.|Ready-made situations, with up to three stars each.|Situaciones armadas, con hasta tres estrellas cada una.
+Some #|Add up to #|Suma #
+Some só os dados daquele número.|Add up only the dice of that number.|Suma solo los dados de ese número.
+Sua dupla fez # ponto|Your pair scored # point|Tu pareja hizo # punto
+Sua dupla fez # pontos|Your pair scored # points|Tu pareja hizo # puntos
+Sua melhor marca|Your best|Tu mejor marca
+Sua mão é boa|Your hand is good|Tu mano es buena
+Sua mão é muito boa|Your hand is very good|Tu mano es muy buena
+Sua mão é média|Your hand is average|Tu mano es regular
+Sua mão é fraca|Your hand is weak|Tu mano es floja
+Sua mão é boa para tanto ponto|Your hand is good, but not for that many points|Tu mano es buena, pero no para tantos puntos
+Sua mão é média para tanto ponto|Your hand is average for that many points|Tu mano es regular para tantos puntos
+Sua mão é fraca para tanto ponto|Your hand is weak for that many points|Tu mano es floja para tantos puntos
+Suas apostas|Your bets|Tus apuestas
+Suas cartas combinam bem|Your cards work well together|Tus cartas combinan bien
+Suas fichas na próxima mesa|Your chips at the next table|Tus fichas en la próxima mesa
+Suas fichas no cash game|Your cash game chips|Tus fichas en el cash game
+Suas vantagens|Your advantages|Tus ventajas
+Subiu # pontos neste mês.|Up # points this month.|Subió # puntos este mes.
+Sydney|Sydney|Sídney
+Sydney vencida!|Sydney won!|¡Sídney ganada!
+Só anda junto o que está em ordem e no mesmo naipe.|Only cards in order and of the same suit move together.|Solo se mueve junto lo que está en orden y del mismo palo.
+Só desta vez.|Just this once.|Solo por esta vez.
+Só dá para mover cartas em ordem, no fim da coluna|You can only move cards in order, at the end of the column|Solo puedes mover cartas en orden, al final de la columna
+Só isso.|That's all.|Nada más.
+Só saem cartas livres, sem outra por cima.|Only free cards leave, with none on top.|Solo salen cartas libres, sin otra encima.
+Só um pouco.|Just a little.|Solo un poco.
+Tabela|Standings|Tabla
+Taxa da casa|House fee|Tasa de la casa
+Taxa da casa: +#|House fee: +#|Tasa de la casa: +#
+Tem muito ponto na mesa|There are a lot of points on the table|Hay muchos puntos en la mesa
+Termine Spider, FreeCell e Pirâmide|Finish Spider, FreeCell and Pyramid|Termina Spider, FreeCell y Pirámide
+Termine com #|Finish with #|Termina con #
+Termine com # fichas|Finish with # chips|Termina con # fichas
+Terraço do hotel|Hotel rooftop|Terraza del hotel
+Tiraram as figuras do baralho, meu bem.|They took the face cards out of the deck, dear.|Sacaron las figuras de la baraja, querido.
+Tire cinco dados iguais|Roll five of a kind|Saca cinco dados iguales
+Tire da mesa pares que somam #, até a pirâmide sumir.|Remove pairs that add up to # until the pyramid is gone.|Quita de la mesa pares que suman #, hasta que la pirámide desaparezca.
+Todas as cartas ficam abertas.|All cards are face up.|Todas las cartas quedan abiertas.
+Todas as suas cartas valem alguma coisa|All your cards are worth something|Todas tus cartas valen algo
+Todo # é curinga|Every # is wild|Todo # es comodín
+Todo # é curinga!|Every # is wild!|¡Todo # es comodín!
+Todo mundo mostra uma carta!|Everybody shows a card!|¡Todos muestran una carta!
+Todos os desafios|All challenges|Todos los desafíos
+@ desafia você|@ challenges you|@ te desafía
+@ venceu @|@ beat @|@ venció a @
+@ venceu você|@ beat you|@ te venció
+Você venceu @|You beat @|Venciste a @
+Toque de novo para confirmar|Tap again to confirm|Toca de nuevo para confirmar
+Toque em um ponto para ver o dia.|Tap a dot to see the day.|Toca un punto para ver el día.
+Toque nos dados que quer guardar, ou marque uma casa|Tap the dice you want to keep, or fill a box|Toca los dados que quieras guardar, o anota en una casilla
+Toque onde quer pôr, ou de novo na carta para o melhor lugar|Tap where to place it, or tap the card again for the best spot|Toca dónde ponerla, o la carta de nuevo para el mejor lugar
+Treinei a semana inteira só para isto.|I trained all week just for this.|Entrené toda la semana solo para esto.
+Troca certeira|The right swap|Cambio certero
+Trocar uma carta|Swap a card|Cambiar una carta
+Trocou os torneios de xadrez pelo poker porque sentia falta de rir durante a partida.|Left chess tournaments for poker because they missed laughing during the game.|Dejó los torneos de ajedrez por el poker porque extrañaba reírse durante la partida.
+Truco, Escopa, Sueca, Poker, Buraco.|Truco, Escopa, Sueca, Poker, Buraco.|Truco, Escopa, Sueca, Poker, Buraco.
+Três cartas para cada um.|Three cards for everyone.|Tres cartas para cada uno.
+Três estrelas.|Three stars.|Tres estrellas.
+Tudo à vista|All in the open|Todo a la vista
+Turbulência…|Turbulence…|Turbulencia…
+Um baú|A chest|Un cofre
+Um baú espera por você.|A chest is waiting for you.|Un cofre te espera.
+# baús esperam por você.|# chests are waiting for you.|# cofres te esperan.
+Um contra um, com # cartas e oito na mão.|One on one, with # cards and eight in hand.|Uno contra uno, con # cartas y ocho en la mano.
+Um contra um, com # cartas e três na mão.|One on one, with # cards and three in hand.|Uno contra uno, con # cartas y tres en la mano.
+Um naipe é o mais fácil.|One suit is the easiest.|Un palo es lo más fácil.
+Um prêmio novo para a sua coleção.|A new prize for your collection.|Un premio nuevo para tu colección.
+Um trunfo baixo já leva estes pontos.|A low trump already takes these points.|Un triunfo bajo ya se lleva estos puntos.
+Uma carta pode ir sobre outra um número maior, de qualquer naipe.|A card can go on another one rank higher, of any suit.|Una carta puede ir sobre otra un número mayor, de cualquier palo.
+Uma estrela|A star|Una estrella
+Uma mão só para levar o pote.|Just one hand to take the pot.|Una sola mano para llevarte el bote.
+Uma partida contra @.|A match against @.|Una partida contra @.
+Uma temporada com cinco jogos|A season with five games|Una temporada con cinco juegos
+Uma vez por mesa, troque uma das suas cartas.|Once per table, swap one of your cards.|Una vez por mesa, cambia una de tus cartas.
+Uma vez por mesa, veja as cartas de um rival.|Once per table, see a rival's cards.|Una vez por mesa, mira las cartas de un rival.
+Usar agora|Use now|Usar ahora
+Uva|Grape|Uva
+Vagão-restaurante|Dining car|Vagón comedor
+Vai direto para as suas estrelas.|It goes straight to your stars.|Va directo a tus estrellas.
+Vai levar de qualquer jeito|You'll take it anyway|Te la llevas de todos modos
+Vale já na próxima.|Counts from the next table.|Vale desde la próxima.
+Vale para a próxima partida.|Applies to the next match.|Vale para la próxima partida.
+Vantagens|Advantages|Ventajas
+Vence a dupla que chegar a # pontos.|The first pair to reach # points wins.|Gana la pareja que llegue a # puntos.
+Vence quem ganhar três.|First to win three.|Gana quien gane tres.
+Vencer em qualquer jogo conta.|Winning any game counts.|Ganar en cualquier juego cuenta.
+Vença a cidade anterior|Win the previous city|Gana la ciudad anterior
+Vença as doze cidades|Win all twelve cities|Gana las doce ciudades
+Vença um campeonato de cartas|Win a card championship|Gana un campeonato de cartas
+Vença um rival da semana|Beat a rival of the week|Vence a un rival de la semana
+Ver a coleção|See the collection|Ver la colección
+Ver a tabela|See the standings|Ver la tabla
+Ver as regras|See the rules|Ver las reglas
+Ver o mapa|See the map|Ver el mapa
+Veterano|Veteran|Veterano
+Veterano, #|Veteran, #|Veterano, #
+Vinte|Twenty|Veinte
+Virar carta do monte|Turn a card from the deck|Voltear carta del mazo
+Virar de novo: #|Turn over again: #|Voltear de nuevo: #
+Vire o jogo|Turn it around|Da vuelta el juego
+@ na rodada!|You won the round!|¡Victoria en la ronda!
+@ vale # pontos.|A win is worth # points.|La victoria vale # puntos.
+Você bateu de lá e lô!|You went out on both ends!|¡Cerraste a dos puntas!
+@ bateu de lá e lô!|@ went out on both ends!|¡@ cerró a dos puntas!
+Você cantou # em copas|You declared # in hearts|Cantaste # en corazones
+Você cantou # em espadas|You declared # in spades|Cantaste # en picas
+Você cantou # em ouros|You declared # in diamonds|Cantaste # en diamantes
+Você cantou # em paus|You declared # in clubs|Cantaste # en tréboles
+Você começa cada mesa com mais # fichas.|You start each table with # extra chips.|Empiezas cada mesa con # fichas más.
+Você e um parceiro contra a outra dupla, com sete pedras cada um.|You and a partner against the other pair, with seven tiles each.|Tú y tu pareja contra la otra pareja, con siete fichas cada uno.
+Você escolhe duas vantagens.|You choose two advantages.|Eliges dos ventajas.
+Você está no nível mais alto.|You're at the highest level.|Estás en el nivel más alto.
+Você fez Tute!|You made Tute!|¡Hiciste Tute!
+@ fez Tute!|@ made Tute!|¡@ hizo Tute!
+Você ganhou mais # fichas.|You earned # more chips.|Ganaste # fichas más.
+Você ganhou um baú!|You earned a chest!|¡Ganaste un cofre!
+Você ganhou uma estrela.|You earned a star.|Ganaste una estrella.
+Você levou # fichas, uma estrela e um baú.|You took # chips, a star and a chest.|Te llevaste # fichas, una estrella y un cofre.
+Você não tem o naipe|You don't have the suit|No tienes el palo
+Você pagou # fichas.|You paid # chips.|Pagaste # fichas.
+Você pede truco sem jogo com frequência|You often call truco with nothing|Pides truco sin juego con frecuencia
+Você pode cantar antes de jogar|You can declare before you play|Puedes cantar antes de jugar
+Você precisa de uma canastra ou do morto para bater.|You need a canasta or the dead hand to go out.|Necesitas una canasta o el muerto para cerrar.
+Você recebe meio blind no começo de cada mão.|You get half a blind at the start of each hand.|Recibes media ciega al comienzo de cada mano.
+Você só pede truco com carta boa|You only call truco with good cards|Solo pides truco con buenas cartas
+Você tem mais pedras com #|You have more tiles with #|Tienes más fichas con #
+Você tem só # blinds contra dois rivais.|You have only # blinds against two rivals.|Tienes solo # ciegas contra dos rivales.
+Você tem um baú para abrir|You have a chest to open|Tienes un cofre para abrir
+Você tem # baús para abrir|You have # chests to open|Tienes # cofres para abrir
+Você tem um jogo pronto|You have a ready meld|Tienes un juego listo
+Você terminou em #º lugar|You finished in place #|Terminaste en el puesto #
+Você usou as duas chances desta semana.|You used both chances this week.|Usaste las dos oportunidades de esta semana.
+Você venceu # mesa.|You won # table.|Ganaste # mesa.
+Você venceu # mesas.|You won # tables.|Ganaste # mesas.
+Você venceu as oito mesas.|You won all eight tables.|Ganaste las ocho mesas.
+Você é o campeão!|You are the champion!|¡Eres el campeón!
+Voei no escuro!|I flew blind!|¡Volé a ciegas!
+Volta ao mundo|Around the world|Vuelta al mundo
+Volte sempre.|Come back anytime.|Vuelve cuando quieras.
+Xeque-mate.|Checkmate.|Jaque mate.
+a outra dupla tem menos pontos|the other pair has fewer points|la otra pareja tiene menos puntos
+a próxima jornada começa do zero e segue por outras mesas.|the next journey starts from scratch and goes through other tables.|la próxima travesía empieza de cero y sigue por otras mesas.
+a que tirou no dia em que pousou sem motor.|the one drawn on the day of a landing with no engine.|la que sacó el día en que aterrizó sin motor.
+a última pedra serve nas duas pontas.|the last tile fits both ends.|la última ficha sirve en las dos puntas.
+aperte esse número.|squeeze that number.|aprieta ese número.
+as boas sobem a nota, as que custam caro descem.|good ones raise your rating, costly ones lower it.|las buenas suben la nota, las que cuestan caro la bajan.
+assim você se livra dela.|that way you get rid of it.|así te deshaces de ella.
+cai uma carta em cada coluna.|one card falls on each column.|cae una carta en cada columna.
+com carroça|with a double|con doble
+corra.|fold.|retírate.
+correr custa só # ponto.|folding costs only # point.|retirarse cuesta solo # punto.
+de lá e lô|on both ends|a dos puntas
+dá para aceitar.|you can accept.|se puede aceptar.
+dê a carta que vale menos.|give the card worth the least.|da la carta que vale menos.
+entregue pontos para a dupla.|give points to your pair.|entrega puntos a la pareja.
+entregue poucos pontos.|give away few points.|entrega pocos puntos.
+escolha duas vantagens|choose two advantages|elige dos ventajas
+esta custa menos.|this one costs less.|esta cuesta menos.
+estou impressionado.|I'm impressed.|estoy impresionado.
+feito!|done!|¡hecho!
+garanta os pontos.|secure the points.|asegura los puntos.
+guarde as fortes.|save the strong ones.|guarda las fuertes.
+jogue a mais fraca.|play the weakest.|juega la más floja.
+jogue os dados|roll the dice|tira los dados
+jogue todos de novo.|roll them all again.|tira todos de nuevo.
+jogue uma carta sem valor.|play a worthless card.|juega una carta sin valor.
+jogue uma rodada por vez.|play one round at a time.|juega una ronda por vez.
+livre-se de uma carta alta.|get rid of a high card.|deshazte de una carta alta.
+livre-se dos pontos.|get rid of the points.|deshazte de los puntos.
+mais # fichas até o fim|# extra chips until the end|# fichas más hasta el final
+melhor jornada|best journey|mejor travesía
+os cinco dados iguais.|all five dice the same.|los cinco dados iguales.
+os pontos valem a pena.|the points are worth it.|los puntos valen la pena.
+outra pessoa deve levar a vaza.|someone else should take the trick.|otra persona debe llevarse la baza.
+pegue tudo.|take it all.|llévate todo.
+perca pouco.|lose little.|pierde poco.
+perder uma mão bem jogada não tira pontos.|losing a well-played hand costs no points.|perder una mano bien jugada no quita puntos.
+peça truco.|call truco.|pide truco.
+plateia, chuva e luzes|crowd, rain and lights|público, lluvia y luces
+pode bater!|you can go out!|¡puedes cerrar!
+quando uma fica completa, ela sai da mesa.|when one is complete, it leaves the table.|cuando una se completa, sale de la mesa.
+quatro dados iguais.|four dice the same.|cuatro dados iguales.
+risque a casa que faz menos falta.|cross out the box you'll miss the least.|tacha la casilla que menos falta hace.
+saia com carta boa.|lead a good card.|sal con carta buena.
+selecione e baixe.|select it and lay it down.|selecciónalo y bájalo.
+siga o naipe|follow suit|sigue el palo
+solte logo.|drop them early.|suéltalos pronto.
+sua dupla tem menos pontos|your pair has fewer points|tu pareja tiene menos puntos
+são as que mais dão pontos.|they're the ones that cost the most points.|son las que más puntos dan.
+são pontos de graça.|it's free points.|son puntos gratis.
+só você e a mesa.|just you and the table.|solo tú y la mesa.
+tem|has|tiene
+temporada jogada|season played|temporada jugada
+temporadas jogadas|seasons played|temporadas jugadas
+todos aceitam mais.|everyone accepts more.|todos aceptan más.
+todos correm mais.|everyone folds more.|todos se retiran más.
+toque em uma pedra|tap a tile|toca una ficha
+toque no monte|tap the deck|toca el mazo
+três de um número e dois de outro.|three of one number and two of another.|tres de un número y dos de otro.
+título|title|título
+títulos|titles|títulos
+um baú e uma estrela|a chest and a star|un cofre y una estrella
+uma carroça que serve nas duas pontas.|a double that fits both ends.|un doble que sirve en las dos puntas.
+use a mais alta.|use the highest.|usa la más alta.
+vale # pontos, ou # se for trunfo.|worth # points, or # in trumps.|vale # puntos, o # si es triunfo.
+vale jogar.|it's worth playing.|vale jugar.
+vale usar um trunfo.|it's worth using a trump.|vale usar un triunfo.
+aumente!|raise!|¡sube!
+compre do monte.|draw from the deck.|roba del mazo.
+passe a vez.|pass.|pasa el turno.
+vitória|win|victoria
+vitórias|wins|victorias
+você voltou com # fichas|you came back with # chips|volviste con # fichas
+É a sua última chance nesta semana.|It's your last chance this week.|Es tu última oportunidad de esta semana.
+É a única carta que você pode jogar.|It's the only card you can play.|Es la única carta que puedes jugar.
+É gol, minha gente!|Goal, everybody!|¡Gol, señores!
+Última rodada|Last round|Última ronda
+é a que menos combina com as outras.|it's the one that fits least with the others.|es la que menos combina con las otras.`;
 let LMAP=null,LOBS=null;
-const LRX=[[/^(.+) está pensando$/u,'$1 is thinking','$1 está pensando'],[/^(.+) ganhou$/u,'$1 won','$1 ganó'],[/^(.+) levou o pote$/u,'$1 took the pot','$1 se llevó el bote'],[/^(.+) venceu!$/u,'$1 won!','¡Ganó $1!'],[/^(.+) voltou\.$/u,'$1 is back.','$1 volvió.'],[/^(.+) saiu; o computador joga no lugar\.$/u,'$1 left; the computer plays instead.','$1 salió; juega la computadora.'],[/^Mesa de (.+)$/u,"$1's table",'Mesa de $1'],[/^(.+) \(desistiu\)$/u,'$1 (folded)','$1 (se retiró)'],[/^(.+) dividem o pote$/u,'$1 split the pot','$1 dividen el bote']];
+const LRX=[[/^(.+) vencida!$/u,'$1 won!','¡$1 ganada!'],[/^(.+) está pensando$/u,'$1 is thinking','$1 está pensando'],[/^(.+) ganhou$/u,'$1 won','$1 ganó'],[/^(.+) levou o pote$/u,'$1 took the pot','$1 se llevó el bote'],[/^(.+) venceu!$/u,'$1 won!','¡Ganó $1!'],[/^(.+) voltou\.$/u,'$1 is back.','$1 volvió.'],[/^(.+) saiu; o computador joga no lugar\.$/u,'$1 left; the computer plays instead.','$1 salió; juega la computadora.'],[/^Mesa de (.+)$/u,"$1's table",'Mesa de $1'],[/^(.+) \(desistiu\)$/u,'$1 (folded)','$1 (se retiró)'],[/^(.+) dividem o pote$/u,'$1 split the pot','$1 dividen el bote']];
 const LCARD=/^(10|[2-9AKQJ]) de (espadas|copas|ouros|paus)$/,LSU={espadas:['spades','picas'],copas:['hearts','corazones'],ouros:['diamonds','diamantes'],paus:['clubs','tréboles']};
 function lget(t){const n=opt.lang==='en'?0:1,look=s=>{if(!s)return null;const[k,v]=lkey(s),d=LMAP.get(k);if(!d)return null;let i=0;const nums=v.filter(x=>/^[+−-]?\d|^[AKQJ]$/.test(x)),nm=v.filter(x=>!/^[+−-]?\d|^[AKQJ]$/.test(x));let a=0,b=0;return d[n].replace(/[#@]/g,c=>c==='#'?nums[a++]??'':nm[b++]??'')};
   const up=s=>s&&s[0].toUpperCase()+s.slice(1),q=s=>look(s)??(/^\p{Lu}/u.test(s)?(x=>x&&up(x))(look(s[0].toLowerCase()+s.slice(1))):look(up(s))?.replace(/^./,c=>c.toLowerCase()));

@@ -7,7 +7,7 @@ const t4Resp=(o,t,de=0)=>{const a=[1,2,3,4].map(k=>(de+k)%4).filter(i=>i%2===t);
 const t4Pow=(o,i)=>{const s=o.h[i].map(c=>{const x=tSt(c,o.m);return x>=100?.86+(x-100)*.045:x/9*.68}).sort((a,b)=>b-a),r=o.r[0];return Math.max(0,Math.min(1,(s[0]||0)*.55+(s[1]??s[0]??.3)*.3+.1+(r===i%2?.2:r===1-i%2?-.16:0)))};
 const t4Sy=(o,i,t)=>{o.sy={i,t,n:(o.sy?.n||0)+1};if(o.p[i].who)voice(o.p[i].who,/!$/.test(t)?'truco':'bet')};
 function t4End(o,w,g,res){o.ph='end';o.w=w;o.pt[w]=Math.min(12,o.pt[w]+g);o.res=[res,w,g];o.fim=o.pt[w]>=12;if(o.fim)t4Fim(o,w)}
-function t4Fim(o,w){const v=w===(o.me||0)%2;v?stat.tr4.v++:stat.tr4.d++;if(v){unlock('parc');confetti(50)}stat.ts=Date.now();save();accSave()}
+function t4Fim(o,w){const v=w===(o.me||0)%2;v?stat.tr4.v++:stat.tr4.d++;if(v){unlock('parc');confetti(50)}fimJogo(o,v);save();accSave()}
 // Aplica uma jogada, já conferida, de qualquer lugar da mesa
 function t4Do(o,i,x){const t=i%2;
   if(o.ph==='onze'){if(i!==o.who4)return false;if(x==='correr')t4End(o,1-t,1,'corr');else if(x==='onze'){o.val=3;o.ph='play'}else return false;return true}
