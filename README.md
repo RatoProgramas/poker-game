@@ -8,10 +8,12 @@ Jogo de cartas para celular. Instala pelo navegador, funciona sem internet e se 
 
 Para lançar uma atualização: mude `jogo/` ou `app/`, rode `python3 montar.py` e envie tudo para `main`.
 
-## Visual
+## Personagens e cartas
 
-O desenho atual fica em `jogo/visual.css` e `jogo/visual.js`. O visual anterior está guardado no ramo `backup-visual-2026-12`. Para voltar a ele sem perder o resto, tire as duas linhas desses arquivos do `jogo/index.html` e lance de novo.
+Tudo é desenhado em facetas: só linhas retas, metade clara e metade escura, olhos em barra. O motor e os personagens ficam em `jogo/faces.js`, o avatar em `jogo/extras.js` e as figuras (J, Q, K), os ases e os baralhos em `jogo/baralho.js`.
 
-## Cartas
+## Versões guardadas
 
-As figuras (J, Q, K), os ases e os oito baralhos são desenhados em `jogo/baralho.js`, com as medidas em `jogo/baralho.css`. O baralho anterior, com as figuras tradicionais, está no ramo `backup-cartas-2026-12`.
+- `backup-personagens-2026-12`: personagens e figuras com o traço arredondado.
+- `backup-cartas-2026-12`: baralho com as figuras tradicionais.
+- `backup-visual-2026-12`: o visual antes da reforma geral.

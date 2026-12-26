@@ -1,11 +1,5 @@
 /* Mesa viva: expressões dos personagens, um lugar próprio para cada jogo e a abertura. */
 /* ---------- Expressões: bravo, nervoso, blefe e alegre ---------- */
-const xpPe=(d,c,w,o='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
-function expr(s){if(!s||s.includes('class="ex '))return s;const c=/class="br"[^>]*?stroke="(#\w+)"/.exec(s)?.[1]||'#3b2417',tr=/class="ms"[^>]*?stroke="(#\w+)"/.exec(s)?.[1]||'#6b1f2a';
-  return s.replace(/<path class="br"[^>]*\/>/,m=>m+[['xr','M22.600 23.800l7.400 3.100M41.400 23.800l-7.400 3.100'],['xn','M22.600 27q3-3 7.200-3.300M41.400 27q-3-3-7.200-3.300'],['xb','M22.800 26.600q3.400-1 7.200.3M34 23.900q3.700-2.400 7.400.3']].map(([k,d])=>xpPe(d,c,2.200,`class="ex ${k}" display="none"`)).join(''))
-   .replace('<ellipse class="mo"',`${xpPe('M27.400 44.300q4.600-3.800 9.200 0',tr,2.600,'class="ex xr" display="none"')}${xpPe('M26.800 42.500q1.300-2 2.600 0t2.600 0 2.600 0 2.600 0',tr,1.800,'class="ex xn" display="none"')}${xpPe('M27.300 42q5.700 1.700 9.600-2.900M37.400 38.200q.9.800.6 2',tr,2,'class="ex xb" display="none"')}${xpPe('M26.300 40.300q5.700 5.700 11.400 0',tr,2.200,'class="ex xa" display="none"')}<ellipse class="mo"`)
-   .replace('<g class="pa"','<g class="ex xn" display="none"><path class="suor" d="M48.500 17q3.400 4.600 0 6.800-3.400-2.200 0-6.800z" fill="#9fe0f5" stroke="#4fa6c4" stroke-width=".7"/></g><g class="ex xr" display="none"><path d="M45.500 11.500q2 .2 2.300-2M50 9.500q.1 2 2.200 2.200M52.200 14q-2 .1-2.300 2.200M47.700 16.200q-.1-2-2.200-2.200" stroke="#d3182d" stroke-width="1.600" fill="none" stroke-linecap="round"/></g>$&')}
-FACES.forEach((f,i)=>{FACES[i]=expr(f)});AV=(f=>a=>expr(f(a)))(AV);
 const HUM=['bravo','nervoso','blefe','alegre'],QUENTE=[2,8,10,3,12,15,16];
 // Humor passageiro, que não atrapalha as reações que já existiam
 const humor=(i,k,ms=1900)=>{const f=i>0&&$('p'+i)?.querySelector('.face');if(!f)return;f.classList.remove(...HUM);f.classList.add(k);clearTimeout(f._h);f._h=setTimeout(()=>f.classList.remove(k),ms)};

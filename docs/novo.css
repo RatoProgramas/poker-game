@@ -20,7 +20,7 @@
 /* Reações rápidas, por cima do estado da mesa */
 .face.susto .ph{animation:susto .5s ease-out}@keyframes susto{30%{transform:translateY(-4px) scale(1.05)}}.face.susto :is(.m0,.mh,.ms,.ej){display:none!important}.face.susto .mo{display:inline}.face.susto .br{animation:none;transform:translateY(-3px)}.face.susto .eye{display:inline;animation:none;transform:scale(1.06,1.22)}
 .face.firme .ph{animation:firme .45s ease-out}@keyframes firme{35%{transform:translateY(1px) scale(1.09)}}.face.firme .br{animation:none;transform:translateY(1.4px)}.face.firme .pb{animation:firme .45s ease-out}
-.face.fala :is(.m0,.mh,.ms,.mo){display:none!important}.face.fala .mt{display:inline;transform-origin:32px 40.500px;animation:fala .24s ease-in-out infinite alternate}@keyframes fala{from{transform:scale(.9,.25)}to{transform:scale(1,1.15)}}
+.face.fala :is(.m0,.mh,.ms,.mo){display:none!important}.face.fala .mt{display:inline;transform-origin:32px 44px;animation:fala .24s ease-in-out infinite alternate}@keyframes fala{from{transform:scale(.9,.25)}to{transform:scale(1,1.15)}}
 .face.esq .pu{transform:translate(-1.5px,.2px)}.face.dir .pu{transform:translate(1.5px,.2px)}.face.baixo .pu{transform:translateY(1.6px)}.face.baixo .ph{animation:none;transform:translateY(2px)}.face.torto .ph{animation:none;transform:rotate(6deg)}.face.torto .br{transform:translateY(-2px)}.face.suspira .pb{animation:susp 1.5s ease-in-out}@keyframes susp{40%{transform:scale(1.03,1.08)}}.face:is(.esq,.dir) .ph{animation:none}.face.esq .ph{transform:translateX(-1.2px) rotate(-2deg)}.face.dir .ph{transform:translateX(1.2px) rotate(2deg)}
 /* Sinais de blefe */
 .tl-olha .pu{animation:olha 2.4s ease-in-out infinite!important}@keyframes olha{0%,20%,100%{transform:none}35%,80%{transform:translate(1.7px,-1px)}}
@@ -74,3 +74,5 @@
 .lst{display:grid;gap:9px}.lst button{display:flex;align-items:center;gap:14px;min-height:58px;padding:8px 14px;text-align:left;line-height:1.15;font-size:16px;font-weight:700}.lst .ic{width:27px;height:27px;flex:none;color:var(--red)}.lst span{display:block;font-size:14px;font-weight:500;opacity:.78}.lst .ini{border:2px solid var(--blk);background:#fff}
 .seg.tb{position:sticky;top:-1px;z-index:2}.end .face{width:132px;height:132px;margin:0 auto 14px;border-radius:50%;box-shadow:0 0 0 5px var(--blk)}.end .face>svg{width:100%;height:100%;box-shadow:none;border-radius:50%;margin:0;border:0}
 label select{min-width:136px}#menu:has([data-v=home]){height:auto;min-height:0}
+
+#view .end:has(+h3+.avs) .face{margin-top:22px}

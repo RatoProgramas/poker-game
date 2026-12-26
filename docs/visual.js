@@ -118,11 +118,6 @@ const vAc={prim:'1rs0',blefe:'1xmao','72':'1a=72',full:'1vcasa',quad:'2x=4',sf:'
 const vMe=(k,on)=>{const q=vAc[k]||'1rs0',T={1:['#7a3a16','#e3a06a','#a85a2a'],2:['#5f6d7c','#ffffff','#9aa7b6'],3:['#8a4f08','#fff0b4','#e2a01f']}[q[0]],c=on?vCo[q[1]]:'#b9aca0',R=on?T:['#a3968a','#e4dacd','#c9bcae'];return`<svg class="mdl" viewBox="0 0 52 60" aria-hidden="true"><path d="M14 34 7 57l8-3 5 5 6-20zM38 34l7 23-8-3-5 5-6-20z" fill="${on?c:'#cfc3b5'}"/><path d="M14 34 7 57l8-3 3-15z" fill="#000" opacity=".2"/><circle cx="26" cy="25.500" r="21" fill="#000" opacity=".2"/>${rep(16,i=>`<circle cx="${(26+20.2*Math.cos(i*.3927)).toFixed(1)}" cy="${(24+20.2*Math.sin(i*.3927)).toFixed(1)}" r="3.400" fill="${R[2]}"/>`)}<circle cx="26" cy="24" r="20.500" fill="${R[2]}"/><circle cx="26" cy="24" r="18.800" fill="none" stroke="${R[1]}" stroke-width="1.800"/><circle cx="26" cy="24" r="16" fill="${c}" stroke="${R[0]}" stroke-width="1"/><circle cx="26" cy="24" r="16" fill="url(#vCe)" opacity="${on?.8:.35}"/><g transform="translate(15.200 13.200) scale(.9)">${vGi(q.slice(2))}</g></svg>`};
 V.ach=(f=>i=>{let j=0;return f(i).replace(/<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"\/>.*?<\/svg>/g,()=>{const k=ACH[j++][0];return vMe(k,stat.ach[k])})})(V.ach);
 
-/* Personagens: raios suaves atrás e um fio de luz no rosto */
-const vFa=s=>s.replace('fill="url(#pfl)"/>',`fill="url(#pfl)"/><g fill="#fff" opacity=".1">${rep(8,i=>`<path d="M32 32 ${(32+31.8*Math.cos(i*.785)).toFixed(1)} ${(32+31.8*Math.sin(i*.785)).toFixed(1)}A31.8 31.8 0 0 1 ${(32+31.8*Math.cos(i*.785+.39)).toFixed(1)} ${(32+31.8*Math.sin(i*.785+.39)).toFixed(1)}z"/>`)}</g>`).replace('opacity=".62"/>','opacity=".62"/><path d="M20.200 30.500q.4 7 4 11" stroke="#fff" stroke-width="1.500" stroke-linecap="round" fill="none" opacity=".34"/>');
-for(const k of Object.keys(FACES))if(typeof FACES[k]==='string')FACES[k]=vFa(FACES[k]);
-AV=(f=>a=>{const s=f(a);return s&&vFa(s)})(AV);
-
 /* Menu inicial: fichas ao lado das cartas */
 drawHome=(f=>()=>{f();const s=$('home').querySelector('.scene');if(s&&!s.querySelector('.vch'))s.insertAdjacentHTML('beforeend',`<div class="vch a">${stack(1625,6,2)}</div><div class="vch b">${stack(780,7,1)}</div>`)})(drawHome);
 
