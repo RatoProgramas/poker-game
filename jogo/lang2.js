@@ -1047,4 +1047,17 @@ você tem outra igual para buscar depois.|you have another one to grab it back l
 Nenhuma combina:|None of them match:|Ninguna combina:
 solte qualquer uma.|drop any of them.|suelta cualquiera.
 Coroa da lenda|Crown of legend|Corona de leyenda
+Escolher jogo|Choose a game|Elegir juego
+Jogo anterior|Previous game|Juego anterior
+Próximo jogo|Next game|Juego siguiente
+Como jogar|How to play|Cómo jugar
+Jogar poker|Play poker|Jugar póker
+Fora do poker|Beyond poker|Más allá del póker
+Truco, buraco, dominó e mais|Truco, buraco, dominoes and more|Truco, buraco, dominó y más
+Torneios, carreira e desafios|Tournaments, career and challenges|Torneos, carrera y desafíos
+Partida em andamento|Game in progress|Partida en curso
+Seu nível|Your level|Tu nivel
+Começar do zero|Start from scratch|Empezar de cero
+# vitória|# win|# victoria
+# vitórias|# wins|# victorias
 `;

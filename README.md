@@ -14,6 +14,7 @@ Para lançar uma atualização: mude `jogo/` ou `app/`, rode `python3 montar.py`
 - `poker2.js`: Pineapple, Razz, Badugi, cabeça a prêmio, apostas paralelas e poker chinês.
 - `jogos6.js`: Pontinho e Rouba-monte.
 - `longo.js`: mestre dos jogos, modo lenda, clube, retrospectiva e leitor de tela.
+- `lobby.js`: o menu inicial de cada jogo, trocado arrastando a tela para o lado.
 
 ## Personagens e cartas
 
@@ -22,6 +23,7 @@ Tudo é desenhado em facetas: só linhas retas, metade clara e metade escura, ol
 ## Versões guardadas
 
 - `backup-antes-17-2026-12`: antes dos gestos, trajes, jogos novos, clube e modo lenda.
+- `backup-antes-lobbies-2026-12`: antes de cada jogo ter o seu menu inicial.
 - `backup-facetas-2026-12`: cenários, objetos e botões também em facetas.
 - `backup-personagens-2026-12`: personagens e figuras com o traço arredondado.
 - `backup-cartas-2026-12`: baralho com as figuras tradicionais.
