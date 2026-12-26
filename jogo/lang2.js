@@ -1113,4 +1113,5 @@ Coragem.|Be brave.|Valor.
 O trem é lento, eu não.|The train is slow, I'm not.|El tren es lento, yo no.
 Se errar a ordem, eu grito crapô!|Get the order wrong and I shout crapette!|Si fallas el orden, ¡grito crapette!
 Falar com @|Talk to @|Hablar con @
+Quantos jogam|How many players|Cuántos juegan
 `;
