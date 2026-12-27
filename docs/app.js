@@ -1,5 +1,5 @@
 /* Só na versão instalada: instalação e atualização automática. */
-const APPV='2026.12.27.2015',APPSO=/iphone|ipad|ipod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'and';
+const APPV='2026.12.27.2026',APPSO=/iphone|ipad|ipod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'ios':'and';
 const naTela=()=>matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone===true;
 let instP=null,novaV=null,appMsg='';
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instP=e;if($('view').dataset.v==='instalar'&&menuOpen())view('instalar')});

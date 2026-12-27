@@ -7,7 +7,7 @@ const hLug=()=>{const q=hPos();return isStud()?'':S.dealer===0?'Dealer':q.sb===0
 function hudTopo(){const c=S.cfg,m=c.mode==='carreira'?STAGES[c.stage].n:c.mode==='mesa'&&c.nome?c.nome:MODE[c.mode]||'Mesa de poker';set($('tit'),esc(m));
   const t=S.p[0].chips+S.p[0].total,L=[...S.p.slice(1).filter(p=>!p.out).map(p=>p.chips+p.total),...(S.field||[]).map(p=>p.c)],n=L.length+1,pos=L.filter(x=>x>t).length+1;
   set($('lug'),c.mode==='tutorial'||RP?VAR[vr()]:n>2?`${pos}º de ${n} · mão ${S.hand}`:`${VAR[vr()]} · mão ${S.hand}`);
-  const h=headText(),b=$('nvb'),sobe=/Sobem|próxima/.test(h)&&c.pace;b.hidden=!sobe;if(sobe)b.style.setProperty('--p',((S.hand-1)%c.pace+1)/c.pace*100+'%')}
+  const b=$('nvw'),sobe=/Sobem/.test(headText())&&c.pace&&S.hand<=c.pace*(LV.length-1);b.hidden=!sobe;if(sobe){const n=c.pace-(S.hand-1)%c.pace;set($('info'),`Blinds <b>${S.sb}/${S.bb}</b>`);set($('nvt'),n===1?'sobem já':`${n} mãos`);$('nvb').style.setProperty('--p',((S.hand-1)%c.pace+1)/c.pace*100+'%')}}
 // Em que ponto da mão a mesa está
 function hudFase(){if(isStud()||isDraw()||RP&&!S.board)return'';const k={0:0,3:1,4:2,5:3}[S.board.length]??0;return`<ol class="fase" aria-label="Fase da mão">${['Pré-flop','Flop','Turn','River'].map((t,i)=>`<li class="${i<k?'ok':i===k?'on':''}"${i===k?' aria-current="step"':''}><i></i>${t}</li>`).join('')}</ol>`}
 // Quando alguém está all-in com menos fichas, parte do pote é só dos outros
@@ -26,3 +26,7 @@ const hCurta=h=>{const d=describe(hand(h,S.board));return isLow()?d.split(/: | d
 // Linha acima dos botões: de quem é a vez e a conta do momento
 function hudVez(){const t=S.turn;if(t>0)return`<p class="vez esp"><span class="dots">${esc(nm(t))} está pensando</span></p>`;const L=legal(0);if(!L.call)return'<p class="vez"><b>Sua vez</b> <span>Passar é de graça</span></p>';const P=pot();return`<p class="vez"><b>Sua vez</b> <span>${fmt(L.call)} para ganhar ${fmt(P)} · basta ${Math.ceil(L.call/(P+L.call)*100)}%<i> de chance</i></span></p>`}
 controls=(f=>()=>{const r=f();hudAuto();return r})(controls);
+// No fim da mão, a fala só aparece se houver espaço livre entre a sua barra e os botões
+function falaLugar(e){const a=$('app').getBoundingClientRect(),h=$('hero').getBoundingClientRect(),k=[...$('ctl').children].map(x=>x.getBoundingClientRect()).filter(r=>r.height),c=k.length?Math.min(...k.map(r=>r.top)):a.bottom,v=c-h.bottom;if(v<48)return false;e.style.setProperty('--ty',Math.round(h.bottom-a.top+(v-44)/2+1)+'px');return true}
+// A barra do celular acompanha a cor da tela: escura na mesa, vermelha no menu
+new MutationObserver(()=>{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=document.body.classList.contains('home')?'#c71f37':'#1c040a'}).observe(document.body,{attributes:true,attributeFilter:['class']});

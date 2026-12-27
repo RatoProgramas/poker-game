@@ -868,4 +868,6 @@ Até o espelho desiste.|Even the mirror folds.|Hasta el espejo se retira.
 Você já domina esta modalidade.|You already master this variant.|Ya dominas esta modalidad.
 Você é mestre desta modalidade!|You are a master of this variant!|¡Eres maestro de esta modalidad!
 Sua modalidade do mês|Your variant of the month|Tu modalidad del mes
+# mãos|# hands|# manos
+sobem já|next hand|ya suben
 `;

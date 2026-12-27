@@ -30,7 +30,7 @@ function confetti(n){if(RM||document.hidden)return;const W=$('app').clientWidth,
 function pop(i,t,cls,ms){if(!i||!$('p'+i))return;const e=document.createElement('div');e.className=cls;e.textContent=t;const f=$('p'+i).querySelector('.face');f.querySelector('.'+cls.split(' ')[0])?.remove();f.append(e);setTimeout(()=>e.remove(),ms)}
 const bubble=(i,t)=>{react(i,t);narrAct(i,t);pop(i,t[0].toUpperCase()+t.slice(1),'bub '+(t==='all-in'?'all':t==='aumentou'||t==='apostou'?'up':t==='desistiu'?'no':''),1300)};
 // a fala fica no topo, sobre o título: não tapa rostos, pote nem cartas
-function balao(i){const t=$('p'+i)?.querySelector('.talk'),h=S.phase!=='end'&&innerHeight>=760&&innerWidth<innerHeight?$('mid'):document.querySelector('#app header');if(!t||!h)return;t.insertAdjacentHTML('afterbegin',faceOf(S.p[i]));document.querySelectorAll('#mid .talk,#app header .talk').forEach(x=>x.remove());h.append(t)}
+function balao(i){const t=$('p'+i)?.querySelector('.talk'),pe=innerWidth<innerHeight,h=!pe?document.querySelector('#app header'):S.phase==='end'?$('app'):$('mid');if(!t||!h)return;t.insertAdjacentHTML('afterbegin',faceOf(S.p[i]));document.querySelectorAll('#mid .talk,#app header .talk,#app>.talk').forEach(x=>x.remove());h.append(t);if(h===$('app')&&!falaLugar(t))t.remove()}
 const talk=(i,k)=>{mood(i,'fala',1500);const o=SAY[S.p[i].who]?.[k];pop(i,pick(o&&Math.random()<.6?o:SAY[k]),'talk '+(k==='lose'?'sad':'happy'),3200);balao(i)};
 function toast(t){const e=$('toast');e.textContent=t;e.className='';void e.offsetWidth;e.className='on';clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',3200)}
 function build(){const n=S.p.length-1;$('seats').style.setProperty('--n',n);$('seats').className='n'+n;
@@ -71,9 +71,9 @@ function render(){
     const dl=((i-S.dealer+N)%N||N)*60+200,m=q('.mini');
     set(m,p.out||p.folded||stu?'':op?p.cards.map((c,k)=>card(c,'flip',`--dl:${k*120}ms`)).join(''):[...Array(hq).keys()].map(k=>S.rule==='espia'&&!k&&p.cards.length?card(p.cards[0]):`<div class="c back in" data-h="${S.id}-${S.hand}" style="--dl:${dl+k*150}ms"></div>`).join(''));
     if(op&&!stu)[...m.children].forEach((x,k)=>x.classList.toggle('hit',!!hits&&hits.includes(p.cards[k])));
-    set(q('.dl'),p.out?'':hTag(i));set(q('.od'),odv&&odv[i]!=null?`<b data-k="${S.board.length}">${odv[i]}%</b>`:'');
+    const pn=q('.plate b'),mz=op&&W&&W.show&&!win&&p.say?.[0]!=='+';pn.className=mz?'mao':'';set(pn,mz?hCurta(p.cards):esc(p.n));set(q('.dl'),p.out?'':hTag(i));set(q('.od'),odv&&odv[i]!=null?`<b data-k="${S.board.length}">${odv[i]}%</b>`:'');
     const st=q('.plate span');if(p.out){st.textContent='fora';st._v=undefined}else num(st,p.chips,wait);
-    set(q('.say'),p.bet?stack(p.bet,3)+(p.say==='all-in'?'All-in ':'')+fmt(p.bet):p.out?'':p.say?.[0]==='+'?`<span class="plus">${esc(p.say)}</span>`:op&&W&&W.show?`<span class="t mao">${hCurta(p.cards)}</span>`:!p.say?'':`<span class="t">${esc(p.say)}</span>`)}
+    set(q('.say'),p.bet?stack(p.bet,3)+(p.say==='all-in'?'All-in ':'')+fmt(p.bet):p.out?'':p.say?.[0]==='+'?`<span class="plus">${esc(p.say)}</span>`:!p.say||p.folded||op&&W?'':`<span class="t">${esc(p.say)}</span>`)}
   const P=end?S.lastPot:pot();num($('potN'),P);set($('potS'),stack(P,6,3));set($('potL'),hudLados());set($('fase'),hudFase());
   const B=$('board'),hk=S.id+'|'+S.hand;
   B.className=stu?'stud':isDraw()?'draw':'';if(isDraw()){B._h='';set(B,trocaB());shown=[]}else if(stu){B._h='';set(B,studBoard(hits))}
