@@ -37,7 +37,7 @@ const lockTxt=q=>typeof q==='number'?q+(q>1?' estrelas':' estrela'):/^c\d/.test(
 const Acc={st:'local'};
 function mergeStat(a,b){const newer=(b.ts||0)>(a.ts||0)?b:a,o={...STAT0,...a};for(const k of['g','w','h','hw','pot','bt','bw','dec','good','car','star','sob'])o[k]=Math.max(a[k]||0,b[k]||0);
   o.ach={...a.ach,...b.ach};o.lic={...a.lic,...b.lic};o.var={...a.var,...b.var};o.day={...a.day};for(const d in b.day||{})o.day[d]={s:Math.max(a.day?.[d]?.s??-1,b.day[d]?.s??-1)};for(const d in o.day)if(o.day[d]?.s===-1)o.day[d]={s:null};
-  const B=[a.best,b.best].filter(Boolean).sort((x,y)=>y.k-x.k||y.v-x.v);o.best=B[0]||null;for(const k of['mem','tr','hist','free','riv','est','pz','bj','tru','tr4','pif','bur','cash','erros','sem','esc','pac','tra','bu4'])o[k]=newer[k]??o[k];
+  const B=[a.best,b.best].filter(Boolean).sort((x,y)=>y.k-x.k||y.v-x.v);o.best=B[0]||null;for(const k of['mem','tr','hist','free','riv','est','pz','bj','tru','tr4','pif','bur','cash','erros','sem','esc','pac','tra','bu4','tq'])o[k]=newer[k]??o[k];
   o.trof={...a.trof,...b.trof};
   const x=a.wk||STAT0.wk,y=b.wk||STAT0.wk;if(x.k!==y.k)o.wk=x.k>y.k?x:y;else{o.wk={k:x.k,p:{...x.p},d:{...x.d,...y.d}};for(const k in y.p)o.wk.p[k]=Math.max(o.wk.p[k]||0,y.p[k])}o.ts=newer.ts||0;return structuredClone(o)}
 async function accLoad(){try{const o=await openStore();if(!o.db||!o.id)return;const ref=o.db.doc('data/users/'+o.id+'/progresso');const s=await ref.get();if(s.metadata?.fromCache&&!s.exists)return;

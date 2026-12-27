@@ -66,7 +66,7 @@ function render(){
   const wait=end?950:0,HD=me.out?'':me.cards;
   set($('hA'),AV(opt.av)||FACES[0]);set($('hL'),'Suas fichas');
   const DR=drama(),odv=S.reveal&&!end&&!RP&&!stu?chances():null;$('table').classList.toggle('drama',DR);
-  for(let i=1;i<N;i++){const p=S.p[i],e=$('p'+i),op=S.reveal&&!p.folded&&!p.out&&p.cards.length>0,q=x=>e.querySelector(x),win=W&&W.ids.includes(i);
+  for(let i=1;i<N;i++){const p=S.p[i],e=$('p'+i),op=(S.reveal||p.vis)&&!p.folded&&!p.out&&p.cards.length>0,q=x=>e.querySelector(x),win=W&&W.ids.includes(i);
     e.className=`seat ${!p.out&&!p.folded&&p.chips&&p.chips<S.bb*10?'curto ':''}${S.turn===i?'turn':''} ${p.out||p.folded?'off':''} ${op?'open':''} ${om?'four':''} ${ally(i)?'ally':''} ${S.tell===i&&!end?'tl-'+TELL[p.who]?.[0]:''} ${win?'won happy':W&&W.show&&op?'sad':''}`;
     const dl=((i-S.dealer+N)%N||N)*60+200,m=q('.mini');
     set(m,p.out||p.folded||stu?'':op?p.cards.map((c,k)=>card(c,'flip',`--dl:${k*120}ms`)).join(''):[...Array(hq).keys()].map(k=>S.rule==='espia'&&!k&&p.cards.length?card(p.cards[0]):`<div class="c back in" data-h="${S.id}-${S.hand}" style="--dl:${dl+k*150}ms"></div>`).join(''));
@@ -82,12 +82,12 @@ function render(){
       const nw=!shown.includes(c);return card(c,nw?DR&&i>2?'slow':'new':'',nw?`--dl:${DR&&i>2?0:120+n++*130}ms`:'')}).join('');shown=[...S.board]}
   if(!stu&&!isDraw())S.board.forEach((c,i)=>{B.children[i].classList.toggle('hit',!!hits&&hits.includes(c));B.children[i].classList.toggle('dim',!!hits&&!hits.includes(c))});
   const t=S.turn;
-  if(end)$('mid').querySelector('.talk')?.remove();set($('msg'),end?winText():'');
+  if(end)$('mid').querySelector('.talk')?.remove();set($('msg'),end?winText():S.b1?viradaT():'');
   const ck=hk+me.cards;
   if($('hc')._k!==ck){$('hc')._k=ck;const old=$('hc')._s===hk?$('hc')._c:[];$('hc')._s=hk;$('hc')._c=me.cards.slice();$('hc').innerHTML=me.cards.map((c,i)=>`<span class="${stu&&i>1&&i<6?'up':''}">${card(c,old.includes(c)?'':'new',`--dl:${old.length?120:300+i*150}ms`)}<i class="cv"></i></span>`).join('')}
   me.cards.forEach((c,i)=>$('hc').children[i].firstChild.classList.toggle('hit',!!hits&&hits.includes(c)));
   $('hc').className=(me.folded?'gone':'')+(om?' four':'')+(isDraw()&&!isBad()?' five':'')+(stu?' stud':'')+(hid()?' esp':'');$('hero').className=t===0?'mine':'';
-  num($('hN'),me.chips,wait);set($('hP'),me.out||!S.bb?'':`${hBB(me.chips)}${hLug()?`<i>${hLug()}</i>`:''}`);set($('hT'),me.bet||!me.say?'':me.say[0]==='+'?`<span class="plus">${esc(me.say)}</span>`:esc(me.say));
+  num($('hN'),me.chips,wait);set($('hP'),me.out||!S.bb?'':`<u>${hBB(me.chips)}</u>${hLug()?`<i>${hLug()}</i>`:''}`);set($('hT'),me.bet||!me.say?'':me.say[0]==='+'?`<span class="plus">${esc(me.say)}</span>`:esc(me.say));
   set($('hb'),me.bet?stack(me.bet,3)+fmt(me.bet):'');set($('hD'),hTag(0));
   let info='';if(HD.length&&hid()&&$('hc').dataset.ver!=='1')info='<span>Segure as cartas para espiar</span>';else if(HD.length)info=`${!end&&hudProj()||'Sua mão'}<b>${describe(hand(me.cards,S.board))}</b>${hudForca()}${(opt.hint&&!S.cfg.lenda||S.cfg.mode==='treinom')&&!RP&&!me.folded&&!end&&live().length>1&&!odv?`<span>Chance: ${Math.round(heroOdds()*100)}%</span>`:odv&&odv[0]!=null?`<span class="od0" data-k="${S.board.length}">Chance: ${odv[0]}%</span>`:''}`;
   set($('h2'),info);$('prof').hidden=!(t===0&&!RP&&!daily()&&S.cfg.mode!=='tutorial'&&!aoVivo());controls();motion()}
@@ -117,10 +117,10 @@ function controls(){
     if(S.cfg.mode==='livre'&&S.p[0].chips<=0)return set(c,tp+'<div class="row">'+btn('leave','Sair da mesa','')+btn('rebuy',`Comprar ${fmt(S.cfg.chips)}`)+'</div>');
     if(S.cfg.mode==='cash'&&!over())return set(c,tp+'<div class="row">'+btn('leave','Levantar','')+btn('next','Próxima mão')+'</div>');
     if(S.conv&&!over())return set(c,convH());
-    return set(c,(over()?'':revB())+un+tp+(over()?btn('over','Ver resultado'):btn('next','Próxima mão')))}
+    return set(c,(over()?'':mosB()||revB())+un+tp+(over()?btn('over','Ver resultado'):btn('next','Próxima mão')))}
   const me=S.p[0];
   
-  if(S.turn!==0){raising=false;
+  if(S.turn!==0){raising=false;if(podeDv())return set(c,dvH());
     if(me.folded||me.out)return set(c,un+tp+(btn('skip','Pular para o fim da mão','')));
     if(S.reveal||S.phase!=='bet'||!me.chips||T||S.turn<-1||!needsLater())return set(c,un+tp+(S.turn>0?hudVez():`<p id="wait">${S.reveal?'Cartas na mesa':'Aguarde sua vez'}</p>`));
     const call=legal(0).call,on=k=>pre&&pre.k===k?'aria-pressed="true"':'aria-pressed="false"';
@@ -187,7 +187,7 @@ function heroAct(type,to){
   
   const L=legal(0),e=heroOdds(),fair=1/live().length;
   unPoe();tip='';if(S.cfg.mode==='tutorial')S.step=(S.step||0)+1;else if(S.cfg.mode==='treinom'){const r=review(type,to);tip=`<b class="${r.g?'ok':'bad'}">${r.g?'Boa.':'Hum…'}</b> ${r.t}`}else if(!RF){leVer(type,L);estAct(type,L);
-    const r=review(type,to);if(!r.g&&r.l>0){S.errs=[...(S.errs||[]),{h:S.hand,c:S.p[0].cards,b:S.board,t:r.t,l:r.l,fix:r.fix}].sort((a,b)=>b.l-a.l).slice(0,3)}resumo(r,type);stat.dec++;stat.good+=r.g;{const w=semOf();w.d++;w.g+=r.g}if(opt.coach&&!S.cfg.lenda){tip=`<b class="${r.g?'ok':'bad'}">${r.g?'Boa.':'Hum…'}</b> ${r.t}`}
+    const r=review(type,to);if(!r.g&&r.l>0){S.errs=[...(S.errs||[]),{h:S.hand,c:S.p[0].cards,b:S.board,t:r.t,l:r.l,fix:r.fix,P:r.P,call:r.call,e:r.e,n:r.n,a:type,to:type==='raise'?to:0}].sort((a,b)=>b.l-a.l).slice(0,3)}resumo(r,type);stat.dec++;stat.good+=r.g;{const w=semOf();w.d++;w.g+=r.g}if(opt.coach&&!S.cfg.lenda){tip=`<b class="${r.g?'ok':'bad'}">${r.g?'Boa.':'Hum…'}</b> ${r.t}`}
     if(S.raises&&L.call){stat.mem.f++;if(type==='fold')stat.mem.ff++}
     if(type==='raise'&&L.can){S.hRaise=true;S.hBluff=e<fair*.85}}
   go([type,to])}
@@ -218,9 +218,10 @@ function next(){if(RP||HOME)return;clearTimeout(timer);save();render();const k=S
     
     if(over())after(gameOver,S.cfg.mode==='relamp'?7000:3200);else if(S.cfg.mode==='relamp')after(()=>{if(S.phase==='end'&&!menuOpen()){tip='';newHand();beep('deal');next()}},6500);else if(opt.pula&&fast&&S.cfg.mode!=='treinom'&&!RF&&!(S.cfg.mode==='curinga'&&S.win.ids[0]===0))after(()=>{if(S.phase==='end'&&!menuOpen()){tip='';newHand();beep('deal');next()}},4200);return}
   
-  if(menuOpen())return;if(fresh&&!RF){if(S.hand===1)setTimeout(greet,1300);if(S.rule)toast(RULE[S.rule][0]+': '+RULE[S.rule][1]);if(S.mort)mortB()}
+  if(menuOpen())return;if(S.pausa&&!RF){const k=S.pausa;S.pausa=null;save();return view(k)}if(fresh&&!RF){if(S.hand===1)setTimeout(greet,1300);if(S.rule)toast(RULE[S.rule][0]+': '+RULE[S.rule][1]);if(S.mort)mortB()}
   if(opt.pula&&fast&&!RF&&S.cfg.mode!=='tutorial'&&S.cfg.mode!=='treinom')return after(pular,900);
   const dm=drama();if(dm&&S.board.length>3&&next.d!==S.id+'|'+S.hand+S.board.length){next.d=S.id+'|'+S.hand+S.board.length;beep('tambor')}
+  if(podeDv()){beep('turn');return}
   if(S.phase==='troca'){if(me.folded||me.out)return after(()=>{trocaFaz();beep('card');next()},900);beep('turn');return}
   if(S.phase==='deal')after(()=>{if(!RF)tip='';street();beep('card');next()},S.reveal?dm?S.board.length>3?3100:2000:1300:fast?450:tip?1500:750);
   else if(S.turn>0){if(S.p[S.turn].human)after(()=>go([legal(S.turn).call?'fold':'call']),45000);else after(()=>S.phase==='bet'&&S.p[S.turn]&&S.turn&&go(think(S.turn)),(fast?380:750+rnd(550))+fresh,velo('vr'))}
@@ -237,6 +238,7 @@ $('ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   if(a==='over'){clearTimeout(timer);return gameOver()}
   if(a[0]==='R')return replayBtn(a);if(a[0]==='F')return redoBtn(a);if(a==='rule'){S.nextRule=b.dataset.r;clearTimeout(timer);newHand();beep('deal');return next()}
   if(a==='play')return view('novo');
+  if(a==='mostra')return mostra();if(a==='uma'||a==='duas')return dvGo(a==='duas'?2:1);
   if(a==='rebuy'){S.p[0].chips=S.cfg.chips;S.buys++;newHand();beep('deal');return next()}
   if(a==='leave')return S.cfg.mode==='cash'?gameOver():leaveFree();
   if(a[0]==='T'){if(S.phase!=='troca')return;if(a==='Tk'){trocaFaz();beep('card');return next()}const c=+a.slice(1),L=S.sel,k=L.indexOf(c);k>=0?L.splice(k,1):isPine()?L.splice(0,1,c):L.length<(isBad()?4:3)?L.push(c):toast('Dá para trocar até 3 cartas');beep('tap');return controls()}

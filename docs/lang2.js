@@ -870,4 +870,196 @@ Você é mestre desta modalidade!|You are a master of this variant!|¡Eres maest
 Sua modalidade do mês|Your variant of the month|Tu modalidad del mes
 # mãos|# hands|# manos
 sobem já|next hand|ya suben
+Fichas em blinds|Stack in blinds|Fichas en ciegas
+Quantos big blinds você tem|How many big blinds you have|Cuántas ciegas grandes tienes
+Força da mão|Hand strength|Fuerza de la mano
+A barra embaixo do nome da mão|The bar under the hand name|La barra bajo el nombre de la mano
+Projetos|Draws|Proyectos
+Avisos como "Falta # para flush"|Hints like "# card to a flush"|Avisos como "Falta # para color"
+Conta da aposta|Bet math|Cuenta de la apuesta
+Quanto custa, quanto paga e a chance mínima|Cost, payoff and minimum chance|Cuánto cuesta, cuánto paga y la probabilidad mínima
+Posições|Positions|Posiciones
+Dealer, small blind e big blind|Dealer, small blind and big blind|Dealer, ciega pequeña y ciega grande
+Pré-flop, flop, turn e river|Pre-flop, flop, turn and river|Preflop, flop, turn y river
+Pilha de fichas|Chip pile|Pila de fichas
+Suas fichas ao lado das cartas|Your chips next to your cards|Tus fichas junto a las cartas
+Painel da mesa|Table display|Panel de la mesa
+Escolha o que aparece|Choose what is shown|Elige qué se muestra
+Desligue o que você não usa.|Turn off what you don't use.|Apaga lo que no uses.
+A mesa fica mais limpa.|The table looks cleaner.|La mesa queda más limpia.
+Mostrar tudo|Show everything|Mostrar todo
+Bolha: mais um sai e # levam prêmio|Bubble: one more out and # get prizes|Burbuja: sale uno más y # cobran premio
+Você já está no prêmio!|You are in the money!|¡Ya estás en los premios!
+fichas|chips|fichas
+Prêmios|Prizes|Premios
+Prêmios e colocação|Prizes and standings|Premios y posiciones
+Os # últimos na mesa levam prêmio.|The last # players get prizes.|Los últimos # en la mesa cobran premio.
+Só quem vencer leva o prêmio.|Only the winner gets the prize.|Solo quien gane cobra el premio.
+As fichas vão para o seu cash game.|The chips go to your cash game.|Las fichas van a tu cash game.
+# no torneio|# left in the tournament|# en el torneo
+Este jogo não tem prêmio.|This game has no prize.|Este juego no tiene premio.
+Com menos de # blinds, prefira all-in ou desistir.|Under # blinds, prefer all-in or fold.|Con menos de # ciegas, mejor all-in o retirarse.
+Perto do prêmio, quem tem poucas fichas joga com medo.|Near the prizes, short stacks play scared.|Cerca del premio, quien tiene pocas fichas juega con miedo.
+Aproveite.|Take advantage.|Aprovecha.
+O dealer fala por último: é o melhor lugar para apostar.|The dealer acts last: it is the best seat to bet from.|El dealer habla último: es el mejor lugar para apostar.
+Uma aposta de meio pote já paga o blefe se funcionar uma vez em três.|A half-pot bluff breaks even if it works one time in three.|Un farol de medio bote ya compensa si funciona una vez de cada tres.
+Quem aumentou antes do flop costuma apostar de novo.|Whoever raised pre-flop often bets again.|Quien subió antes del flop suele volver a apostar.
+Fique de olho.|Keep an eye out.|Atento.
+Intervalo|Break|Descanso
+Os blinds sobem para|Blinds go up to|Las ciegas suben a
+Voltar à mesa|Back to the table|Volver a la mesa
+Ver os prêmios|See the prizes|Ver los premios
+De # jogadores, restaram #|# left out of # players|De # jugadores quedan #
+Mesa final|Final table|Mesa final
+Sentar à mesa|Take your seat|Sentarse a la mesa
+Prêmio pelo #º lugar|Prize for place #|Premio por el #º puesto
+fichas no cash game|chips in your cash game|fichas en el cash game
+Você saiu na bolha: faltou um lugar para o prêmio.|You went out on the bubble: one place short of a prize.|Saliste en la burbuja: te faltó un puesto para el premio.
+Poucas fichas: vai de all-in ou desiste|Short stack: goes all-in or folds|Pocas fichas: va all-in o se retira
+Pressiona quem tem medo de sair sem prêmio|Pressures those afraid to miss the prizes|Presiona a quien teme salir sin premio
+Com medo de sair antes do prêmio: desiste mais|Afraid to bust before the prizes: folds more|Teme salir antes del premio: se retira más
+Mano a mano: aposta mais|Heads-up: bets more|Mano a mano: apuesta más
+Ganhando: joga mais solto|Winning: plays looser|Ganando: juega más suelto
+All-in!|All-in!|¡All-in!
+Quer abrir as cartas que faltam duas vezes?|Deal the remaining cards twice?|¿Abrir las cartas que faltan dos veces?
+Quer abrir as cartas que faltam|Deal the remaining cards|¿Abrir las cartas que faltan
+duas vezes|twice|dos veces
+Cada virada vale metade do pote.|Each run is worth half the pot.|Cada tirada vale medio bote.
+Duas vezes|Twice|Dos veces
+Uma vez|Once|Una vez
+#ª virada|Run #|Tirada #
+#ª virada:|Run #:|Tirada #:
+Pote dividido|Split pot|Bote dividido
+@ ganhou as duas|@ won both|@ ganó las dos
+Você ganhou as duas|You won both|Ganaste las dos
+A outra virada|The other run|La otra tirada
+Mostrar minhas cartas|Show my cards|Mostrar mis cartas
+Blefe! Não acredito!|A bluff! No way!|¡Un farol! ¡No lo creo!
+Você me enganou direitinho.|You really fooled me.|Me engañaste muy bien.
+Da próxima vez eu pago.|Next time I'll call.|La próxima vez pago.
+Ainda bem que desisti.|Glad I folded.|Menos mal que me retiré.
+Eu sabia que você tinha jogo.|I knew you had it.|Sabía que tenías juego.
+Boa mão. Escapei!|Nice hand. Lucky escape!|Buena mano. ¡Me salvé!
+Boa mão.|Nice hand.|Buena mano.
+Escapei!|Lucky escape!|¡Me salvé!
+Os rivais viram o blefe e vão pagar mais|Rivals saw the bluff and will call more|Los rivales vieron el farol y pagarán más
+Os rivais viram que você tinha jogo|Rivals saw you had a real hand|Los rivales vieron que tenías juego
+Mais # segundos. Resta # ficha de tempo|# more seconds. # time chip left|# segundos más. Queda # ficha de tiempo
+Mais # segundos.|# more seconds.|# segundos más.
+Resta # ficha de tempo|# time chip left|Queda # ficha de tiempo
+Restam # fichas de tempo|# time chips left|Quedan # fichas de tiempo
+Seu tempo acabou|Time is up|Se acabó tu tiempo
+Apostas desta mão|Bets this hand|Apuestas de esta mano
+#ª aposta|Bet #|Apuesta #
+Total|Total|Total
+Mais # da entrada que todos pagam.|Plus # from the ante everyone pays.|Más # de la entrada que todos pagan.
+Os nomes apagados já desistiram.|Faded names have folded.|Los nombres apagados ya se retiraron.
+Pote. Toque para ver as apostas|Pot. Tap to see the bets|Bote. Toca para ver las apuestas
+Som ambiente de cada mesa|Ambient sound at each table|Sonido ambiente de cada mesa
+Tela cheia durante a partida|Full screen while playing|Pantalla completa durante la partida
+Tempo para decidir|Time to decide|Tiempo para decidir
+Sem limite|No limit|Sin límite
+# segundos|# seconds|# segundos
+Oferecer duas viradas no all-in|Offer to run all-ins twice|Ofrecer dos tiradas en el all-in
+Intervalo e mesa final nos torneios|Breaks and final table in tournaments|Descansos y mesa final en los torneos
+Ante: todos põem um pouco no pote a cada mão|Ante: everyone adds a little to the pot each hand|Ante: todos ponen un poco en el bote en cada mano
+Straddle: um jogador abre com dois blinds|Straddle: one player opens with two blinds|Straddle: un jugador abre con dos ciegas
+straddle|straddle|straddle
+Quais cartas jogar em cada posição|Which cards to play in each position|Qué cartas jugar en cada posición
+Quando apostar sem jogo|When to bet with nothing|Cuándo apostar sin juego
+Defesa do big blind|Big blind defense|Defensa de la ciega grande
+Pagar ou não um aumento|Whether to call a raise|Pagar o no una subida
+Falta uma carta: vale pagar?|One card to come: worth calling?|Falta una carta: ¿vale pagar?
+Valor|Value|Valor
+Apostar para receber mais|Bet to get paid more|Apostar para cobrar más
+All-in ou desistir|All-in or fold|All-in o retirarse
+Treinos rápidos|Quick drills|Prácticas rápidas
+Cinco situações de um tema|Five spots on one theme|Cinco situaciones de un tema
+Cinco situações de um tema só.|Five spots on a single theme.|Cinco situaciones de un solo tema.
+Acertar as cinco vale uma estrela na primeira vez.|Getting all five earns a star the first time.|Acertar las cinco vale una estrella la primera vez.
+# de #|# of #|# de #
+Melhor: # de #|Best: # of #|Mejor: # de #
+Você não acertou nada.|You missed completely.|No ligaste nada.
+O pote tem # e @ costuma desistir de # das apostas.|The pot is # and @ usually folds to # of bets.|El bote tiene # y @ suele retirarse ante el # de las apuestas.
+Apostar #?|Bet #?|¿Apostar #?
+Desiste|Folds|Se retira
+Precisa|Needed|Necesita
+Você arrisca # para ganhar #: o blefe precisa funcionar # das vezes.|You risk # to win #: the bluff must work # of the time.|Arriesgas # para ganar #: el farol debe funcionar el # de las veces.
+Você é o big blind (#).|You are the big blind (#).|Eres la ciega grande (#).
+Um rival que joga muitas mãos aumentou para #.|A rival who plays many hands raised to #.|Un rival que juega muchas manos subió a #.
+Um rival comum aumentou para #.|An average rival raised to #.|Un rival normal subió a #.
+Um rival que só joga cartas boas aumentou para #.|A rival who only plays good cards raised to #.|Un rival que solo juega buenas cartas subió a #.
+Os # que você já pôs barateiam o preço: # para um pote de #.|The # you already posted lowers the price: # for a pot of #.|Los # que ya pusiste abaratan el precio: # para un bote de #.
+Como você fala primeiro depois, já desconte um pouco da chance.|Since you act first later on, your chance is already trimmed a little.|Como hablas primero después, ya se descuenta un poco la probabilidad.
+Falta uma carta para flush.|One card to a flush.|Falta una carta para color.
+Falta uma carta para sequência.|One card to a straight.|Falta una carta para escalera.
+Falta uma carta para sequência por dentro.|One card to an inside straight.|Falta una carta para escalera interna.
+O pote tem # e pagar custa #.|The pot is # and calling costs #.|El bote tiene # y pagar cuesta #.
+É a última carta.|It is the last card.|Es la última carta.
+São # cartas boas em # que você não viu.|# good cards out of # you haven't seen.|Son # cartas buenas entre # que no viste.
+Última rodada.|Last round.|Última ronda.
+O pote tem #, e o rival passou.|The pot is # and your rival checked.|El bote tiene # y el rival pasó.
+Ele paga quase tudo.|They call almost anything.|Paga casi todo.
+Contra quem paga quase tudo, aposte quando ganha mais da metade das vezes.|Against someone who calls almost anything, bet when you win over half the time.|Contra quien paga casi todo, apuesta cuando ganas más de la mitad de las veces.
+Blefar não adianta.|Bluffing is no use.|Farolear no sirve.
+Blinds #/# e você tem #.|Blinds #/# and you have #.|Ciegas #/# y tienes #.
+Todos desistiram até você, e falta # rival para falar.|Everyone folded to you, with # rival left to act.|Todos se retiraron hasta ti y falta # rival por hablar.
+Todos desistiram até você, e faltam # rivais para falar.|Everyone folded to you, with # rivals left to act.|Todos se retiraron hasta ti y faltan # rivales por hablar.
+Todos desistem|All fold|Todos se retiran
+Chance se pagarem|Chance if called|Probabilidad si pagan
+Tudo certo!|All correct!|¡Todo bien!
+Bom treino.|Good session.|Buena práctica.
+Mais uma rodada?|One more round?|¿Otra ronda?
+Este tema pede treino.|This theme needs practice.|Este tema pide práctica.
+Tente de novo.|Try again.|Inténtalo de nuevo.
+Treinar de novo|Practice again|Practicar de nuevo
+Escolher outro tema|Pick another theme|Elegir otro tema
+# estrela|# star|# estrella
+Melhor: Apostar.|Best: Bet.|Mejor: Apostar.
+Melhor: Passar.|Best: Check.|Mejor: Pasar.
+Melhor: Pagar.|Best: Call.|Mejor: Pagar.
+Melhor: Desistir.|Best: Fold.|Mejor: Retirarse.
+Melhor: All-in.|Best: All-in.|Mejor: All-in.
+Espere uma mão melhor.|Wait for a better hand.|Espera una mano mejor.
+Ver resultado|See result|Ver resultado
+Revisar a partida|Review the match|Revisar la partida
+Revisão|Review|Revisión
+As # decisões que mais custaram|The # costliest decisions|Las # decisiones más caras
+A decisão que mais custou|The costliest decision|La decisión más cara
+Nenhum erro caro nesta partida.|No costly mistakes this match.|Ningún error caro en esta partida.
+#ª decisão|Decision #|Decisión #
+Antes da mesa abrir.|Before the flop.|Antes del flop.
+No flop.|On the flop.|En el flop.
+No turn.|On the turn.|En el turn.
+No river.|On the river.|En el river.
+Mão #.|Hand #.|Mano #.
+Pagar custava #.|Calling cost #.|Pagar costaba #.
+Você fez|You did|Hiciste
+Melhor|Best|Mejor
+Passou|Checked|Pasaste
+Pagou|Called|Pagaste
+Desistiu|Folded|Te retiraste
+Apostou #|Bet #|Apostaste #
+Aumentou #|Raised #|Subiste #
+Média da mesa|Table average|Media de la mesa
+Próxima decisão|Next decision|Siguiente decisión
+Voltar ao resultado|Back to the result|Volver al resultado
+Ver a mão inteira|See the whole hand|Ver la mano completa
+Aumente|Raise|Sube
+Jogue|Play|Juega
+na sua posição desta mão.|in your position this hand.|en tu posición de esta mano.
+nesta posição.|in this position.|en esta posición.
+Em média, o all-in rende #,# blinds.|On average, the all-in earns #,# blinds.|En promedio, el all-in gana #,# ciegas.
+Em média, o all-in perde #,# blinds.|On average, the all-in loses #,# blinds.|En promedio, el all-in pierde #,# ciegas.
+Em média, o all-in rende # blinds.|On average, the all-in earns # blinds.|En promedio, el all-in gana # ciegas.
+Em média, o all-in perde # blinds.|On average, the all-in loses # blinds.|En promedio, el all-in pierde # ciegas.
+Pagar custava|Calling cost|Pagar costaba
+Você saiu em primeiro|You came first|Quedaste primero
+Sua chance|Your chance|Tu probabilidad
+Preço|Price|Precio
+Poucas fichas|Short stack|Pocas fichas
+Pagar custa #.|Calling costs #.|Pagar cuesta #.
+Você ficou em #º lugar de #, depois de # mão.|You finished in place # of #, after # hand.|Quedaste en el puesto # de #, tras # mano.
+Você ficou em #º lugar de #, depois de # mãos.|You finished in place # of #, after # hands.|Quedaste en el puesto # de #, tras # manos.
+basta #|# is enough|basta #
 `;

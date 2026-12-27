@@ -13,6 +13,7 @@ Para lançar uma atualização: mude `jogo/` ou `app/`, rode `python3 montar.py`
 - `gestos.js`: gestos, cacoetes, trajes dos rivais e corpo do avatar.
 - `poker2.js`: Pineapple, Razz, Badugi, cabeça a prêmio, apostas paralelas e poker chinês.
 - `hud.js` e `hud.css`: painel da mesa (posições, fase da mão, força, potes, contas da aposta) e disposição dos rivais.
+- `torneio.js` e `torneio.css`: prêmios, intervalo, mesa final, humor dos rivais, duas viradas, tempo para decidir, tela cheia e clima das mesas. `treinos.js`: treinos rápidos, revisão da partida e mãos iniciais na mesa.
 - `duelo.js`: base das mesas a dois, usada pelo Poker chinês e pela Aventura de cartas.
 - `longo.js`: mestre do poker, modo lenda, clube, retrospectiva e leitor de tela.
 - `inicio.css`: o menu inicial. O letreiro usa a fonte livre Ultra (Apache 2.0), reduzida às letras do nome.

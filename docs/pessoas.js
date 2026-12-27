@@ -19,7 +19,7 @@ function amFim(){if(!S.p[0].cards.length)return;const w=S.win;S.p.forEach((p,i)=
   if(S.hBluff&&w.ids[0]===0&&!w.show){const k=S.p.findIndex((p,i)=>i&&p.folded&&isChar(p)&&p.total>S.bb);if(k>0)amAdd(S.p[k].who,-1)}}
 // Tocar em um rival na mesa
 function pessoa(i){const p=S.p[i],e=$('pers');if(!i||!p||!isChar(p)||RP||HOME||S.cfg.mode==='tutorial')return;const f=S.fa===S.hand+'/'+i;e._i=i;e.hidden=false;
-  e.innerHTML=`<button class="hm" data-q="x" aria-label="Fechar">${ico('x')}</button><div class="dg"><span class="fs big">${faceOf(p)}</span><div><b>${esc(p.n)}</b><span>${nivel(amOf(p.who))}</span>${medidor(amOf(p.who))}${p.ti?'<em>Está com raiva: joga mais solto</em>':p.cf?'<em>Está confiante: blefa mais</em>':riv(p.who).t>1?`<em>${TELL[p.who][1]}</em>`:''}</div></div><div class="row"><button data-q="el" ${f?'disabled':''}>Elogiar</button><button data-q="pr" ${f?'disabled':''}>Provocar</button><button data-q="hi">História</button></div>`}
+  e.innerHTML=`<button class="hm" data-q="x" aria-label="Fechar">${ico('x')}</button><div class="dg"><span class="fs big">${faceOf(p)}</span><div><b>${esc(p.n)}</b><span>${nivel(amOf(p.who))}</span>${medidor(amOf(p.who))}${p.ti?'<em>Está com raiva: joga mais solto</em>':p.cf?'<em>Está confiante: blefa mais</em>':humorT(i)?`<em>${humorT(i)}</em>`:riv(p.who).t>1?`<em>${TELL[p.who][1]}</em>`:''}</div></div><div class="row"><button data-q="el" ${f?'disabled':''}>Elogiar</button><button data-q="pr" ${f?'disabled':''}>Provocar</button><button data-q="hi">História</button></div>`}
 const medidor=a=>`<div class="med" role="img" aria-label="${nivel(a)}"><i style="left:${(a+100)/2}%"></i></div>`;
 $('pers').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const i=$('pers')._i,p=S.p[i],q=b.dataset.q;$('pers').hidden=true;beep('tap');if(q==='x'||!p)return;if(q==='hi')return view('rival',p.who);S.fa=S.hand+'/'+i;toast('Você: '+pick(q==='el'?ELOG:PROV));
   let t;if(q==='el'){amAdd(p.who,2);if(p.ti)p.ti=0;t=RELOG}else{amAdd(p.who,-3);if(Math.random()<.45){p.ti=3;t=RPROV}else t=RCALM}setTimeout(()=>diz(i,pick(t),q==='el'?'happy':'sad'),900);stat.ts=Date.now();save()};
@@ -53,7 +53,7 @@ function desfaz(){if(!unOk())return;clearTimeout(timer);S=UN.pop();was=null;pre=
 function pular(){clearTimeout(timer);let n=0;while(S.phase!=='end'&&n++<400){if(S.phase==='deal')street();else if(S.phase==='troca')trocaFaz();else{const i=S.turn,x=think(i);act(...x);if(x[2])S.weak=i}}next()}
 
 /* Final dramático: chance de cada um com as cartas abertas */
-let OD={k:''};const drama=()=>opt.dr&&S.reveal&&S.phase==='deal'&&!isStud()&&!isDraw()&&!RP;
+let OD={k:''};const drama=()=>opt.dr&&S.reveal&&S.phase==='deal'&&!isStud()&&!isDraw()&&!RP&&!podeDv();
 function chances(){const k=S.id+'|'+S.hand+'|'+S.board;if(OD.k===k)return OD.v;const L=S.p.map((p,i)=>i).filter(i=>!S.p[i].folded&&!S.p[i].out&&S.p[i].cards.length),w={};L.forEach(i=>w[i]=0);if(isHL()||isDraw()||isPine()&&!S.st||L.length<2){OD={k,v:null};return null}
   const us=new Set([...S.board,...L.flatMap(i=>S.p[i].cards)]),d=deckOf().filter(c=>!us.has(c)),q=5-S.board.length;let N=0;const go=x=>{const b=[...S.board,...x],s=L.map(i=>hand(S.p[i].cards,b)),m=Math.max(...s),z=s.filter(v=>v===m).length;L.forEach((i,j)=>{if(s[j]===m)w[i]+=1/z});N++};
   if(!q)go([]);else if(q===1)d.forEach(c=>go([c]));else for(let t=0;t<(isOm()?120:500);t++){for(let j=0;j<q;j++){const r=j+rnd(d.length-j),a=d[j];d[j]=d[r];d[r]=a}go(d.slice(0,q))}

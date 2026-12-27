@@ -14,16 +14,16 @@ const STAGES=[
  {n:'Cassino da serra',who:[2,3,5,7],chips:1500,lvl:1,felt:'vermelho',em:'<path d="M4 82l28-52 14 24 12-18 38 46zM32 30l-9 17 9-4 8 5z"/>',h:[[2,'AQUI É TONHÃO! Ninguém pergunta do Barão sem passar por mim.'],[3,'Calma, ele só late. Quem morde sou eu.']],o:[[3,'Tá bom, eu conto: ele só enfrenta quem vence o Circuito nacional.']]},
  {n:'Circuito nacional',who:[5,6,2,3],chips:2000,lvl:2,felt:'roxo',em:'<path d="M20 12h8v76h-8zM28 14q16-8 30 0t28 0v36q-14 8-28 0t-30 0z"/>',h:[[6,'Calculei suas chances. São baixas, mas não são zero.'],[5,'Bora ver se você aguenta o ritmo!']],o:[[5,'Mandou bem demais! A final é sua. Cuidado com a cartola.']]},
  {n:'Grande final',who:[9,6,5,10],chips:2500,lvl:2,felt:'preto',em:'<path d="M10 74 4 26l24 20 22-34 22 34 24-20-6 48zM12 80h76v8H12z"/>',h:[[10,'Então é você. A taça ficou ótima na minha estante.'],[9,'As cartas falaram de você. Não me contaram o final.']],o:[[10,'Ultraje! Leve a taça. Mas ela era de alguém antes do bar…'],[9,'O nome gravado embaixo não é o do Barão. Siga as pistas pelo mundo.']]},
- {n:'Lisboa',who:[7,4,9],chips:2000,lvl:1,felt:'azul',em:'<path d="M4 70q46-60 92 0v12h-8V74q-38-44-76 0v8H4zM26 82V54h6v28zM47 82V44h6v38zM68 82V54h6v28z"/>',h:[[9,'Na base da taça há um nome gasto e uma data: Lisboa.'],[7,'Ai, adoro viagem! Vim junto, claro.']],o:[[9,'O dono do salão lembra: a campeã partiu de navio para Buenos Aires.']]},
+ {n:'Lisboa',who:[7,4,9],chips:2000,lvl:1,felt:'oceano',em:'<path d="M4 70q46-60 92 0v12h-8V74q-38-44-76 0v8H4zM26 82V54h6v28zM47 82V44h6v38zM68 82V54h6v28z"/>',h:[[9,'Na base da taça há um nome gasto e uma data: Lisboa.'],[7,'Ai, adoro viagem! Vim junto, claro.']],o:[[9,'O dono do salão lembra: a campeã partiu de navio para Buenos Aires.']]},
  {n:'Buenos Aires',who:[5,8,3,2],chips:2000,lvl:1,felt:'noite',em:'<path d="M44 90V22l6-16 6 16v68zM8 90V60h14v30zM26 90V48h12v42zM62 90V44h14v46zM80 90V62h12v28z"/>',h:[[8,'Achei um cartaz antigo: "A Dama do Baralho, só esta noite".'],[5,'Dama? Então a taça era de uma mulher!']],o:[[8,'Atrás do cartaz tem um carimbo de Marrakech. Bora?']]},
  {n:'Marrakech',who:[6,9,10],chips:2500,lvl:2,felt:'dourado',em:'<path d="M12 88V46q0-10 12-22 12 12 12 22v42zM40 88V34q0-12 10-22 10 10 10 22v54zM64 88V46q0-10 12-22 12 12 12 22v42z"/>',h:[[10,'Não me olhe assim. Também quero saber quem me venceu em 1974.'],[6,'1974. Ela tinha um blefe em cada quatro mãos. Notável.']],o:[[10,'Ela venceu aqui e sumiu. A última carta veio de Kyoto.']]},
- {n:'Kyoto',who:[6,3,9,5],chips:2500,lvl:2,felt:'vermelho',em:'<path d="M6 18q44 10 88 0v12H6zM14 40h72v9H14zM24 30h10v58H24zM66 30h10v58H66z"/>',h:[[6,'Minha avó jogou contra ela. Dizia que cheirava a bolo de fubá.'],[3,'Bolo de fubá? Espera aí. Eu conheço esse cheiro.']],o:[[3,'Volta para o bar. Agora. Você não vai acreditar.']]},
- {n:'De volta ao bar',who:[1,10,9,6],chips:3000,lvl:2,felt:'verde',em:'<path d="M20 12h60v10h12q0 28-22 32-6 12-14 14v8h14v12H30V76h14v-8q-8-2-14-14Q8 50 8 22h12z"/>',h:[[1,'Demorou, hein? Sim, a Dama do Baralho era eu. Era, não: sou.'],[1,'Deixei a taça no bar para alguém vir atrás dela. Agora ganhe de mim.']],o:[[1,'Que orgulho! A taça é sua. E o bolo está no forno.']]}];
+ {n:'Kyoto',who:[6,3,9,5],chips:2500,lvl:2,felt:'rosa',em:'<path d="M6 18q44 10 88 0v12H6zM14 40h72v9H14zM24 30h10v58H24zM66 30h10v58H66z"/>',h:[[6,'Minha avó jogou contra ela. Dizia que cheirava a bolo de fubá.'],[3,'Bolo de fubá? Espera aí. Eu conheço esse cheiro.']],o:[[3,'Volta para o bar. Agora. Você não vai acreditar.']]},
+ {n:'De volta ao bar',who:[1,10,9,6],chips:3000,lvl:2,felt:'jade',em:'<path d="M20 12h60v10h12q0 28-22 32-6 12-14 14v8h14v12H30V76h14v-8q-8-2-14-14Q8 50 8 22h12z"/>',h:[[1,'Demorou, hein? Sim, a Dama do Baralho era eu. Era, não: sou.'],[1,'Deixei a taça no bar para alguém vir atrás dela. Agora ganhe de mim.']],o:[[1,'Que orgulho! A taça é sua. E o bolo está no forno.']]}];
 const RULE={dois:['Dois é curinga','Todo 2 vale a carta que você precisar.'],extra:['Carta extra','Cada um recebe 3 cartas.'],inverso:['Mundo invertido','No confronto, a pior mão ganha o pote.'],figuras:['Sem figuras','O baralho está sem J, Q e K.'],espia:['Espiadinha','Cada rival mostra uma carta.'],premio:['Pote premiado','Quem ganhar leva mais 5 blinds do banco.'],dobro:['Blinds em dobro','As apostas começam maiores.']};
-let S,opt={lvl:1,hint:false,snd:true,mus:false,vc:1,vr:1,eco:false,conv:true,ms:true,coach:false,four:false,felt:'vermelho',back:'azul',chip:'classica',nick:'',av:'',big:false,hand:'centro',voz:true,vib:true,gest:true,lang:'pt',decks:[],bri:true,fav:[],tst:null,deck:'classico',d3:true,noite:0,fala:false,espia:false,arr:true,cen:'auto',txt:0,dalt:false,rap:true,dr:true,prof:false,pula:false,aut:false,mesas:[],pac:null,spn:1,vida:true},stat={g:0,w:0};
+let S,opt={lvl:1,hint:false,snd:true,mus:false,vc:1,vr:1,eco:false,conv:true,ms:true,hud:'',tmp:0,dv:true,itv:true,amb:true,cheia:true,coach:false,four:false,felt:'vermelho',back:'azul',chip:'classica',nick:'',av:'',big:false,hand:'centro',voz:true,vib:true,gest:true,lang:'pt',decks:[],bri:true,fav:[],tst:null,deck:'classico',d3:true,noite:0,fala:false,espia:false,arr:true,cen:'auto',txt:0,dalt:false,rap:true,dr:true,prof:false,pula:false,aut:false,mesas:[],pac:null,spn:1,vida:true},stat={g:0,w:0};
 // Dificuldade das mesas a dois: na partida final, sempre a maior
 const nvl=()=>AR?.mst?2:opt.lvl;
-const STAT0={g:0,w:0,h:0,hw:0,pot:0,best:null,bt:0,bw:0,dec:0,good:0,ach:{},hist:[],car:0,day:{},free:0,mem:{sd:0,bl:0,f:0,ff:0},var:{},tr:{n:0,ok:0,best:0},star:0,wk:{k:'',p:{},d:{}},ts:0,riv:{},est:{m:0,v:0,r:0,a:0,c:0,s:0,w:0},lic:{},pz:{run:0,best:0,d:'',a:''},sob:0,bj:{c:1000,n:0},tru:{v:0,d:0},tr4:{v:0,d:0},pif:{v:0,d:0},bur:{v:0,d:0},cash:{b:2000,top:2000,open:0,n:0},erros:[],trof:{},sem:{},esc:{v:0,d:0},pac:{v:0,n:0},tra:{v:0,d:0},bu4:{v:0,d:0},sue:{v:0,d:0},cop:{v:0,d:0},pfe:{v:0,d:0},mau:{v:0,d:0},rel:{v:0,d:0},bis:{v:0,d:0},tut:{v:0,d:0},dom:{v:0,d:0},gen:{v:0,d:0},spi:{v:0,n:0,top:0},fre:{v:0,n:0,top:0},pir:{v:0,n:0,top:0},yuk:{v:0,n:0,top:0},noi:{t:null,v:0,n:0},avt:{r:null,best:0,v:0,n:0},tri:{v:0,n:0,top:0},gin:{v:0,d:0},can:{v:0,d:0},crp:{v:0,d:0},tb:{n:0,b:0},nv:{r:1000,m:1000,n:0,h:{}},sr:{k:'',st:0,t:0,v:0},jor:{r:null,best:0,v:0,n:0},vm:{d:{}},cam:{t:null,v:0,n:0},pd:{},bau:{n:0,p:0,ab:{}},rv:{n:0,ok:0},cal:{},cap:{},pr:{d:0},sala:{p:{},w:'vinho'},fig:{v:{},c:{}},alb:{n:0,d:{},dia:'',pg:{}}};
+const STAT0={tq:{},g:0,w:0,h:0,hw:0,pot:0,best:null,bt:0,bw:0,dec:0,good:0,ach:{},hist:[],car:0,day:{},free:0,mem:{sd:0,bl:0,f:0,ff:0},var:{},tr:{n:0,ok:0,best:0},star:0,wk:{k:'',p:{},d:{}},ts:0,riv:{},est:{m:0,v:0,r:0,a:0,c:0,s:0,w:0},lic:{},pz:{run:0,best:0,d:'',a:''},sob:0,bj:{c:1000,n:0},tru:{v:0,d:0},tr4:{v:0,d:0},pif:{v:0,d:0},bur:{v:0,d:0},cash:{b:2000,top:2000,open:0,n:0},erros:[],trof:{},sem:{},esc:{v:0,d:0},pac:{v:0,n:0},tra:{v:0,d:0},bu4:{v:0,d:0},sue:{v:0,d:0},cop:{v:0,d:0},pfe:{v:0,d:0},mau:{v:0,d:0},rel:{v:0,d:0},bis:{v:0,d:0},tut:{v:0,d:0},dom:{v:0,d:0},gen:{v:0,d:0},spi:{v:0,n:0,top:0},fre:{v:0,n:0,top:0},pir:{v:0,n:0,top:0},yuk:{v:0,n:0,top:0},noi:{t:null,v:0,n:0},avt:{r:null,best:0,v:0,n:0},tri:{v:0,n:0,top:0},gin:{v:0,d:0},can:{v:0,d:0},crp:{v:0,d:0},tb:{n:0,b:0},nv:{r:1000,m:1000,n:0,h:{}},sr:{k:'',st:0,t:0,v:0},jor:{r:null,best:0,v:0,n:0},vm:{d:{}},cam:{t:null,v:0,n:0},pd:{},bau:{n:0,p:0,ab:{}},rv:{n:0,ok:0},cal:{},cap:{},pr:{d:0},sala:{p:{},w:'vinho'},fig:{v:{},c:{}},alb:{n:0,d:{},dia:'',pg:{}}};
 const rnd=n=>Math.floor(Math.random()*n);
 function seeded(str){let h=1779033703;for(const c of str){h=Math.imul(h^c.charCodeAt(0),3432918353);h=h<<13|h>>>19}
   return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -120,7 +120,7 @@ function newHand(){
   if(S.cfg.mode==='curinga'){const ks=Object.keys(RULE).filter(k=>k!==S.rule);S.rule=S.nextRule||shuffle(ks)[0];S.nextRule=null}
   if(S.field&&S.hand){otherTables();S.p.forEach((p,i)=>{if(i&&p.chips<=0&&S.field.length){const q=S.field.pop();S.p[i]=seat(q.w,q.c,q.n)}})}
   S.hand++;S.board=[];S.deck=shuffle(deckOf(),S.cfg.seed?seeded(S.cfg.seed+'#'+S.hand):Math.random);
-  S.reveal=false;S.win=null;S.raises=0;S.log=[];S.agg=-1;S.weak=-1;S.hRaise=S.hBluff=false;
+  S.reveal=false;S.win=null;S.raises=0;S.log=[];S.agg=-1;S.weak=-1;S.hRaise=S.hBluff=false;S.dv=0;S.b0=S.b1=null;S.mos=false;S.p.forEach(p=>p.vis=false);
   if(S.cfg.stack)S.deck=[...S.cfg.stack].reverse();
   S.full=[...S.deck].reverse();S.tell=-1;S.vp=S.pr=false;const q=holes();
   // o lugar vazio também recebe, para o desafio do dia ter as mesmas cartas para todos
@@ -129,7 +129,10 @@ function newHand(){
   const [a,b]=level().map(x=>S.rule==='dobro'?x*2:x),hu=S.p.filter(on).length===2,sb=hu?S.dealer:nextIn(S.dealer,on),bb=nextIn(sb,on);
   if(isStud())return studOpen(a,b);
   S.sb=a;S.bb=b;for(const[i,x]of[[sb,a],[bb,b]]){pay(S.p[i],x);S.p[i].say='blind';S.log.push({i,t:'blind',v:S.p[i].bet})}
-  S.cur=b;S.minR=b;S.phase='bet';S.turn=bb;advance();
+  // Ante: todos deixam um pouco no pote. Straddle: quem fala depois do big blind abre a aposta com dois blinds.
+  if(S.cfg.ante){S.ant=Math.max(5,Math.round(b/40)*5);for(const p of S.p)if(!p.out){const x=Math.min(S.ant,p.chips);p.chips-=x;p.total+=x}}else S.ant=0;
+  S.cur=b;S.minR=b;let vez=bb;if(S.cfg.str&&S.p.filter(on).length>2){const k=nextIn(bb,p=>!p.out&&p.chips>b*2);if(k>=0&&k!==sb&&k!==bb){const p=S.p[k];pay(p,b*2);p.say='straddle';S.log.push({i:k,t:'blind',v:p.bet});S.cur=b*2;vez=k}}
+  S.phase='bet';S.turn=vez;advance();
 }
 // Seven Card Stud: todos pagam uma entrada e a menor carta aberta começa
 function studOpen(a,b){S.sb=a;S.bb=b;S.st=3;S.ante=Math.max(1,Math.round(b/20)*5||Math.round(b/4));let lo=-1,w=1e9;S.p.forEach((p,i)=>{if(p.out)return;const x=Math.min(S.ante,p.chips);p.chips-=x;p.total+=x;const c=p.cards[2],v=isRazz()?-(lowR(c)*4+[3,1,2,0][c/13|0]):c%13*4+[3,1,2,0][c/13|0];if(p.chips&&v<w){w=v;lo=i}});
@@ -155,17 +158,17 @@ function act(type,to){const i=S.turn,p=S.p[i],L=legal(i);
   S.log.push({i,t:p.say,v:p.bet});p.acted=true;p.seen=S.cur;advance();return p.say}
 function street(){
   if(isDraw()||isPine()&&!S.st&&S.board.length===3)return trocaAbre();
-  if(isStud()?S.st>6:S.board.length===5)return finish();
+  if(isStud()?S.st>6:S.board.length===5){if(S.dv===2&&!S.b1){S.b1=S.board;S.board=S.b0.slice();S.phase='deal';S.turn=-1;return}return finish()}
   for(const p of S.p){p.bet=p.seen=0;p.acted=false;if(!p.folded&&p.chips)p.say=''}
   S.cur=0;S.minR=S.bb;S.raises=0;S.agg=-1;S.deck.pop();
   if(isStud()){S.st++;for(let k=1;k<=S.p.length;k++){const p=S.p[(S.dealer+k)%S.p.length];if(!p.out&&!p.folded)p.cards.push(S.deck.pop())}S.log.push({b:S.st})}
-  else{for(let k=S.board.length?1:3;k--;)S.board.push(S.deck.pop());S.log.push({b:S.board.length})}
+  else{for(let k=S.board.length?1:3;k--;)S.board.push(S.deck.pop());if(!S.b1)S.log.push({b:S.board.length})}
   if(able().length<2||sameTeam()){S.reveal=true;S.phase='deal';S.turn=-1}else{S.turn=isStud()?(studFirst()-1+S.p.length)%S.p.length:S.dealer;advance()}
 }
 function finish(){
   const n=S.p.length,L=live(),t=S.p.map(p=>p.total).sort((a,b)=>b-a),top=S.p.find(p=>p.total===t[0]);
   if(t[0]>t[1]){top.total-=t[0]-t[1];top.chips+=t[0]-t[1]}
-  const won={},show=L.length>1,sc=new Map(L.map(p=>[p,show?hand(p.cards,S.board):1]));
+  const won={},show=L.length>1,sm=b=>new Map(L.map(p=>[p,show?hand(p.cards,b):1])),sc=sm(S.board),s1=S.b1&&show?sm(S.b1):null,r1={};
   const lo=show&&isHL()?new Map(L.map(p=>[p,low(p.cards,S.board)])):null;let prev=0,hb,LO=null;
   for(const lv of [...new Set(S.p.map(p=>p.total))].filter(x=>x>0).sort((a,b)=>a-b)){
     const amt=S.p.reduce((a,p)=>a+Math.max(0,Math.min(p.total,lv)-prev),0);
@@ -173,14 +176,14 @@ function finish(){
     const give=(f,amt)=>{const w=[];for(let k=1;k<=n;k++){const p=S.p[(S.dealer+k)%n];if(pool.includes(p)&&f(p))w.push(p)}
       w.forEach((p,k)=>{const x=Math.floor(amt/w.length)+(k<amt%w.length?1:0),i=S.p.indexOf(p);won[i]=(won[i]||0)+x})};
     const lm=lo?Math.max(...pool.map(p=>lo.get(p))):0,half=lm?Math.floor(amt/2):0;if(half){give(p=>lo.get(p)===lm,half);if(!prev)LO={ids:S.p.map((p,i)=>i).filter(i=>pool.includes(S.p[i])&&lo.get(S.p[i])===lm),d:lowTxt(lm)}}
-    give(p=>sc.get(p)===m,amt-half);if(!hb)hb=pool.find(p=>sc.get(p)===m);prev=lv}
+    if(s1){const m1=Math.max(...pool.map(p=>s1.get(p))),a1=Math.ceil(amt/2);give(p=>s1.get(p)===m1,a1);give(p=>sc.get(p)===m,amt-a1);if(!r1.r)r1.r=[[s1,m1],[sc,m]].map(([s,x])=>({ids:S.p.map((p,i)=>i).filter(i=>pool.includes(S.p[i])&&s.get(S.p[i])===x),d:describe(x)}))}else give(p=>sc.get(p)===m,amt-half);if(!hb)hb=pool.find(p=>sc.get(p)===m);prev=lv}
   for(const i in won)S.p[i].chips+=won[i];
   const ids=Object.keys(won).map(Number).sort((a,b)=>won[b]-won[a]),b=S.p[ids[0]];
   const ko=S.p.filter(p=>!p.out&&p.chips<=0).length;S.bonus=0;
   if(S.cfg.ko&&ko){S.bonus=ko*Math.round(S.cfg.chips/25)*5;b.chips+=S.bonus}
   if(S.rule==='premio'){S.bonus+=S.bb*5;b.chips+=S.bb*5}
   S.lastPot=pot();S.reveal=show;S.phase='end';S.turn=-1;
-  S.win={ids,amt:ids.map(i=>won[i]),show,desc:show?describe(sc.get(hb)):'',cards:show?best5(hb.cards,S.board):[]};if(LO)S.win.lo=LO;
+  S.win={ids,amt:ids.map(i=>won[i]),show,desc:show?describe(sc.get(hb)):'',cards:show?best5(hb.cards,S.board):[]};if(LO)S.win.lo=LO;if(r1.r)S.win.r=r1.r;
   for(const p of S.p){p.bet=0;p.total=0;if(!p.folded)p.say=''}
   for(const i of ids)S.p[i].say='+'+fmt(won[i]);
 }
@@ -208,14 +211,15 @@ function think(i){
   const M=stat.mem,mem=S.cfg.mode!=='online'&&M&&!S.p[0].folded&&!S.p[0].out;
   const I=mem?img(p.who):null,flee=mem?Math.max(.6,Math.min(1.8,1+((I.m>7?I.fl:(M.ff+3)/(M.f+6))-.5)*1.8)):1;
   if(mem&&S.agg===0&&L.call)eq+=((I.n>2?I.bl:(M.bl+1)/(M.sd+4))-.25)*(I.n>2?[.2,.45,.55][lvl]:.3);
-  const Q=S.p[0].folded||S.p[0].out||!mem?{w:0,foge:0,solto:0,agr:0}:leitura(),qf=Q.w*[.3,1,1.3][lvl],am=mem?amOf(p.who):0,ti=p.ti?1:0;
+  const Q=S.p[0].folded||S.p[0].out||!mem?{w:0,foge:0,solto:0,agr:0}:leitura(),qf=Q.w*[.3,1,1.3][lvl],am=mem?amOf(p.who):0,ti=p.ti?1:0,K=humorR(i);
   if(S.agg===0&&L.call)eq+=qf*(Q.solto*.12+Q.agr*.12)+(am<-10?.015:0);eq+=ti*.05;
-  const ag=w.ag*[.6,.95,1.1][lvl]*(am<-10&&opp<3?1.12:1)+ti*.12+(p.cf?.08:0),bl=w.bl*[.4,1,1.3][lvl]*flee*Math.max(.25,1+qf*Q.foge*2.4)*(am>10&&opp<2?.55:1)*(p.cf?1.9:1)+ti*.04,strong=eq>sh+(1-sh)*.27;
+  const ag=w.ag*[.6,.95,1.1][lvl]*(am<-10&&opp<3?1.12:1)+ti*.12+(p.cf?.08:0)+K.a,bl=K.b*w.bl*[.4,1,1.3][lvl]*flee*Math.max(.25,1+qf*Q.foge*2.4)*(am>10&&opp<2?.55:1)*(p.cf?1.9:1)+ti*.04,strong=eq>sh+(1-sh)*.27;
+  if(K.k==='curto'&&pre&&!isStud()&&!isDraw()&&L.can&&eq>sh*(S.raises?1.55:1.22)&&x<.9)return['raise',L.max];
   if(!L.call){if(L.can&&strong&&x<ag+.1)return['raise',size()];return L.can&&x<bl*(opp<3?1.4:.6)?['raise',size(),'blefe']:['call']}
   const odds=L.call/(P+L.call),press=Math.min(1,L.call/Math.max(1,P-L.call)),big=L.call/(p.chips||1);
   if(S.cfg.team&&S.agg>=0&&S.agg%2===i%2)eq-=.08;eq-=[.03,.09,.12][lvl]*press*(pre?big:1)*(S.cur>S.bb?1:0);
   const good=sh+(1-sh)*(S.raises>1?.52:S.raises?.4:pre?.13:.35);
   if(L.can&&eq>good&&x<ag&&(S.raises<4||eq>.75))return['raise',size()];
   if(L.can&&x<bl*.4&&big<.2&&S.raises<2)return['raise',size(),'blefe'];
-  const margin=big>.4?.03:pre?-.07:-.01;
+  const margin=(big>.4?.03:pre?-.07:-.01)+K.m*(.4+big);
   return eq>odds+margin-w.loose*(big>.4?.5:1)-[.05,0,0][lvl]?['call']:['fold']}
