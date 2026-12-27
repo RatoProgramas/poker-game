@@ -13,7 +13,7 @@ function drawHome(){const cont=!S.done&&!S.fake,novo=!cont&&!stat.h,c=S.cfg,d=st
   <div class="scene" aria-hidden="true"><div class="hand">${[court('J',0),court('K',0),court('Q',1)].map((x,i)=>`<i class="n${i}">${x}</i>`).join('')}</div></div>
   <nav>${cont?main('continuar','Continuar',sub):novo?main('tutorial','Aprender jogando','Uma mão guiada, passo a passo'):main('novo','Jogar','Escolha o seu jogo')}
   <div class="hg2">${cont?b('novo','plus','Novo jogo','Escolher modo'):novo?b('rapido','plus','Já sei jogar','Torneio de 5'):b('rivais','clock','Rivais','Sinais e placar')}${b('missoes','cup','Missões',`${Object.keys(week().d).length} de 3 cumpridas`)}${b('carreira','map','Carreira',stat.car>=STAGES.length?'Completa':`Fase ${stat.car+1} de ${STAGES.length}`)}${b('hoje','cal','Hoje',d&&pzDone()?'Tudo feito':'Desafio do dia')}</div></nav>
-  <div class="tabs">${tab('licoes','cap','Escola')}${tab('stats','user','Perfil')}${tab('ach','cup','Conquistas')}${tab('regras','book','Regras')}${tab('ajustes','gear','Ajustes')}</div></div>`)}
+  <div class="tabs">${tab('licoes','cap','Escola')}${tab('clube','casa','Clube')}${tab('tesouro','bau','Coleção')}${tab('stats','user','Perfil')}${tab('ajustes','gear','Ajustes')}</div></div>`)}
 function showHome(){HOME=true;clearTimeout(timer);drawHome();$('home').classList.remove('bye');$('home').hidden=false;document.body.classList.add('home')}
 function hideHome(){if(!HOME)return;HOME=false;const h=$('home');document.body.classList.remove('home');if(RM||h.hidden){h.hidden=true;return}
   h.classList.add('bye');setTimeout(()=>{h.classList.remove('bye');if(!HOME)h.hidden=true},620)}

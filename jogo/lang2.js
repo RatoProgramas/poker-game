@@ -1062,4 +1062,52 @@ Pagar custa #.|Calling costs #.|Pagar cuesta #.
 Você ficou em #º lugar de #, depois de # mão.|You finished in place # of #, after # hand.|Quedaste en el puesto # de #, tras # mano.
 Você ficou em #º lugar de #, depois de # mãos.|You finished in place # of #, after # hands.|Quedaste en el puesto # de #, tras # manos.
 basta #|# is enough|basta #
+Clube|Club|Club
+Toques da mesa|Table gestures|Toques de la mesa
+Atalhos que quase ninguém descobre|Shortcuts few people find|Atajos que casi nadie descubre
+Jogos longos, que guardam o seu progresso.|Long games that keep your progress.|Juegos largos que guardan tu progreso.
+História completa|Story complete|Historia completa
+Da semana|This week|De la semana
+Para aprender|To learn|Para aprender
+Ganhe por eliminação|Earn per knockout|Gana por eliminación
+Três fileiras de cartas|Three rows of cards|Tres filas de cartas
+E fixar no menu inicial|And pin it to the main menu|Y fijarlo en el menú inicial
+Baralhos e versos|Decks and backs|Barajas y reversos
+Escolha o que usar|Choose what to use|Elige qué usar
+Onde você ganha e onde perde|Where you win and lose|Dónde ganas y dónde pierdes
+Consultar|Look up|Consultar
+Mãos, da mais forte à mais fraca|Hands, strongest to weakest|Manos, de la más fuerte a la más débil
+A mesa responde a mais coisas do que os botões mostram.|The table responds to more than the buttons show.|La mesa responde a más cosas de las que muestran los botones.
+Toque no pote|Tap the pot|Toca el bote
+Quem apostou quanto em cada fase.|Who bet how much at each stage.|Quién apostó cuánto en cada fase.
+Toque em um rival|Tap a rival|Toca a un rival
+Como ele está jogando, a história dele e se é seu amigo.|How they are playing, their story and whether they like you.|Cómo está jugando, su historia y si es tu amigo.
+Toque em "Sua mão" antes do flop|Tap "Your hand" before the flop|Toca "Tu mano" antes del flop
+A tabela de mãos iniciais com a sua já marcada.|The starting hands chart with yours marked.|La tabla de manos iniciales con la tuya marcada.
+Arraste suas fichas até o pote|Drag your chips to the pot|Arrastra tus fichas hasta el bote
+Para apostar sem abrir os botões.|To bet without opening the buttons.|Para apostar sin abrir los botones.
+Puxe suas cartas para cima|Pull your cards up|Tira de tus cartas hacia arriba
+Para desistir da mão.|To fold the hand.|Para retirarte de la mano.
+Toque duas vezes na mesa|Double-tap the table|Toca dos veces la mesa
+Para passar, quando é de graça.|To check, when it is free.|Para pasar, cuando es gratis.
+Segure suas cartas|Hold your cards|Mantén pulsadas tus cartas
+Para espiar, com as cartas viradas para baixo.|To peek, with cards face down.|Para espiar, con las cartas boca abajo.
+Desligado em Ajustes|Turned off in Settings|Apagado en Ajustes
+Dica: toque no pote para ver as apostas da mão|Tip: tap the pot to see this hand's bets|Consejo: toca el bote para ver las apuestas de la mano
+Dica: toque em um rival para saber como ele está jogando|Tip: tap a rival to see how they are playing|Consejo: toca a un rival para saber cómo está jugando
+Dica: toque em "Sua mão" antes do flop para ver a tabela|Tip: tap "Your hand" before the flop to see the chart|Consejo: toca "Tu mano" antes del flop para ver la tabla
+Caixa do clube: # fichas para pegar|Club cash box: # chips to collect|Caja del club: # fichas para recoger
+Só no fim de semana:|Weekend only:|Solo el fin de semana:
+Você tem um clube: decore e receba rivais|You own a club: decorate it and host rivals|Tienes un club: decóralo y recibe rivales
+Experimente a Jornada: oito mesas, uma vida|Try the Journey: eight tables, one life|Prueba la Travesía: ocho mesas, una vida
+Experimente a Volta ao mundo|Try Around the world|Prueba la Vuelta al mundo
+Experimente o Campeonato|Try the Championship|Prueba el Campeonato
+Experimente o Cabeça a prêmio|Try the Bounty tournament|Prueba Cabezas con premio
+Experimente a Aventura de cartas|Try the Card adventure|Prueba la Aventura de cartas
+Treinos rápidos: ganhe estrelas|Quick drills: earn stars|Prácticas rápidas: gana estrellas
+Crie a sua própria mesa|Create your own table|Crea tu propia mesa
+Experimente o Poker chinês|Try Chinese poker|Prueba el Póker chino
+Gastar no seu clube|Spend it at your club|Gastar en tu club
+Você tem # fichas guardadas|You have # chips saved|Tienes # fichas guardadas
+Faltam # de fama para crescer|# fame to grow|Faltan # de fama para crecer
 `;
