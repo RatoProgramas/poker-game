@@ -10,10 +10,10 @@ function greet(){if(S.hand!==1||RP||RF||HOME||S.cfg.mode==='tutorial'||S.phase==
   pop(i,pick(t),'talk happy',3400);balao(i);voice(S.p[i].who,'oi')}
 // Vozes: sílabas sem palavras, com o tom de cada personagem
 const VOZ={1:[235,1.1],2:[92,.85],3:[215,1.15],4:[118,.8],5:[195,1.1],6:[138,1],7:[262,1.15],8:[176,1.2],9:[182,.9],10:[84,.75],11:[225,1.05],12:[158,1.15],13:[98,.8]};
-function voice(w,k){const v=VOZ[w];if(!v||!k||!opt.snd||!opt.voz||!ac)return;try{const n={bet:2,fold:2,win:4,oi:4,truco:3}[k]||2,up={bet:1.06,fold:.84,win:1.13,oi:1.04,truco:1.3}[k];let t=0;
+function voice(w,k){const v=VOZ[w];if(!v||!k||!opt.snd||!opt.voz||!ac)return;try{const n={bet:2,fold:2,win:4,oi:4}[k]||2,up={bet:1.06,fold:.84,win:1.13,oi:1.04}[k];let t=0;
   for(let i=0;i<n;i++){const d=(k==='fold'?.17:.1)/v[1]+Math.random()*.04,f=v[0]*up**i*(1+Math.random()*.06),T=ac.currentTime+t,o=ac.createOscillator(),g=ac.createGain(),A=ac.createBiquadFilter(),B=ac.createBiquadFilter(),F=pick([[700,1200],[400,2000],[350,900],[550,1700]]);
     o.type='sawtooth';o.frequency.setValueAtTime(f,T);o.frequency.linearRampToValueAtTime(f*(k==='fold'?.85:1.08),T+d);A.type=B.type='bandpass';A.frequency.value=F[0]*v[1];B.frequency.value=F[1]*v[1];A.Q.value=5;B.Q.value=8;
-    g.gain.setValueAtTime(.0001,T);g.gain.linearRampToValueAtTime(k==='truco'?.5:.26,T+.02);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(A).connect(g);o.connect(B).connect(g);g.connect(master);o.start(T);o.stop(T+d+.02);t+=d+.025}}catch(e){}}
+    g.gain.setValueAtTime(.0001,T);g.gain.linearRampToValueAtTime(.26,T+.02);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(A).connect(g);o.connect(B).connect(g);g.connect(master);o.start(T);o.stop(T+d+.02);t+=d+.025}}catch(e){}}
 
 /* Comemoração de mãos raras */
 function celebrate(){const w=S.win;if(!w.show||w.cards.length!==5||isLow()||S.rule==='dois'||S.rule==='inverso'||RF)return;const v=score0(w.cards),k=cat0(v);if(k<7)return;const royal=k===8&&w.cards.some(c=>c%13===12)&&w.cards.some(c=>c%13===11);
@@ -105,3 +105,5 @@ const ACT={
  jogo(i){$('menu').close();openArc(i)},jogonovo(i){$('menu').close();openArc(i,1)},
  lang(i){setLang(i);save();view('ajustes')}
 };
+// Escolher a modalidade direto no menu Jogar
+ACT.modal=k=>{if(!VAR[k])return;cfgN().variant=k;save();const y=$('menu').scrollTop;view('novo');$('menu').scrollTop=y};

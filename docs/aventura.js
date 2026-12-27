@@ -1,21 +1,3 @@
-/* ---------- Noite de jogos: quatro provas com os mesmos amigos, um placar só ---------- */
-const NQJ=['truco','sueca','domino','poker'],NQN={truco:'Truco',sueca:'Sueca',domino:'Dominó',poker:'Poker'},NQP=[5,3,1,0],NQD={truco:'Um contra um, até 12 pontos. Vale 3.',sueca:'Em duplas, até 2 bandeiras. Vale 3 para cada um da dupla.',domino:'Em duplas, até 4 pontos. Vale 3 para cada um da dupla.',poker:'Os quatro na mesma mesa. Vale 5, 3, 1 e nada.'};
-const nqT=()=>stat.noi.t,nqN=(t,i)=>i?WHO[t.ri[i-1]].n:'Você',nqO=t=>[0,1,2,3].sort((a,b)=>t.pt[b]-t.pt[a]||(t.pk?t.pk.indexOf(a)-t.pk.indexOf(b):a-b));
-// Quem joga com quem: rival do Truco, depois um parceiro diferente em cada prova de dupla
-const nqW=t=>{const[a,b,c]=t.ri;return t.r===0?a:t.r===1?[0,a,b,c]:[0,b,c,a]};
-const nqTab=t=>`<div class="cpl cmt">${nqO(t).map((i,k)=>`<div class="${i?'':'eu'}"><span><em>${k+1}</em>${i?FACES[t.ri[i-1]]:faceOf({who:0,av:opt.av})}${nqN(t,i)}</span><span>${t.rs.map(r=>'+'+r[i]).join('  ')}</span><b>${t.pt[i]}</b></div>`).join('')}</div>`;
-V.noite=()=>{const t=nqT(),C=stat.noi,top=top1('Noite de jogos','novo');if(!t)return top+`<p>Você chama três amigos e passa a noite na mesa: Truco, Sueca, Dominó e, para fechar, Poker. O placar é um só.</p>${NQJ.map((g,i)=>`<div class="ach on vtl"><div><b>${i+1}. ${NQN[g]}</b><span>${NQD[g]}</span></div></div>`).join('')}<p class="note">No empate, vence quem foi melhor no Poker. A noite fica guardada: jogue uma prova por vez.</p><button class="go" data-m="nqcome">Chamar os amigos</button><div class="tiles"><div><b>${C.v}</b><span>${C.v===1?'noite vencida':'noites vencidas'}</span></div><div><b>${C.n}</b><span>${C.n===1?'noite jogada':'noites jogadas'}</span></div></div>`;
-  const fim=t.r>3,O=nqO(t),po=O.indexOf(0)+1,g=NQJ[t.r];return top+(fim?`<div class="end">${po===1?TROPHY:''}<h2>${po===1?'A noite é sua!':`Você terminou em ${po}º lugar`}</h2><p>${po===1?'Você ganha um baú e uma estrela.':'Quem levou a noite: '+nqN(t,O[0])+'.'}</p></div><button class="go" data-m="nqfim">${po===1?'Receber os prêmios':'Nova noite'}</button>`:`<div class="cmh"><i>${FACES[t.ri[t.r===0?0:t.r===1?1:2]]}</i><h2>Prova ${t.r+1}: ${NQN[g]}</h2><p>${t.r===0?`Contra ${nqN(t,1)}`:t.r<3?`Sua dupla: ${nqN(t,t.r+1)}`:'Todos contra todos'}</p></div><p>${NQD[g]}</p><button class="go" data-m="nqvai">${ARS.noite?'Continuar partida':armed==='noi'?'Abandonar o jogo atual e começar':'Jogar a prova'}</button>`)+`<h3>Placar</h3>${nqTab(t)}${fim?'':`<button class="item" data-m="nqsai"><b>${armed==='nqsai'?'Toque de novo para confirmar':'Encerrar esta noite'}</b></button>`}`};
-Object.assign(ACT,{nqcome(){stat.noi.t={r:0,ri:shuffle(GENTE.slice()).slice(0,3),pt:[0,0,0,0],rs:[]};delete ARS.noite;arGrava();avSalva();view('noite')},
- nqvai(i,arm){const t=nqT();if(!t||t.r>3)return;const g=NQJ[t.r];if(g==='poker')return arm('noi',()=>start({mode:'noite',who:t.ri.slice(),chips:1000,pace:4,lvl:nvl()}));$('menu').close();openEv('noite',g,nqW(t))},
- nqsai(i,arm){arm('nqsai',()=>{stat.noi.t=null;delete ARS.noite;arGrava();avSalva();view('noite')})},
- nqfim(){const t=nqT();if(!t||t.r<4)return view('noite');const g=nqO(t)[0]===0;stat.noi.n++;stat.noi.t=null;if(g){stat.noi.v++;stat.star++;unlock('noite');bauMais();avSalva();return view('bau')}avSalva();view('noite')}});
-function nqSoma(L){const t=nqT();if(!t||t.r>3)return;t.rs.push(L);L.forEach((x,i)=>t.pt[i]+=x);t.r++;avSalva()}
-function nqProva(v){const t=nqT();if(!t)return;if(t.r===0){const w=rnd(2);return nqSoma([v?3:0,v?0:3,w?3:0,w?0:3])}const p=t.r+1;nqSoma([0,1,2,3].map(i=>(i===0||i===p)===v?3:0))}
-function nqPoker(){const t=nqT();if(!t||t.r!==3)return;const c=S.p.map((p,i)=>p.chips-(i?0:.5));t.pk=[0,1,2,3].sort((a,b)=>c[b]-c[a]);nqSoma([0,1,2,3].map(i=>NQP[t.pk.indexOf(i)]));S.nqp=t.pk.indexOf(0)}
-gameOver=(f=>()=>{if(S.cfg.mode!=='noite')return f();if(!S.done){S.done=true;nqPoker();stat.g++;if(won()){stat.w++;bauPasso();confetti(60)}avSalva()}view('fim')})(gameOver);
-V.fim=(f=>i=>S.cfg.mode!=='noite'?f(i):`<div class="end">${won()?TROPHY:''}<h2>${won()?'Você ganhou a mesa!':`${(S.nqp??3)+1}º lugar na mesa`}</h2><p>${NQP[S.nqp??3]?`Mais ${pnt(NQP[S.nqp??3])} no placar da noite.`:'Sem pontos nesta prova.'}</p></div><button class="go" data-m="noite">Ver o placar</button>${go1('inicio','Menu inicial')}${resumoH()}${chart(S.ch)}`)(V.fim);
-
 /* ---------- Aventura de cartas: um duelo de combinações, oito mesas e poderes ---------- */
 const AVB=[4,10,17,24,31,34,40,52,70],AVNO=['Carta alta','Par','Dois pares','Trinca','Sequência','Flush','Full house','Quadra','Straight flush'],AVM=80,
  PW={copas:['s1','Copas em brasa','Cada carta de copas na jogada rende mais 3.'],espadas:['s0','Espadas afiadas','Cada carta de espadas na jogada rende mais 3.'],ouros:['s2','Ouros de lei','Cada carta de ouros na jogada rende mais 3.'],paus:['s3','Paus da mata','Cada carta de paus na jogada rende mais 3.'],
@@ -66,7 +48,7 @@ Object.assign(ACT,{avcome(){const g=shuffle(GENTE.slice());stat.avt.r={et:0,vida
  avvai(){const r=avR();if(!r||r.ph==='pw')return;$('menu').close();openArc('aventura')},
  avpw(k){const r=avR();if(!r||r.ph!=='pw')return;if(k==='descanso')r.vida=Math.min(r.max,r.vida+35);else if(r.of.includes(k)){r.pw.push(k);if(k==='vida'){r.max+=25;r.vida+=25}}else return;r.ph='mesa';r.of=null;beep('ach');avSalva();view('aventura')},
  avsai(i,arm){arm('avsai',()=>{stat.avt.r=null;delete ARS.aventura;arGrava();avSalva();view('aventura')})}});
-ACH.push(['noite','Rei da noite','Vença uma noite de jogos'],['lenda','Lenda das cartas','Complete a aventura de cartas']);vAc.noite='2xluai';vAc.lenda='3mraio';
-Object.assign(vIt,{noite:'xluai',aventura:'mraio'});
-V.novo=(f=>i=>{const h=f(i),t=nqT(),r=avR();return h.replace(/(<button class="item[^>]*data-m="jornada".*?<\/button>)/,x=>go1('noite','Noite de jogos',t?t.r>3?'Veja quem venceu':`Prova ${t.r+1} de 4`:'Quatro jogos, um placar')+go1('aventura','Aventura de cartas',r?`Mesa ${r.et+1} de ${JN}`:'Duelos com poderes')+x)})(V.novo);
-JGL.push(['noite','','Noite de jogos','truco sueca domino poker amigos campeonato'],['aventura','','Aventura de cartas','poderes duelo chefe barao']);
+ACH.push(['lenda','Lenda das cartas','Complete a aventura de cartas']);vAc.lenda='3mraio';
+Object.assign(vIt,{aventura:'mraio'});
+V.novo=(f=>i=>{const h=f(i),r=avR();return h.replace(/(<button class="item[^>]*data-m="jornada".*?<\/button>)/,x=>go1('aventura','Aventura de cartas',r?`Mesa ${r.et+1} de ${JN}`:'Duelos com poderes')+x)})(V.novo);
+JGL.push(['aventura','','Aventura de cartas','poderes duelo chefe barao']);

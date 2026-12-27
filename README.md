@@ -1,6 +1,6 @@
 # Mesa de poker
 
-Jogo de cartas para celular. Instala pelo navegador, funciona sem internet e se atualiza sozinho.
+Jogo de poker para celular. Instala pelo navegador, funciona sem internet e se atualiza sozinho.
 
 - `jogo/`: o jogo.
 - `app/`: ícone, instalação e atualização automática.
@@ -12,11 +12,10 @@ Para lançar uma atualização: mude `jogo/` ou `app/`, rode `python3 montar.py`
 
 - `gestos.js`: gestos, cacoetes, trajes dos rivais e corpo do avatar.
 - `poker2.js`: Pineapple, Razz, Badugi, cabeça a prêmio, apostas paralelas e poker chinês.
-- `jogos6.js`: Pontinho e Rouba-monte.
-- `longo.js`: mestre dos jogos, modo lenda, clube, retrospectiva e leitor de tela.
-- `lobby.js`: o menu inicial de cada jogo, trocado arrastando a tela para o lado.
-- `mesas.js`: o que aparece em cada menu (objetos, cartas, letreiro, falas e movimento). `lugares.js`: cenários dos jogos que dividiam lugar.
-- `letras.css`: a letra de cada letreiro. Fontes livres reduzidas às letras dos nomes: Ultra e Luckiest Guy (Apache 2.0); Sancreek, Berkshire Swash, Rammetto One, Spicy Rice, Kaushan Script, Shrikhand, Pacifico, Yeseva One, Lobster, Bowlby One, Oleo Script, Goblin One, New Rocker, Rye, Limelight, Chonburi, Black Ops One, Abril Fatface, Playfair Display SC, Cinzel Decorative, Creepster, Titan One, Germania One, Alfa Slab One e Lilita One (SIL Open Font License 1.1, https://openfontlicense.org).
+- `hud.js` e `hud.css`: painel da mesa (posições, fase da mão, força, potes, contas da aposta) e disposição dos rivais.
+- `duelo.js`: base das mesas a dois, usada pelo Poker chinês e pela Aventura de cartas.
+- `longo.js`: mestre do poker, modo lenda, clube, retrospectiva e leitor de tela.
+- `inicio.css`: o menu inicial. O letreiro usa a fonte livre Ultra (Apache 2.0), reduzida às letras do nome.
 
 ## Personagens e cartas
 
@@ -24,6 +23,7 @@ Tudo é desenhado em facetas: só linhas retas, metade clara e metade escura, ol
 
 ## Versões guardadas
 
+- `backup-todos-os-jogos-2026-12`: com Truco, Buraco, paciências e todos os outros jogos.
 - `backup-antes-17-2026-12`: antes dos gestos, trajes, jogos novos, clube e modo lenda.
 - `backup-antes-lobbies-2026-12`: antes de cada jogo ter o seu menu inicial.
 - `backup-lobbies-1-2026-12`: primeira versão dos menus de cada jogo, mais simples.

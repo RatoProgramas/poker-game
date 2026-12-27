@@ -30,7 +30,7 @@ function confetti(n){if(RM||document.hidden)return;const W=$('app').clientWidth,
 function pop(i,t,cls,ms){if(!i||!$('p'+i))return;const e=document.createElement('div');e.className=cls;e.textContent=t;const f=$('p'+i).querySelector('.face');f.querySelector('.'+cls.split(' ')[0])?.remove();f.append(e);setTimeout(()=>e.remove(),ms)}
 const bubble=(i,t)=>{react(i,t);narrAct(i,t);pop(i,t[0].toUpperCase()+t.slice(1),'bub '+(t==='all-in'?'all':t==='aumentou'||t==='apostou'?'up':t==='desistiu'?'no':''),1300)};
 // a fala fica no topo, sobre o título: não tapa rostos, pote nem cartas
-function balao(i){const t=$('p'+i)?.querySelector('.talk'),h=document.querySelector('#app header');if(!t||!h)return;t.insertAdjacentHTML('afterbegin',faceOf(S.p[i]));h.querySelectorAll('.talk').forEach(x=>x.remove());h.append(t)}
+function balao(i){const t=$('p'+i)?.querySelector('.talk'),h=S.phase!=='end'&&innerHeight>=760&&innerWidth<innerHeight?$('mid'):document.querySelector('#app header');if(!t||!h)return;t.insertAdjacentHTML('afterbegin',faceOf(S.p[i]));document.querySelectorAll('#mid .talk,#app header .talk').forEach(x=>x.remove());h.append(t)}
 const talk=(i,k)=>{mood(i,'fala',1500);const o=SAY[S.p[i].who]?.[k];pop(i,pick(o&&Math.random()<.6?o:SAY[k]),'talk '+(k==='lose'?'sad':'happy'),3200);balao(i)};
 function toast(t){const e=$('toast');e.textContent=t;e.className='';void e.offsetWidth;e.className='on';clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',3200)}
 function build(){const n=S.p.length-1;$('seats').style.setProperty('--n',n);$('seats').className='n'+n;
@@ -60,21 +60,21 @@ function headText(){const c=S.cfg,l=`Blinds <b>${S.sb}/${S.bb}</b><br>`;
   if(S.field){const n=S.field.length+S.p.filter(p=>p.chips>0||p.total>0).length;return l+(S.field.length?`Restam ${n} de ${S.total}`:'Mesa final')}
   const left=c.pace-(S.hand-1)%c.pace;return l+(S.hand>c.pace*(LV.length-1)?'No máximo':left===1?'Sobem na próxima':`Sobem em ${left} mãos`)}
 function render(){
-  const end=S.phase==='end',me=S.p[0],W=end?S.win:null,hits=W&&W.cards.length?W.cards:null,stu=isStud(),D=stu?'':'<span class="d" title="Dealer">D</span>',N=S.p.length,om=!stu&&holes()>2,hq=holes();
+  const end=S.phase==='end',me=S.p[0],W=end?S.win:null,hits=W&&W.cards.length?W.cards:null,stu=isStud(),N=S.p.length,om=!stu&&holes()>2,hq=holes();
   const key=S.p.map(p=>p.who+p.n+(p.av||'')).join();if($('seats')._k!==key){$('seats')._k=key;build()}
-  set($('info'),headText());
+  set($('info'),headText());hudTopo();document.body.dataset.ms=stu||N<4?'reta':'arco';
   const wait=end?950:0,HD=me.out?'':me.cards;
   set($('hA'),AV(opt.av)||FACES[0]);set($('hL'),'Suas fichas');
   const DR=drama(),odv=S.reveal&&!end&&!RP&&!stu?chances():null;$('table').classList.toggle('drama',DR);
   for(let i=1;i<N;i++){const p=S.p[i],e=$('p'+i),op=S.reveal&&!p.folded&&!p.out&&p.cards.length>0,q=x=>e.querySelector(x),win=W&&W.ids.includes(i);
-    e.className=`seat ${S.turn===i?'turn':''} ${p.out||p.folded?'off':''} ${op?'open':''} ${om?'four':''} ${ally(i)?'ally':''} ${S.tell===i&&!end?'tl-'+TELL[p.who]?.[0]:''} ${win?'won happy':W&&W.show&&op?'sad':''}`;
+    e.className=`seat ${!p.out&&!p.folded&&p.chips&&p.chips<S.bb*10?'curto ':''}${S.turn===i?'turn':''} ${p.out||p.folded?'off':''} ${op?'open':''} ${om?'four':''} ${ally(i)?'ally':''} ${S.tell===i&&!end?'tl-'+TELL[p.who]?.[0]:''} ${win?'won happy':W&&W.show&&op?'sad':''}`;
     const dl=((i-S.dealer+N)%N||N)*60+200,m=q('.mini');
     set(m,p.out||p.folded||stu?'':op?p.cards.map((c,k)=>card(c,'flip',`--dl:${k*120}ms`)).join(''):[...Array(hq).keys()].map(k=>S.rule==='espia'&&!k&&p.cards.length?card(p.cards[0]):`<div class="c back in" data-h="${S.id}-${S.hand}" style="--dl:${dl+k*150}ms"></div>`).join(''));
     if(op&&!stu)[...m.children].forEach((x,k)=>x.classList.toggle('hit',!!hits&&hits.includes(p.cards[k])));
-    set(q('.dl'),S.dealer===i?D:'');set(q('.od'),odv&&odv[i]!=null?`<b data-k="${S.board.length}">${odv[i]}%</b>`:'');
+    set(q('.dl'),p.out?'':hTag(i));set(q('.od'),odv&&odv[i]!=null?`<b data-k="${S.board.length}">${odv[i]}%</b>`:'');
     const st=q('.plate span');if(p.out){st.textContent='fora';st._v=undefined}else num(st,p.chips,wait);
-    set(q('.say'),p.bet?stack(p.bet,3)+(p.say==='all-in'?'All-in ':'')+fmt(p.bet):p.out||!p.say?'':p.say[0]==='+'?`<span class="plus">${esc(p.say)}</span>`:`<span class="t">${esc(p.say)}</span>`)}
-  const P=end?S.lastPot:pot();num($('potN'),P);set($('potS'),stack(P,5,3));
+    set(q('.say'),p.bet?stack(p.bet,3)+(p.say==='all-in'?'All-in ':'')+fmt(p.bet):p.out?'':p.say?.[0]==='+'?`<span class="plus">${esc(p.say)}</span>`:op&&W&&W.show?`<span class="t mao">${hCurta(p.cards)}</span>`:!p.say?'':`<span class="t">${esc(p.say)}</span>`)}
+  const P=end?S.lastPot:pot();num($('potN'),P);set($('potS'),stack(P,6,3));set($('potL'),hudLados());set($('fase'),hudFase());
   const B=$('board'),hk=S.id+'|'+S.hand;
   B.className=stu?'stud':isDraw()?'draw':'';if(isDraw()){B._h='';set(B,trocaB());shown=[]}else if(stu){B._h='';set(B,studBoard(hits))}
   else if(B._h!==hk||B._n!==S.board.length){const nn=S.board.slice(B._h===hk?B._n:0);if(nn.length)narr((nn.length>3||RP?'':nt().f[S.board.length-3])+nn.map(ncard).join(', '));if(B._h!==hk)shown=[];B._h=hk;B._n=S.board.length;let n=0;
@@ -82,14 +82,14 @@ function render(){
       const nw=!shown.includes(c);return card(c,nw?DR&&i>2?'slow':'new':'',nw?`--dl:${DR&&i>2?0:120+n++*130}ms`:'')}).join('');shown=[...S.board]}
   if(!stu&&!isDraw())S.board.forEach((c,i)=>{B.children[i].classList.toggle('hit',!!hits&&hits.includes(c));B.children[i].classList.toggle('dim',!!hits&&!hits.includes(c))});
   const t=S.turn;
-  set($('msg'),end?winText():RP?'':t===0?'<em>Sua vez</em>':t>=0?`<span class="dots">${esc(nm(t))} está pensando</span>`:'');
+  if(end)$('mid').querySelector('.talk')?.remove();set($('msg'),end?winText():'');
   const ck=hk+me.cards;
   if($('hc')._k!==ck){$('hc')._k=ck;const old=$('hc')._s===hk?$('hc')._c:[];$('hc')._s=hk;$('hc')._c=me.cards.slice();$('hc').innerHTML=me.cards.map((c,i)=>`<span class="${stu&&i>1&&i<6?'up':''}">${card(c,old.includes(c)?'':'new',`--dl:${old.length?120:300+i*150}ms`)}<i class="cv"></i></span>`).join('')}
   me.cards.forEach((c,i)=>$('hc').children[i].firstChild.classList.toggle('hit',!!hits&&hits.includes(c)));
   $('hc').className=(me.folded?'gone':'')+(om?' four':'')+(isDraw()&&!isBad()?' five':'')+(stu?' stud':'')+(hid()?' esp':'');$('hero').className=t===0?'mine':'';
-  num($('hN'),me.chips,wait);set($('hT'),me.bet||!me.say?'':me.say[0]==='+'?`<span class="plus">${esc(me.say)}</span>`:esc(me.say));
-  set($('hb'),me.bet?stack(me.bet,3)+fmt(me.bet):'');set($('hD'),S.dealer===0?D:'');
-  let info='';if(HD.length&&hid()&&$('hc').dataset.ver!=='1')info='<span>Segure as cartas para espiar</span>';else if(HD.length)info=`Sua mão<b>${describe(hand(me.cards,S.board))}</b>${(opt.hint&&!S.cfg.lenda||S.cfg.mode==='treinom')&&!RP&&!me.folded&&!end&&live().length>1&&!odv?`<span>Chance: ${Math.round(heroOdds()*100)}%</span>`:odv&&odv[0]!=null?`<span class="od0" data-k="${S.board.length}">Chance: ${odv[0]}%</span>`:''}`;
+  num($('hN'),me.chips,wait);set($('hP'),me.out||!S.bb?'':`${hBB(me.chips)}${hLug()?`<i>${hLug()}</i>`:''}`);set($('hT'),me.bet||!me.say?'':me.say[0]==='+'?`<span class="plus">${esc(me.say)}</span>`:esc(me.say));
+  set($('hb'),me.bet?stack(me.bet,3)+fmt(me.bet):'');set($('hD'),hTag(0));
+  let info='';if(HD.length&&hid()&&$('hc').dataset.ver!=='1')info='<span>Segure as cartas para espiar</span>';else if(HD.length)info=`${!end&&hudProj()||'Sua mão'}<b>${describe(hand(me.cards,S.board))}</b>${hudForca()}${(opt.hint&&!S.cfg.lenda||S.cfg.mode==='treinom')&&!RP&&!me.folded&&!end&&live().length>1&&!odv?`<span>Chance: ${Math.round(heroOdds()*100)}%</span>`:odv&&odv[0]!=null?`<span class="od0" data-k="${S.board.length}">Chance: ${odv[0]}%</span>`:''}`;
   set($('h2'),info);$('prof').hidden=!(t===0&&!RP&&!daily()&&S.cfg.mode!=='tutorial'&&!aoVivo());controls();motion()}
 
 // Stud: as cartas de cada rival ficam na mesa, as abertas embaixo
@@ -122,19 +122,19 @@ function controls(){
   
   if(S.turn!==0){raising=false;
     if(me.folded||me.out)return set(c,un+tp+(btn('skip','Pular para o fim da mão','')));
-    if(S.reveal||S.phase!=='bet'||!me.chips||T||S.turn<-1||!needsLater())return set(c,un+tp+`<p id="wait">${S.reveal?'Cartas na mesa':'Aguarde sua vez'}</p>`);
+    if(S.reveal||S.phase!=='bet'||!me.chips||T||S.turn<-1||!needsLater())return set(c,un+tp+(S.turn>0?hudVez():`<p id="wait">${S.reveal?'Cartas na mesa':'Aguarde sua vez'}</p>`));
     const call=legal(0).call,on=k=>pre&&pre.k===k?'aria-pressed="true"':'aria-pressed="false"';
-    return set(c,tp+`<div class="row pre2"><button data-w="fold" ${on('fold')}>${call?'Desistir':'Passar ou desistir'}</button><button data-w="call" ${on('call')}>${call?'Pagar '+fmt(call):'Passar'}</button><button data-w="any" ${on('any')}>Pagar qualquer</button></div>`)}
+    return set(c,(tp||hudVez())+`<div class="row pre2"><button data-w="fold" ${on('fold')}>${call?'Desistir':'Passar ou desistir'}</button><button data-w="call" ${on('call')}>${call?'Pagar '+fmt(call):'Passar'}</button><button data-w="any" ${on('any')}>Pagar qualquer</button></div>`)}
   if(aoVivo()&&!raising){const k=S.id+'|'+S.hand+'|'+S.board.length+'|'+S.cur;if(adv.k!==k)setAdv(advice().t)}
   const L=legal(0),main=L.call?`Pagar<small>${fmt(L.call)}${L.call===me.chips?' (all-in)':''}</small>`:'Passar',verb=S.cur?'Aumentar':'Apostar';
   const st=T?TUT[Math.min(S.step||0,3)]:null,off=a=>st&&st.a!==a?'disabled':'',ak=S.id+'|'+S.hand+'|'+S.board.length+'|'+S.cur,head=st?`<p class="tip">${st.t}</p>`:adv.k===ak?`<p class="tip">${adv.t}</p>`:'';
-  const rq=!T&&opt.rap&&L.can?[['½ pote',vPote(.5)],['Pote',vPote(1)],[L.max===L.all?'All-in':'Máximo',L.max]].filter(([,v],i,A)=>v>L.min&&(i===2||v<L.max)&&(!i||v>A[i-1][1])):[],rap=rq.length>1?`<div class="row rap">${rq.map(([n,v])=>`<button data-r2="${v}"><span>${n}</span> <b>${fmt(v)}</b></button>`).join('')}</div>`:'';
-  if(!raising)return set(c,un+head+(head?'':rap)+`<div class="row"><button class="big" data-a="fold" ${off('fold')}>Desistir</button><button class="big call" data-a="call" ${off('call')}>${main}</button><button class="big go" data-a="open" ${L.can?off('raise'):'disabled'}>${L.can&&L.min===L.all?'All-in':verb}</button></div>`);
+  const rq=!T&&opt.rap&&L.can?[!S.board.length&&S.cur<=S.bb&&!isStud()&&!isDraw()?['3 BB',S.bb*3]:['½ pote',vPote(.5)],['Pote',vPote(1)],[L.max===L.all?'All-in':'Máximo',L.max]].filter(([,v],i,A)=>v>L.min&&(i===2||v<L.max)&&(!i||v>A[i-1][1])):[],rap=rq.length>1?`<div class="row rap">${rq.map(([n,v])=>`<button data-r2="${v}"><span>${n}</span> <b>${fmt(v)}</b></button>`).join('')}</div>`:'';
+  if(!raising)return set(c,un+(head||hudVez()+rap)+`<div class="row jog${L.call?'':' livre'}"><button class="big" data-a="fold" ${off('fold')}>Desistir</button><button class="big call" data-a="call" ${off('call')}>${main}</button><button class="big go" data-a="open" ${L.can?off('raise'):'disabled'}>${L.can&&L.min===L.all?'All-in':verb}</button></div>`);
   raiseTo=Math.max(L.min,Math.min(L.max,raiseTo));
-  set(c,`<div class="row pre"><button data-p="min">Mínimo</button><button data-p=".5">½ pote</button><button data-p="1">Pote</button><button data-p="max">${L.max===L.all?'All-in':'Máximo'}</button></div>
+  set(c,`<p class="vez val"><b id="rv"></b><span id="rw"></span></p><div class="row pre"><button data-p="min">Mínimo</button><button data-p=".5">½ pote</button><button data-p="1">Pote</button><button data-p="max">${L.max===L.all?'All-in':'Máximo'}</button></div>
   <div class="row"><button class="sq" data-a="less" aria-label="Diminuir">−</button><input type="range" id="rng" aria-label="Valor da aposta" min="${L.min}" max="${L.max}" step="1"><button class="sq" data-a="more" aria-label="Aumentar valor">+</button></div>
   <div class="row"><button class="big" data-a="back">Voltar</button><button class="big go" style="flex:2" data-a="raise" id="rb"></button></div>`);
-  $('rng').value=raiseTo;$('rng').style.setProperty('--f',(L.max>L.min?(raiseTo-L.min)/(L.max-L.min)*100:100)+'%');$('rb').innerHTML=(raiseTo===L.all?'All-in':`${verb} ${S.cur?'para':''}`)+`<small>${fmt(raiseTo)}</small>`}
+  $('rng').value=raiseTo;$('rv').textContent=fmt(raiseTo);$('rw').textContent=`${hBB(raiseTo)} · ${Math.round((raiseTo-me.bet)/Math.max(1,pot())*100)}% do pote`;$('rng').style.setProperty('--f',(L.max>L.min?(raiseTo-L.min)/(L.max-L.min)*100:100)+'%');$('rb').innerHTML=(raiseTo===L.all?'All-in':`${verb} ${S.cur?'para':''}`)+`<small>${fmt(raiseTo)}</small>`}
 const vPote=q=>{const L=legal(0);return Math.max(L.min,Math.min(L.max,Math.round((S.cur+q*(pot()+L.call))/5)*5))};
 const needsLater=()=>{const p=S.p[0];return !p.acted||p.bet<S.cur};
 const over=()=>{const m=S.cfg.mode,me=S.p[0].chips>0,al=S.p.filter(p=>p.chips>0).length;if(m==='livre'||m==='refazer'||m==='treinom')return false;if(m==='cash')return!me;if(m==='sobrev')return!me;if(m==='pronto')return!!S.dzf;if(m==='relamp')return!me||al===1||S.rest<=0;
@@ -194,8 +194,9 @@ function heroAct(type,to){
 function go(a){const i=S.turn,t=act(...a);if(a[2])S.weak=i;if(i)setTell(i,a[2]);if(i)voice(S.p[i].who,t==='desistiu'?'fold':t==='passou'?'':'bet');S.last={i,t,n:(S.last?.n||0)+1};bubble(i,t);sayS(t);next()}
 
 /* Fim de mão: estatísticas, histórico, conquistas e falas */
-const ACH=[['prim','Primeira vitória','Ganhe uma mão'],['blefe','Cara de pau','Ganhe blefando, sem mostrar'],['72','Lixo de luxo','Ganhe no confronto com 7 e 2'],['full','Casa cheia','Ganhe com full house'],['quad','Quatro iguais','Ganhe com quadra'],['sf','Raridade','Ganhe com straight flush'],['rf','Realeza','Ganhe com royal flush'],['allin','Tudo ou nada','Ganhe um all-in no confronto'],['volta','Volta por cima','Ganhe com menos de 5 blinds'],['ko','Eliminador','Tire alguém do torneio'],['torn','Campeão','Vença um torneio'],['car','Lenda','Vença a Grande final'],['cem','Frequentador','Jogue 100 mãos'],['tres','Poliglota','Ganhe uma mão em cada modalidade'],['boss','Caça-chefes','Vença um duelo contra um chefe'],['multi','Dono do salão','Vença o torneio de 20 jogadores'],['trei','Bom aluno','Acerte 10 treinos seguidos'],['mundo','A Dama do Baralho','Termine a segunda temporada da carreira'],['sob','Casca-grossa','Elimine 10 rivais na Sobrevivência'],['quebra','Cabeça fria','Acerte 5 quebra-cabeças seguidos'],['escola','Formatura','Complete todas as lições'],['truco','Truco, ladrão!','Vença uma partida de Truco'],['leitor','Leitor de gente','Descubra o sinal de 3 rivais'],['cash','Alta roda','Junte 40.000 fichas no cash game'],['quarenta','Quarenta!','Cante 40 no Tute'],['lelo','Lá e lô','Bata no Dominó com uma pedra que serve nas duas pontas'],['general','General!','Tire cinco dados iguais'],['calma','Paciência de santo','Termine Spider, FreeCell e Pirâmide'],['trof','Dono do sábado','Vença um evento de fim de semana'],['parc','Parceria','Vença no Truco em duplas'],['bati','Bati!','Vença uma partida de Cacheta'],['limpa','Canastra limpa','Vença uma partida de Buraco'],['escopa','Vassourinha','Faça 3 escopas em uma partida'],['pac','Paciência de sobra','Termine uma paciência'],['tranca','Trancou','Vença uma partida de Tranca'],['amigo','Bom de papo','Faça amizade com 3 rivais'],['revan','Mão lavada','Ganhe na revanche uma mão que você perdeu'],['relam','Dedo no gatilho','Vença uma Mesa relâmpago'],['bandeira','Bandeira','Vença uma partida de Sueca'],['lua','Acertou a lua','Faça os 26 pontos em uma mão de Copas'],['mestre','Mestre','Chegue ao nível Mestre'],['estrada','Pé na estrada','Complete uma jornada'],['passap','Passaporte cheio','Vença as doze cidades'],['tempo','Campeão da temporada','Vença um campeonato de cartas'],['aposta','Aposta de honra','Vença um rival da semana'],['aco','Nervos de aço','Junte 20 estrelas nos desafios prontos'],['mes','Presença','Jogue em 20 dias do mesmo mês']];
-function unlock(k){if(stat.ach[k])return;stat.ach[k]=1;const a=ACH.find(x=>x[0]===k);toast('Conquista: '+a[1]);setTimeout(()=>beep('ach'),500)}
+const ACH=[['prim','Primeira vitória','Ganhe uma mão'],['blefe','Cara de pau','Ganhe blefando, sem mostrar'],['72','Lixo de luxo','Ganhe no confronto com 7 e 2'],['full','Casa cheia','Ganhe com full house'],['quad','Quatro iguais','Ganhe com quadra'],['sf','Raridade','Ganhe com straight flush'],['rf','Realeza','Ganhe com royal flush'],['allin','Tudo ou nada','Ganhe um all-in no confronto'],['volta','Volta por cima','Ganhe com menos de 5 blinds'],['ko','Eliminador','Tire alguém do torneio'],['torn','Campeão','Vença um torneio'],['car','Lenda','Vença a Grande final'],['cem','Frequentador','Jogue 100 mãos'],['tres','Poliglota','Ganhe uma mão em cada modalidade'],['boss','Caça-chefes','Vença um duelo contra um chefe'],['multi','Dono do salão','Vença o torneio de 20 jogadores'],['trei','Bom aluno','Acerte 10 treinos seguidos'],['mundo','A Dama do Baralho','Termine a segunda temporada da carreira'],['sob','Casca-grossa','Elimine 10 rivais na Sobrevivência'],['quebra','Cabeça fria','Acerte 5 quebra-cabeças seguidos'],['escola','Formatura','Complete todas as lições'],['leitor','Leitor de gente','Descubra o sinal de 3 rivais'],['cash','Alta roda','Junte 40.000 fichas no cash game'],['trof','Dono do sábado','Vença um evento de fim de semana'],['amigo','Bom de papo','Faça amizade com 3 rivais'],['revan','Mão lavada','Ganhe na revanche uma mão que você perdeu'],['relam','Dedo no gatilho','Vença uma Mesa relâmpago'],['mestre','Mestre','Chegue ao nível Mestre'],['estrada','Pé na estrada','Complete uma jornada'],['passap','Passaporte cheio','Vença as doze cidades'],['tempo','Campeão da temporada','Vença um campeonato'],['aposta','Aposta de honra','Vença um rival da semana'],['aco','Nervos de aço','Junte 20 estrelas nos desafios prontos'],['mes','Presença','Jogue em 20 dias do mesmo mês']];
+const achN=()=>ACH.filter(a=>stat.ach[a[0]]).length;
+function unlock(k){if(stat.ach[k])return;const a=ACH.find(x=>x[0]===k);if(!a)return;stat.ach[k]=1;toast('Conquista: '+a[1]);setTimeout(()=>beep('ach'),500)}
 function onEnd(){if(S.counted===S.hand)return;S.counted=S.hand;const me=S.p[0],w=S.win,won=w.ids.includes(0),amt=won?w.amt[w.ids.indexOf(0)]:0;
   if(S.cfg.mode==='tutorial'||S.cfg.mode==='treinom'||RF){speak();return save()}const cu=!!S.rule;rivEnd();leFim();amFim();semFim();if(!cu)estEnd();(S.ch??=[]).push(me.chips);
   if(me.cards.length){stat.h++;stat.ts=Date.now();track('mao');

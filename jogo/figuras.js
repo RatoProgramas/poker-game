@@ -2,18 +2,18 @@
 const FQ=['J','Q','K'],FS=['espadas','copas','ouros','paus'],FT=['Valete','Dama','Rei'];
 // Ordem da tela: por naipe, do valete ao rei. id = valor (9 a 11) e naipe
 const FIGS={
- '90':['Nicolau, o sentinela','Guarda o portão do castelo desde menino, com uma alabarda maior do que ele. Dizem que nunca dormiu em serviço. Ele jura que só fecha os olhos para escutar melhor.','truco',3,'Vença 3 partidas de Truco'],
+ '90':['Nicolau, o sentinela','Guarda o portão do castelo desde menino, com uma alabarda maior do que ele. Dizem que nunca dormiu em serviço. Ele jura que só fecha os olhos para escutar melhor.','duelo',3,'Vença 3 partidas de um contra um'],
  '100':['Íris, a do leque','Fala pouco e abana muito. Cada movimento do leque quer dizer uma coisa, e só a irmã dela conhece o código. Já ganhou uma guerra sem levantar da cadeira.','blefe',3,'Ganhe 3 mãos blefando, sem mostrar as cartas'],
  '110':['Aldo, o calado','Fez a própria espada, que nunca saiu da bainha. Resolve tudo com um olhar comprido e uma pergunta curta. À noite, joga paciência e perde de propósito.','conf',10,'Ganhe 10 mãos mostrando as cartas'],
- '91':['Theo, o carteiro','Entrega cartas de amor em três reinos. Lê todas antes, corrige a ortografia e chora nas melhores. Nunca escreveu a dele.','vaza',3,'Vença 3 partidas de Copas, Sueca, Bisca ou Tute'],
+ '91':['Theo, o carteiro','Entrega cartas de amor em três reinos. Lê todas antes, corrige a ortografia e chora nas melhores. Nunca escreveu a dele.','outra',3,'Ganhe 3 mãos fora do Hold\'em'],
  '101':['Rosália, a do roseiral','Plantou uma roseira no dia em que virou rainha. Quando alguém mente perto dela, uma pétala cai. O jardim anda bem careca.','naipe',5,'Ganhe 5 mãos com uma carta de copas na mão'],
  '111':['Ruivo, o coração','Prometeu um banquete se ganhasse uma aposta e outro se perdesse. O povo adorou. O tesoureiro, nem tanto.','pote',1,'Ganhe um pote de 40 blinds ou mais'],
  '92':['Tico, o malabarista','Aprendeu a fazer malabarismo com moedas para ninguém contar quantas ele tinha. Hoje ele também não sabe.','seq',3,'Ganhe 3 mãos com sequência ou jogo melhor'],
- '102':['Samira, a do cálice','Brinda antes de cada decisão importante. O cálice só tem suco de uva, mas ela não conta para ninguém.','buraco',2,'Vença 2 partidas de Buraco, Tranca ou Canastra'],
+ '102':['Samira, a do cálice','Brinda antes de cada decisão importante. O cálice só tem suco de uva, mas ela não conta para ninguém.','full',2,'Ganhe 2 mãos com full house ou jogo melhor'],
  '112':['Omar, o navegador','Mandou fazer um globo com todos os lugares que visitou. Sobrou um pedaço em branco, e é para lá que ele vai na semana que vem. Diz isso há vinte anos.','ko',5,'Tire 5 rivais da mesa'],
- '93':['Gil, o arqueiro','Acertou uma maçã a cem passos. Estava mirando em uma pera. Desde então, só conta a primeira metade da história.','pedra',3,'Vença 3 partidas de Dominó ou General'],
- '103':['Clara, a da sorte','Encontrou um trevo de quatro folhas e plantou no quintal. Agora são mil. Dá um para cada visita, com a recomendação de não acreditar demais.','paci',3,'Termine 3 paciências'],
- '113':['Olavo Barbas, o jardineiro','Governa descalço. O cetro é um galho que nunca parou de brotar, e a coroa precisa ser regada às terças.','cacheta',3,'Vença 3 partidas de Cacheta, Pife ou Gin']};
+ '93':['Gil, o arqueiro','Acertou uma maçã a cem passos. Estava mirando em uma pera. Desde então, só conta a primeira metade da história.','flush',3,'Ganhe 3 mãos com flush'],
+ '103':['Clara, a da sorte','Encontrou um trevo de quatro folhas e plantou no quintal. Agora são mil. Dá um para cada visita, com a recomendação de não acreditar demais.','curto',3,'Ganhe 3 mãos começando com menos de 10 blinds'],
+ '113':['Olavo Barbas, o jardineiro','Governa descalço. O cetro é um galho que nunca parou de brotar, e a coroa precisa ser regada às terças.','dois',3,'Ganhe 3 mãos com dois pares']};
 const FN=3,fid=(v,s)=>''+v+s,fOk=id=>(stat.fig?.v[id]||0)>=FN||(stat.fig?.c[id]||0)>=FIGS[id][3],fTot=()=>Object.keys(FIGS).filter(fOk).length;
 function figBri(v,s){return v<12&&opt.bri&&stat?.fig&&fOk(fid(v,s))?' bri':''}
 const fNova=id=>{toast('Carta brilhante: '+FIGS[id][0]);setTimeout(()=>beep('ach'),450)};
@@ -22,11 +22,10 @@ function fEv(k,n=1){for(const id in FIGS){const f=FIGS[id];if(f[2]!==k||(stat.fi
 const ehF=c=>typeof c==='number'&&c>=0&&c<104&&c%13>8&&c%13<12,fDe=c=>fid(c%13,(c%52)/13|0);
 onEnd=(f=>()=>{const n=S.counted!==S.hand;f();if(!n||RF||['tutorial','treinom'].includes(S.cfg.mode))return;const me=S.p[0],w=S.win;if(!me.cards.length||!w.ids.includes(0))return;
   [...new Set(me.cards.filter(ehF).map(fDe))].forEach(id=>fGanha(id));if(me.cards.some(c=>c/13>=1&&c/13<2))fEv('naipe');if(!w.show&&S.hBluff)fEv('blefe');if(S.lastPot>=S.bb*40)fEv('pote');
-  if(w.show){fEv('conf');if(!S.rule&&cat(hand(me.cards,S.board))>3)fEv('seq')}const k=S.p.filter((p,i)=>i&&!p.out&&p.chips<=0).length;if(k&&!['livre','cash'].includes(S.cfg.mode))fEv('ko',k);save();accSave()})(onEnd);
-const FEV={truco:'truco',truco4:'truco',copas:'vaza',sueca:'vaza',bisca:'vaza',tute:'vaza',buraco:'buraco',buraco4:'buraco',tranca:'buraco',tranca2:'buraco',canastra:'buraco',canastra4:'buraco',domino:'pedra',general:'pedra',cacheta:'cacheta',cacheta2:'cacheta',pife:'cacheta',gin:'cacheta',pac:'paci',spider:'paci',freecell:'paci',piramide:'paci',yukon:'paci',tripeaks:'paci'},SOLO=['pac','spider','freecell','piramide','yukon','tripeaks'];
-// Nos outros jogos, cada vitória conta para duas figuras que passaram pela sua mão
-arDraw=(f=>()=>{const o=AR,h=o?.h?.[0];if(Array.isArray(h)&&!['domino','general'].includes(o.k)&&!SOLO.includes(o.k))for(const c of h)if(ehF(c)){const i=fDe(c);(o.fg??=[]).includes(i)||o.fg.push(i)}f()})(arDraw);
-fimJogo=(f=>(o,v)=>{const p=o.figF;f(o,v);if(!v||p)return;o.figF=1;const L=SOLO.includes(o.k)?Object.keys(FIGS):o.fg||[];shuffle(L.slice()).slice(0,2).forEach(i=>fGanha(i));if(FEV[o.k])fEv(FEV[o.k]);save();accSave()})(fimJogo);
+  if(w.show){fEv('conf');if(!S.rule&&!isLow()){const q=cat(hand(me.cards,S.board));if(q>3)fEv('seq');if(q===2)fEv('dois');if(q===5)fEv('flush');if(q>5)fEv('full')}}if(vr()!=='holdem')fEv('outra');if(me.c0<S.bb*10)fEv('curto');if(S.p.length===2&&S.p[1].chips<=0)fEv('duelo');const k=S.p.filter((p,i)=>i&&!p.out&&p.chips<=0).length;if(k&&!['livre','cash'].includes(S.cfg.mode))fEv('ko',k);save();accSave()})(onEnd);
+// No Poker chinês, cada vitória conta para duas figuras que passaram pela sua mão
+arDraw=(f=>()=>{const o=AR,h=o?.h?.[0];if(Array.isArray(h))for(const c of h)if(ehF(c)){const i=fDe(c);(o.fg??=[]).includes(i)||o.fg.push(i)}f()})(arDraw);
+fimJogo=(f=>(o,v)=>{const p=o.figF;f(o,v);if(!v||p)return;o.figF=1;shuffle((o.fg||[]).slice()).slice(0,2).forEach(i=>fGanha(i));save();accSave()})(fimJogo);
 const fCard=(id,cl='')=>card(+id.slice(-1)*13+ +id.slice(0,-1),cl+(fOk(id)?' brc':''));
 V.figuras=()=>top1('As doze figuras','stats')+`<p>${fTot()} de 12 brilhantes. Uma figura ganha reflexo dourado quando você vence 3 vezes com ela ou cumpre o desafio dela.</p>${chk('bri','Usar as versões brilhantes nas partidas',opt.bri)}${[0,1,2,3].map(s=>`<h3>${cT(FS[s])}</h3><div class="col c3 fgs">${[9,10,11].map(v=>{const id=fid(v,s),n=Math.min(FN,stat.fig.v[id]||0);return`<button data-m="figura" data-i="${id}"><span>${fCard(id)}</span><b>${FIGS[id][0].split(',')[0]}</b><small>${fOk(id)?'Brilhante':n+' de '+FN}</small></button>`}).join('')}</div>`).join('')}`;
 V.figura=i=>{const id=FIGS[i]?i:'101',f=FIGS[id],v=+id.slice(0,-1),s=+id.slice(-1),ok=fOk(id),n=Math.min(FN,stat.fig.v[id]||0),c=Math.min(f[3],stat.fig.c[id]||0),L=Object.keys(FIGS).sort((a,b)=>a.slice(-1)-b.slice(-1)||a.slice(0,-1)-b.slice(0,-1)),k=L.indexOf(id);
